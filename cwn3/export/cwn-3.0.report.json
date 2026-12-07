@@ -1,0 +1,31 @@
+{
+  "version": "3.0-beta1",
+  "entries": 15003,
+  "senses": 29573,
+  "synsets": 20809,
+  "synsets_with_ili": 2434,
+  "distinct_ili": 2434,
+  "synsets_ili_ambiguous": 71,
+  "synsets_sharing_an_ili": 1444,
+  "ili_policy": "unique",
+  "sense_relations": 16910,
+  "synset_relations": 4981,
+  "examples": 93351,
+  "pos": {
+    "n": 12812,
+    "v": 12058,
+    "x": 1641,
+    "r": 1593,
+    "a": 876,
+    "p": 350,
+    "c": 241,
+    "u": 2
+  },
+  "skipped_relations": {
+    "synonym_within_synset": 29058,
+    "endpoint_not_exported": 3602,
+    "self": 585,
+    "same_synset": 32
+  },
+  "bytes_uncompressed": 23223957
+}

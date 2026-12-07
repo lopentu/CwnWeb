@@ -1,0 +1,115 @@
+{
+  "tag": "v.2022.08.01",
+  "files": [
+    {
+      "name": "cwn-graph-v.2022.08.01.pyobj",
+      "bytes": 31603085,
+      "sha256": "d3d8b7000041fdf28b4b7fb6a15f3a1dfed8e6f0f0e15e96f87ec137e6079029"
+    }
+  ],
+  "content_sha256": "62b5ad21d063660f04dac053fd68b6c06e933d16edf98a3216b76f079161bdf1",
+  "image_meta": {
+    "image_id": "63f7e0038b2edde12095fcc458859354992af6f1",
+    "label": "v.2022.08.01",
+    "bundle_id": "bundle-cwn-workgroup-2021-2022",
+    "annoter": "cwn-ntu",
+    "timestamp": 1659324160.739259,
+    "note": "added data from cwn-workgroup-2021-2022"
+  },
+  "nodes": {
+    "sense": 29619,
+    "lemma": 29386,
+    "glyph": 26549,
+    "synset": 19913,
+    "facet": 6599,
+    "pwn_synset": 5012
+  },
+  "edges": {
+    "synonym": 35212,
+    "has_sense": 30571,
+    "is_synset": 29696,
+    "has_lemma": 28789,
+    "generic": 7518,
+    "has_facet": 6607,
+    "nearsynonym": 6184,
+    "antonym": 5854,
+    "hypernym": 4835,
+    "hyponym": 3669,
+    "varword": 3291,
+    "holonym": 281,
+    "meronym": 270,
+    "variant": 104
+  },
+  "checks": {
+    "id_pattern_violations": {
+      "pwn_synset": {
+        "n": 6,
+        "sample": [
+          "pwn_------",
+          "pwn_",
+          "pwn_001364494V",
+          "pwn_0082064V",
+          "pwn_017393308V"
+        ]
+      },
+      "sense": {
+        "n": 136,
+        "sample": [
+          "0301950201",
+          "0412520301",
+          "0413470201",
+          "0414220101",
+          "0507330101"
+        ]
+      }
+    },
+    "dangling_edges": {
+      "n": 1,
+      "sample": [
+        "G1024-139076"
+      ]
+    },
+    "self_loops": {
+      "n": 542,
+      "sample": [
+        "0302650602-0302650602",
+        "0658860902-0658860902",
+        "07057804-07057804",
+        "05013105-05013105",
+        "05013106-05013106"
+      ]
+    },
+    "senses_without_lemma": {
+      "n": 44,
+      "sample": [
+        "03025201",
+        "03025202",
+        "03058701",
+        "04144301",
+        "05010601"
+      ]
+    },
+    "senses_without_definition": {
+      "n": 1,
+      "sample": [
+        "14224701"
+      ]
+    },
+    "senses_without_example": {
+      "n": 3171
+    },
+    "senses_in_a_synset": 28698,
+    "semantic_edge_endpoints": {
+      "sense->sense": 44552,
+      "sense->pwn_synset": 8742,
+      "facet->sense": 6008,
+      "facet->facet": 3085,
+      "sense->facet": 2654,
+      "facet->pwn_synset": 2135,
+      "sense->lemma": 40,
+      "facet->lemma": 2
+    },
+    "edges_to_pwn": 10877,
+    "senses_with_pwn_link": 8418
+  }
+}
