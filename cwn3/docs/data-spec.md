@@ -1,0 +1,152 @@
+# CWN 3.0 資料規格 v0.1
+
+2026-12-07 更新。對應七天排程第 1 天「底本凍結與資料規格」。狀態：底本已凍結（§1）；規格可審。
+
+## 1. 底本
+
+| 項目 | 值 |
+|---|---|
+| 標籤 | `v.2022.08.01` |
+| 檔案 | `cwn-graph-v.2022.08.01.pyobj`（pickle 的 `(V, E, meta)`） |
+| 來源 | CwnGraph `develop` 分支 `etc/manifest.json`，Google Drive id `1znQexFItQsALVz6hZmBfR5uvcNdhclOZ` |
+| 大小 | 31,603,085 bytes（Drive 中繼資料，建立於 2022-08-01） |
+| sha256 | `d3d8b7000041fdf28b4b7fb6a15f3a1dfed8e6f0f0e15e96f87ec137e6079029` |
+| 內容雜湊 | `62b5ad21d063660f04dac053fd68b6c06e933d16edf98a3216b76f079161bdf1`（節點與邊排序後序列化，與檔案格式無關） |
+| image_id | `63f7e0038b2edde12095fcc458859354992af6f1`（圖檔自帶的中繼資料） |
+
+凍結程序：執行 `tools/freeze_base.py <pyobj> --tag v.2022.08.01`，產出 `BASE.json`，內含檔案 sha256、與格式無關的內容雜湊、節點與邊的清點、完整性檢查。`BASE.json` 進版控；之後每個資料檔與每一層都記 `base: "v.2022.08.01"` 與內容雜湊前 12 碼。
+
+已確認（2026-12-07）：`v.2022.08.01` 可對外引用。manifest 的 `beta` 標籤指向同一個檔並附註「auditing version, don't cite」，該附註只適用於 `beta` 標籤。
+
+### 凍結結果（2026-12-07）
+
+圖檔是純資料的 pickle（三個 dict，不含任何類別或程式參照）。
+
+- 節點：sense 29,619、lemma 29,386、glyph 26,549、synset 19,913、facet 6,599、pwn_synset 5,012
+- 結構邊：has_sense 30,571、is_synset 29,696、has_lemma 28,789、has_facet 6,607
+- 語意關係邊：synonym 35,212、generic 7,518、nearsynonym 6,184、antonym 5,854、hypernym 4,835、hyponym 3,669、varword 3,291、holonym 281、meronym 270、variant 104
+- 例句 109,283 句；沒有例句的義項 3,171
+- 指向 PWN 的邊 10,877，涉及 8,418 個義項
+- 完整性：懸空邊 1、自連 542、沒有詞條的義項 44、沒有釋義的義項 1、格式不合的 PWN 節點 6、編號為 10 碼的 sense 節點 136（形似義面卻標為 sense）
+
+完整清單在 `BASE.json`。
+
+## 2. 識別碼與網址
+
+| 物件 | 格式 | 例 |
+|---|---|---|
+| 詞條 lemma | 6 位數字 | `052291` |
+| 義項 sense | 詞條碼＋2 碼；第 7 碼在義項超過 99 個時用字母 | `05229102`、`052291b3` |
+| 義面 facet | 義項碼＋2 位數字 | `0300040101` |
+| 同義詞集 synset | `syn_` ＋ 6 位數字 | `syn_000001` |
+| 對外寫法 | `cwn:` 前綴 | `cwn:05229102` |
+
+規則：
+
+1. 編號一經發布不重用、不改義。重建資料新增的義項取新號；被合併或撤下的義項保留編號，標 `deprecated` 並指向取代者。
+2. 永久網址沿用現站已被外部連結使用的參數：`https://lopentu.github.io/CwnWeb/?cwnid=05229102`、`?query=打&pos=VC`。現站程式註明 E-HowNet 等外站依賴這三個參數名，不可更動。
+3. 義面是第一級物件。底本約有 1.4 萬條語意關係邊有一端是義面，各層都必須能掛在義面上。
+4. 136 個 sense 節點的編號是 10 碼。建置時照底本輸出，並在紀錄上標 `id_form: "facet-like"`，不改號。
+
+## 3. 發布檔案
+
+靜態 JSON，放 GitHub Pages：
+
+```
+data/BASE.json                     底本凍結紀錄
+data/index/forms.json              詞形 → [詞條碼]、分片號
+data/lemma/{分片}.json             共時核心，依詞形分片
+data/layers/diachrony/{詞形}.json  歷時層（有資料的詞才有檔）
+data/layers/corpus.json            義項的語料頻率與短例句
+data/layers/ili.tsv                義項／同義詞集 → PWN → ILI
+export/cwn-3.0.xml                 WN-LMF
+```
+
+## 4. 共時核心紀錄
+
+```json
+{
+  "id": "05229102", "lemma": "052291", "form": "打", "zhuyin": "ㄉㄚˇ",
+  "pos": ["nom", "VC"], "def": "用手或手持物打後述對象……", "domain": "",
+  "examples": ["我跟我姐也是從小<打>到大……"],
+  "facets": ["…"], "synset": "syn_…",
+  "relations": [{"type": "synonym", "target": "09102901", "form": "揍"}],
+  "base": "v.2022.08.01"
+}
+```
+
+例句中的目標詞沿用現行的 `<…>` 標記。關係不補反向邊，照底本原樣輸出。
+
+## 5. 各層紀錄
+
+每一層的每筆紀錄都有四個共同欄位：`sense`（或 `facet`）、`state`、`source`、`base`。
+
+### 5.1 歷時層：三種紀錄分開存
+
+```json
+{"state": "attested", "occ": "T0263:0078c29:18", "work": "T0263", "locator": "0078c29",
+ "text": "……瓦石打擲……", "offset": 18, "date": [286, 286], "corpus": "CBETA 2026.R2"}
+
+{"state": "proposed", "occ": "T0263:0078c29:18", "sense": "05229102",
+ "method": "DottedWSD", "model": "lopentu/ckiplab-bert-base-chinese-DottedWSD",
+ "score": 0.10, "score_rule": "softmax", "passes_threshold": false, "reviewed": null}
+
+{"state": "inferred", "sense": "05229102", "quantity": "earliest_midpoint",
+ "value": 286, "interval": [286, 286], "n_links": 210,
+ "assumptions": "取樣每時代至多 45 例；未排除 T1985"}
+```
+
+規則：
+
+1. 後一種狀態不得寫成前一種。介面顯示「最早年代」時，必須同時顯示狀態標籤與年代區間。
+2. 年代是作品層級的歸屬區間 `[下界, 上界]`，不是單字的時間。
+3. `reviewed` 留給專家審定：`accept`、`reject`、`uncertain`，未審為 `null`。
+4. 粗粒度分組另存，組的最早年代不回寫到組內義項。
+
+### 5.2 語料層
+
+```json
+{"sense": "05229102", "state": "proposed", "count": 0, "corpus": "ASBC",
+ "model": "…-DottedWSD", "examples": []}
+```
+
+公開範圍待授權確認；預設只放次數與短例句。
+
+### 5.3 全球連結層
+
+```tsv
+cwn_id    cwn_synset    relation   pwn_version   pwn_offset_pos   ili    map_type   provenance
+```
+
+`provenance` 為 `base`（底本原有）或日後的新增來源。底本的 PWN 邊原編號、方向、標籤都保留。
+
+### 5.4 認知與多模態
+
+保留命名空間 `data/layers/grounding/`，本版不產出。
+
+## 6. WN-LMF 對映（第 6 天定案）
+
+| CWN | WN-LMF |
+|---|---|
+| lemma | `LexicalEntry` ＋ `Lemma` |
+| sense | `Sense`，`id="cwn-<義項碼>"` |
+| synset | `Synset`，`ili` 由 §5.3 帶入 |
+| def、examples | `Definition`、`Example` |
+| hypernym、hyponym、holonym、meronym | 同名的 `SynsetRelation` |
+| antonym | `SenseRelation relType="antonym"` |
+| synonym | 併入同一 `Synset`；跨同義詞集者待議 |
+| nearsynonym | `similar`（待議） |
+| varword、variant | `Form`（待議） |
+| 中研院詞類標記 | 對映到 n、v、a、r 等，原標記留在 `dc:subject` |
+
+## 7. 第 1 天發現的問題
+
+1. **底本的 PWN 編號不是 WordNet 3.0。** 5,006 個 PWN 節點的位移碼，只有 27 個在 WordNet 3.0 存在，詞頭相符的只有 1 個。已確認（2026-12-07）：舊編號來自 Sinica BOW 沿用的舊版 PWN；3.0 版一律以 WordNet 3.0 為對映目標。需要一份舊版到 3.0 的對映表（重建計畫的 `pwn_anchor_map.json` 可能就是），轉版會掉資料，第 6 天的工作量要上修。
+2. **「詞條數」的口徑。** 底本有 29,386 個詞條節點，其中 11,839 個帶義項，合為 9,623 個不同詞形（與現站查詢資料相符）。建議對外分列「有義項的詞形 9,623」「義項 29,619」，不再以詞條節點數當「收錄詞條」。
+3. 自連 542、孤兒義項 44、懸空邊 1、無釋義義項 1、格式不合的 PWN 節點 6：本版照底本輸出並在 `BASE.json` 列明，不在 3.0 入口修正，留給重建計畫。
+
+## 8. 待辦
+
+- 舊版 PWN 到 WordNet 3.0 的對映表在哪裡。
+- `lopentu/CwnWeb` 的推送權限（Claude GitHub App 尚未安裝在 lopentu）。
+- 第 2 天：依本規格從底本建出 `data/index/forms.json` 與 `data/lemma/*.json`。
