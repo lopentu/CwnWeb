@@ -153,6 +153,63 @@ html[data-lang="en"] .zh{display:none!important}html:not([data-lang="en"]) .en{d
 .copy{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px;margin-top:8px}
 html[data-lang="en"] .hero h1{font-size:36px}
 .brand b span{font:inherit;color:inherit}
+/* ---- polish pass: quieter chrome, one signature (the relation network), rules instead of boxes ---- */
+.top .in{padding:0 20px;gap:14px;min-height:54px}
+.top nav{gap:2px;align-items:center}
+.top nav a{padding:17px 10px 15px;border-radius:0;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}
+.top nav a:hover{color:var(--ink)}
+.top nav a[aria-current="page"]{background:none;color:var(--ink);border-bottom-color:var(--gold)}
+.proto{font-size:12.5px;padding:4px 20px}
+@media(max-width:820px){.top .in{padding-top:8px}.top nav{width:100%;margin-left:0;flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.top nav::-webkit-scrollbar{display:none}.top nav a{padding:9px 10px 8px}.langsw{flex:none}}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:36px;padding:14px 0 22px}
+.hero .txt{display:grid;gap:14px;min-width:0}
+.hero h1{font-size:46px;letter-spacing:.02em}
+.emblem{margin:0;min-height:300px}.emblem svg{width:100%;height:auto;max-width:400px;margin:0 auto;display:block;cursor:pointer}
+.emblem figcaption{text-align:center;font-size:12.5px;color:var(--ink3);margin-top:2px}
+@media(max-width:860px){.hero{grid-template-columns:1fr}.emblem{display:none}.hero h1{font-size:38px}}
+.search{position:relative}
+.search input{transition:border-color .15s,box-shadow .15s}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.btn{transition:filter .15s}.btn:hover{filter:brightness(1.12)}
+.ac{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:6;background:var(--surface);border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 28px rgba(20,22,40,.14);padding:4px;display:none;max-height:310px;overflow:auto}
+.ac.open{display:block}
+.ac button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:5px;cursor:pointer;font-size:16px}
+.ac button[aria-selected="true"],.ac button:hover{background:var(--accent-soft)}
+.ac b{color:var(--accent)}
+.chip{transition:background .12s,border-color .12s,color .12s}
+button.chip:hover,a.chip:hover{border-color:var(--accent);color:var(--ink)}
+.tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:10px 0 8px}
+.tiles .tile{background:none;border:0;border-radius:0;border-left:1px solid var(--line);padding:18px 20px}
+.tiles .tile:first-child{border-left:0;padding-left:0}
+.tiles .tile b{font:600 32px/1.15 var(--body)}
+@media(max-width:640px){.tiles{grid-template-columns:1fr 1fr}.tiles .tile:nth-child(3){border-left:0;padding-left:0}.tiles .tile:nth-child(n+3){border-top:1px solid var(--line)}}
+.layers{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.layer{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:18px 48px 18px 0;position:relative;transition:background .15s}
+.layer:nth-child(even){padding-left:24px;border-left:1px solid var(--line)}
+a.layer::after{content:"→";position:absolute;right:16px;top:20px;color:var(--ink3);transition:transform .15s,color .15s}
+a.layer:hover{background:var(--surface)}a.layer:hover::after{transform:translateX(4px);color:var(--gold)}
+.layer.later{grid-column:1/-1;border-left:0;padding:12px 0;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.layer.later h3{font-size:15px}.layer.later p{font-size:13px}
+@media(max-width:640px){.layers{grid-template-columns:1fr}.layer:nth-child(even){padding-left:0;border-left:0}}
+#lex-chips{display:none}
+.sense{padding:20px 0;scroll-margin-top:80px}
+.sense .n{font:700 22px var(--display);color:var(--gold)}
+.sense .id{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.plink{border:0;background:none;color:var(--accent);cursor:pointer;font-size:12px;padding:1px 6px;border-radius:4px;opacity:0;transition:opacity .15s}
+.sense:hover .plink,.plink:focus-visible{opacity:1}
+@media(hover:none){.plink{opacity:1}}
+.rel{display:grid;grid-template-columns:4.8em minmax(0,1fr);gap:6px 8px;align-items:start}
+html[data-lang="en"] .rel{grid-template-columns:7.4em minmax(0,1fr)}
+.rl{font-size:12.5px;color:var(--ink3);padding-top:4px}
+.evi{border:0;border-left:3px solid var(--pro);border-radius:0 8px 8px 0}
+.netp summary{cursor:pointer}.netp summary h3{display:inline}
+@media(max-width:520px){.lex-head .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.lex-head .chips .chip{flex:none;white-space:nowrap}}
+.card{transition:border-color .15s}
+.foot{border-top:1px solid var(--line);margin-top:24px;background:var(--surface)}
+.foot .in{max-width:1080px;margin:0 auto;padding:28px 20px 36px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;font-size:13.5px;color:var(--ink2)}
+.foot b{display:block;font:700 15px var(--display);color:var(--ink);margin-bottom:6px}
+.foot p{margin:4px 0}
+
 .cols{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
 @media(max-width:480px){.cols{grid-template-columns:1fr}}
 </style>
@@ -169,13 +226,13 @@ html[data-lang="en"] .hero h1{font-size:36px}
 <div class="wrap">
 
 <section class="view" id="v-home">
-  <div class="hero">
+  <div class="hero"><div class="txt">
     <div class="eyebrow">Chinese Wordnet · 3.0</div>
     <h1><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></h1>
     <p class="zh">以細緻的義項區分與語意關係描寫中文詞彙。3.0 版把義項標記工具、歷時證據與全球詞網連結，掛到同一組義項編號上。</p><p class="en" lang="en">A lexical resource for Mandarin Chinese built on fine-grained sense distinctions and semantic relations. Version 3.0 attaches a sense tagger, diachronic evidence and links to the global wordnet community to one stable set of sense identifiers.</p>
     <form class="search" id="home-search"><input id="home-q" type="search" placeholder="查詢詞彙，例如：打 · Search a word" aria-label="查詢詞彙 Search"><button class="btn"><span class="zh">查詢</span><span class="en" lang="en">Search</span></button></form>
     <div class="chips" id="home-chips" aria-label="示範詞條"></div>
-  </div>
+  </div><figure class="emblem" id="emblem"></figure></div>
   <div class="tiles">
     <div class="tile"><b>9,623</b><span class="zh">詞</span><span class="en" lang="en">words</span></div>
     <div class="tile"><b>29,573</b><span class="zh">義項</span><span class="en" lang="en">senses</span></div>
@@ -384,6 +441,12 @@ ss.translate(lexicon="oewn")</pre>
 
 </div>
 
+<footer class="foot"><div class="in">
+  <div><b><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></b><p class="zh">國立臺灣大學語言學研究所 LOPE 實驗室</p><p class="en" lang="en">LOPE Lab, Graduate Institute of Linguistics, National Taiwan University</p><p class="zh">資料供學術研究使用。</p><p class="en" lang="en">Data are for academic research.</p></div>
+  <div><b><span class="zh">引用</span><span class="en" lang="en">Cite</span></b><p>黃居仁、謝舒凱、洪嘉馡、陳韻竹、蘇依莉、陳永祥、黃勝偉。中文詞彙網路：跨語言知識處理基礎架構的設計理念與實踐。《中國語文》24 卷第 2 期。</p></div>
+  <div><b><span class="zh">版本</span><span class="en" lang="en">Version</span></b><p class="mono" style="font-size:12.5px">base v.2022.08.01<br>sha256 d3d8b7000041…</p><p><a href="../"><span class="zh">CWN 2.0 現站</span><span class="en" lang="en">CWN 2.0 site</span></a> · <a href="https://github.com/lopentu/CwnWeb">GitHub</a> · <a href="docs/data-spec.md"><span class="zh">資料規格</span><span class="en" lang="en">Data spec</span></a></p></div>
+</div></footer>
+
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -394,7 +457,7 @@ const t=(zh,en)=>LANG==='en'?en:zh;
 const REL=new Proxy({}, {get:(_,k)=>(LANG==='en'?REL_EN:REL_ZH)[k]});
 function setLang(l){LANG=l==='en'?'en':'zh';document.documentElement.dataset.lang=LANG;document.documentElement.lang=LANG==='en'?'en':'zh-Hant';try{localStorage.setItem('cwn-lang',LANG)}catch(_){}
   document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  if(IX&&L){chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(CUR||!has(cur))renderLex()}}
+  if(IX&&L){emblem();chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(CUR||!has(cur))renderLex()}}
 const VIEWS=['home','lexicon','tagger','diachrony','global'];
 const DEMO=['打','心','空','法','意','性','識','情','水','走','吃','書','語言','快樂','電腦','打坐'];
 let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0;
@@ -425,6 +488,7 @@ async function go(w){
   cur=w.trim();posF='';txtF='';const my=++seq;
   if(location.hash!=='#lexicon')location.hash='lexicon';else window.scrollTo(0,0);
   $('#lex-q').value=cur;$('#lex-sugg').innerHTML='';
+  try{history.replaceState(null,'','?query='+encodeURIComponent(cur)+'#lexicon')}catch(_){}
   if(!has(cur)){CUR=null;renderLex();return}
   $('#lex-body').innerHTML=`<p class="empty">${t('載入中。','Loading.')}</p>`;
   try{const raw=await rawEntry(cur);if(my!==seq)return;CUR=raw.map(norm);renderLex()}
@@ -450,7 +514,7 @@ function renderLex(){
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
-  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><h3>${t('語意關係網路','Relation network')}</h3><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></aside></div>`;
+  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details ${matchMedia('(max-width:900px)').matches?'':'open'}><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
   body.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{posF=b.dataset.pos;renderLex()});
   $('#lex-f').oninput=e=>{txtF=e.target.value;renderSenses()};
   renderSenses();renderNet();
@@ -461,31 +525,26 @@ function renderSenses(){
     if(posF&&!s.pos.split(',').includes(posF))return'';
     if(txtF&&!(s.def.includes(txtF)||s.ex.join('').includes(txtF)))return'';
     shown++;
-    const rel=Object.entries(s.rel).map(([k,v])=>`<span>${REL[k]||k}</span>`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')).join('');
-    const pwn=s.pwn.length?`<div class="rel"><span>WordNet</span>${ILI[s.id]?`<span class="chip static mono" title="${t('跨語言概念索引，已寫入 WN-LMF','Interlingual Index, written to the WN-LMF export')}" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="${t('只有舊版編號','legacy offset only')} ${esc(p.id)}">${esc(p.word||'?')}${t('（舊編號）',' (legacy id)')}</span>`).join('')}</div>`:'';
+    const rel=Object.entries(s.rel).map(([k,v])=>`<span class="rl">${REL[k]||k}</span><div class="chips">`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')+'</div>').join('');
+    const pwn=s.pwn.length?`<div class="rel"><span class="rl">WordNet</span><div class="chips">${ILI[s.id]?`<span class="chip static mono" title="${t('跨語言概念索引，已寫入 WN-LMF','Interlingual Index, written to the WN-LMF export')}" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="${t('只有舊版編號','legacy offset only')} ${esc(p.id)}">${esc(p.word||'?')}${t('（舊編號）',' (legacy id)')}</span>`).join('')}</div></div>`:'';
     const fac=s.facets.length?`<ul class="facets">${s.facets.map(f=>`<li><span class="pos">${esc((f.pos||[]).join(','))}</span>${t('義面','facet')} <span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${f.id}</span>${f.def&&f.def!==s.def?'　'+esc(f.def):''}</li>`).join('')}</ul>`:'';
     const e=L.ev[s.id];
     const evi=e?`<div class="evi"><span class="state pro">PROPOSED</span>${t(`佛典樣本中 ${e.n} 個用例被標為此義項；最早一例 ${e.year} 年《${esc(e.title)}》`,`${e.n} occurrence${e.n>1?'s':''} in the Buddhist sample tagged with this sense; earliest ${e.year} CE, ${esc(e.title)} `)}<span class="mono">${e.work}</span>${t('，模型機率 ',', model probability ')}${e.p.toFixed(2)}
       <div class="kwic">${esc(e.text.slice(0,e.off))}<mark>${esc(e.text[e.off])}</mark>${esc(e.text.slice(e.off+1))}</div></div>`:'';
     const ex2=s.ex.slice(0,2), more=s.ex.slice(2);
     return `<article class="sense" id="s-${i}" data-si="${i}"><div class="n">${i+1}</div><div>
-      <div class="id">${s.pos.split(',').filter(Boolean).map(p=>`<span class="pos" title="${esc(L.pos[p]||'')}">${esc(p)}</span>`).join('')}cwn:${s.id}</div>
+      <div class="id">${s.pos.split(',').filter(Boolean).map(p=>`<span class="pos" title="${esc(L.pos[p]||'')}">${esc(p)}</span>`).join('')}<span>cwn:${s.id}</span><button type="button" class="plink" data-pl="${s.id}">${t('複製連結','copy link')}</button></div>
       <p class="def">${esc(s.def)}</p>
       <ul class="ex">${ex2.map(x=>`<li>${hl(x)}</li>`).join('')}</ul>
       ${more.length?`<details class="more"><summary>${t(`其餘 ${more.length} 個例句`,`${more.length} more example${more.length>1?'s':''}`)}</summary><ul class="ex">${more.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></details>`:''}
       ${fac}${rel?`<div class="rel">${rel}</div>`:''}${pwn}${evi}</div></article>`}).join('')||`<p class="empty">${t('沒有符合的義項。','No matching senses.')}</p>`;
   $('#lex-count').textContent=shown===ss.length?'':t(`顯示 ${shown} / ${ss.length}`,`showing ${shown} of ${ss.length}`);
-  $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
+  $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b)return go(b.dataset.w);const p=e.target.closest('[data-pl]');if(p){const u=location.origin+location.pathname+'?cwnid='+p.dataset.pl;const o=p.textContent;navigator.clipboard.writeText(u).then(()=>{p.textContent=t('已複製','copied');setTimeout(()=>p.textContent=o,1400)}).catch(()=>{p.textContent=u})}};
   $('#senses').onmouseover=e=>{const a=e.target.closest('[data-si]');if(a)netFocus(+a.dataset.si)};
   $('#senses').onmouseleave=()=>netFocus(null);
 }
 
-const RC={synonym:'--s1',nearsynonym:'--s3',antonym:'--s2',hypernym:'--s6',hyponym:'--s4',holonym:'--s5',meronym:'--s5',varword:'--ink3',variant:'--ink3',paranym:'--ink3'};
-const NET_HINT=()=>t('滑過義項或圓點，看它連到哪些詞；點圓點跳到該義項，點詞看釋義。',' Hover a sense or a dot to see its links; click a dot to jump to the sense, or a word to read its definition.');
-function renderNet(){
-  const box=$('#net'), ss=CUR, info=$('#net-info');
-  const sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
-  if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞在底本中沒有語意關係。','This word has no semantic relations in the base image.');return}
+function netGeom(word,sr){
   const words=new Map();
   sr.forEach(o=>{for(const [k,v] of Object.entries(o.s.rel))for(const [w,id] of v){if(!words.has(w))words.set(w,{w,links:[]});words.get(w).links.push({i:o.i,k,id})}});
   const list=[...words.values()], n=list.length, P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)];
@@ -500,8 +559,17 @@ function renderNet(){
     g+=`<g class="wn" data-wi="${j}" data-ss="|${[...new Set(x.links.map(l=>l.i))].join('|')}|" tabindex="0" role="button" aria-label="${esc(x.w)}"><circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="4.5" fill="var(${ok?'--gold':'--surface'})" stroke="var(${ok?'--gold':'--ink3'})" stroke-width="1.5"/>
       <text class="wl" transform="translate(${wx.toFixed(1)},${wy.toFixed(1)}) rotate(${n>24?(right?deg:deg+180).toFixed(1):0})" x="${right?9:-9}" y="4" text-anchor="${right?'start':'end'}">${esc(x.w)}</text></g>`});
   sr.forEach(o=>{g+=`<g class="sn" data-si="${o.i}" data-ss="|${o.i}|" tabindex="0" role="button" aria-label="${t('義項','sense')} ${o.i+1}"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="9" fill="var(--accent)"/><text x="${o.x.toFixed(1)}" y="${(o.y+3.3).toFixed(1)}" text-anchor="middle">${o.i+1}</text></g>`});
-  const fs=cur.length>3?11:cur.length>2?15:cur.length>1?20:26;
-  g+=`<circle r="${cur.length>1?30:24}" fill="var(--ink)"/><text class="ctr" style="font-size:${fs}px;fill:var(--bg)" text-anchor="middle" y="${fs*.36}">${esc(cur)}</text>`;
+  const fs=word.length>3?11:word.length>2?15:word.length>1?20:26;
+  g+=`<circle r="${word.length>1?30:24}" fill="var(--ink)"/><text class="ctr" style="font-size:${fs}px;fill:var(--bg)" text-anchor="middle" y="${fs*.36}">${esc(word)}</text>`;
+  return {g,list,n,used};
+}
+const RC={synonym:'--s1',nearsynonym:'--s3',antonym:'--s2',hypernym:'--s6',hyponym:'--s4',holonym:'--s5',meronym:'--s5',varword:'--ink3',variant:'--ink3',paranym:'--ink3'};
+const NET_HINT=()=>t('滑過義項或圓點，看它連到哪些詞；點圓點跳到該義項，點詞看釋義。',' Hover a sense or a dot to see its links; click a dot to jump to the sense, or a word to read its definition.');
+function renderNet(){
+  const box=$('#net'), ss=CUR, info=$('#net-info');
+  const sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
+  if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞在底本中沒有語意關係。','This word has no semantic relations in the base image.');return}
+  const {g,list,n,used}=netGeom(cur,sr);
   box.innerHTML=`<svg class="net${n>40?' dense':''}" viewBox="-206 -206 412 412" role="img" aria-label="${esc(cur)} 的語意關係網路：${sr.length} 個義項連到 ${n} 個詞">${g}</svg>`;
   $('#net-legend').innerHTML=Object.keys(RC).filter(k=>used.has(k)).map(k=>`<span><i class="sw" style="background:var(${RC[k]});height:3px;width:16px;border-radius:0"></i>${REL[k]}</span>`).join('')+`<span><i class="sw" style="background:var(--gold);border-radius:50%"></i>${t('可點進的詞','has an entry')}</span>`;
   const base=t(`${sr.length} 個義項有語意關係，連到 ${n} 個詞${ss.length>sr.length?`；另 ${ss.length-sr.length} 個義項沒有關係邊`:''}。`,`${sr.length} sense${sr.length>1?'s':''} linked to ${n} word${n>1?'s':''}${ss.length>sr.length?`; ${ss.length-sr.length} without relations`:''}.`)+NET_HINT();
@@ -519,6 +587,33 @@ function renderNet(){
       try{const raw=await rawEntry(x.w);if(raw){const defs={};raw.forEach(r=>{defs[r.id]=r.def;(r.facets||[]).forEach(f=>defs[f.id]=f.def||r.def)});draw(defs)}}catch(_){}}};
   svg.onclick=act;svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}};
   info.onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
+}
+async function emblem(){
+  const w='心', el=$('#emblem'); if(!el||!has(w))return;
+  try{const ss=(await rawEntry(w)).map(norm), sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
+    const {g,n}=netGeom(w,sr);
+    el.innerHTML=`<svg class="net" viewBox="-206 -206 412 412" role="img" aria-label="${w} 的語意關係網路">${g}</svg><figcaption><span class="zh">「${w}」：${sr.length} 個義項連到 ${n} 個詞。點圖進入詞條。</span><span class="en" lang="en">${w}: ${sr.length} senses linked to ${n} words. Click to open the entry.</span></figcaption>`;
+    el.onclick=()=>go(w)}catch(_){}
+}
+function focusSense(id){
+  const i=(CUR||[]).findIndex(s=>s.id===id||s.facets.some(f=>f.id===id)); if(i<0)return;
+  const c=$('#s-'+i); if(c){c.scrollIntoView({block:'center'});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2400)}
+}
+function attachAC(form,input){
+  const box=document.createElement('div');box.className='ac';box.setAttribute('role','listbox');form.appendChild(box);let sel=-1;
+  const close=()=>{box.classList.remove('open');sel=-1};
+  const draw=()=>{const q=input.value.trim();if(!IX||!q)return close();
+    const m=(has(q)?[q]:[]).concat(near(q,8));if(!m.length)return close();
+    box.innerHTML=m.map((w,i)=>`<button type="button" role="option" data-w="${esc(w)}" aria-selected="${i===sel}">${esc(w).replace(esc(q),'<b>'+esc(q)+'</b>')}</button>`).join('');box.classList.add('open')};
+  input.addEventListener('input',()=>{sel=-1;draw()});
+  input.addEventListener('focus',draw);
+  input.addEventListener('blur',()=>setTimeout(close,150));
+  input.addEventListener('keydown',e=>{const n=box.children.length;if(!box.classList.contains('open')||!n)return;
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=(sel+(e.key==='ArrowDown'?1:-1)+n)%n;[...box.children].forEach((c,i)=>c.setAttribute('aria-selected',i===sel));box.children[sel].scrollIntoView({block:'nearest'})}
+    else if(e.key==='Enter'&&sel>=0){e.preventDefault();const w=box.children[sel].dataset.w;close();go(w)}
+    else if(e.key==='Escape')close()});
+  box.addEventListener('mousedown',e=>{const b=e.target.closest('[data-w]');if(b){e.preventDefault();close();go(b.dataset.w)}});
+  form.addEventListener('submit',close);
 }
 function netFocus(i){
   const svg=$('#net svg');if(!svg)return;const info=$('#net-info');
@@ -574,11 +669,15 @@ function renderLmf(){
 const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({}))]).then(([ix,l,ili])=>{IX=ix;L=l;ILI=ili;
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
+  emblem();
+  let q=null,id=null;try{const sp=new URLSearchParams(location.search);q=sp.get('query');id=sp.get('cwnid')}catch(_){}
+  if(id&&/^[0-9a-z]{8,10}$/.test(id))return J('data/index/lemmas.json').then(m=>{const w=m[id.slice(0,6)];return w?go(w).then(()=>focusSense(id)):go(id)});
+  if(q)return go(q);
   const my=++seq;return rawEntry(cur).then(raw=>{if(my===seq){CUR=raw.map(norm);$('#lex-q').value=cur;renderLex()}})})
  .catch(()=>{$('#lex-body').innerHTML=`<p class="empty">${t('資料沒有載入成功，請重新整理頁面。','Data failed to load. Please reload the page.')}</p>`});
 $('#home-search').onsubmit=e=>{e.preventDefault();const q=$('#home-q').value.trim();if(q&&IX)go(q)};
 $('#lex-search').onsubmit=e=>{e.preventDefault();const q=$('#lex-q').value.trim();if(q&&IX)go(q)};
-$('#lex-q').oninput=e=>suggest(e.target.value.trim());
+attachAC($('#home-search'),$('#home-q'));attachAC($('#lex-search'),$('#lex-q'));
 $('#lex-sugg').onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
 
 document.querySelectorAll('.langsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));

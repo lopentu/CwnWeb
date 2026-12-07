@@ -6,6 +6,7 @@
 
 產出：
     data/index/forms.json     詞形 → 分片號
+    data/index/lemmas.json    詞條碼 → 詞形（供 ?cwnid= 反查）
     data/lemma/NN.json        依詞形分片的義項紀錄
 只用標準函式庫；輸出是決定性的（同一底本重跑，位元組相同）。
 """
@@ -136,6 +137,9 @@ def main():
                        "facets": sum(len(r.get("facets", [])) for recs in by_form.values() for r in recs)},
              "forms": {f: shard_of(f) for f in sorted(by_form)}}
     (args.out / "index" / "forms.json").write_text(dump(index), encoding="utf-8")
+    # 詞條碼 → 詞形：供 ?cwnid= 永久網址反查
+    lemmas = {r["lemma"]: f for f, recs in by_form.items() for r in recs}
+    (args.out / "index" / "lemmas.json").write_text(dump({r["id"][:6]: f for f, recs in by_form.items() for r in recs} | lemmas), encoding="utf-8")
     print(json.dumps({**tag, **index["stats"]}, ensure_ascii=False))
 
 
