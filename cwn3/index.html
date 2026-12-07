@@ -289,20 +289,20 @@ bash scripts/run_eval.sh</pre>
     <p>CWN 3.0 以全球詞網協會的 WN-LMF 格式匯出。義項經既有的 Princeton WordNet 對映接上跨語言索引（ILI），就能與其他語言的詞網互查。</p>
   </div>
   <div class="chain">
-    <div class="node"><b>CWN 義項</b><span>29,573 個，各有永久編號</span></div><div class="arrow">→</div>
-    <div class="node"><b>Princeton WordNet 3.0</b><span>10,869 條既有對映，8,792 條已帶 3.0 名稱</span></div><div class="arrow">→</div>
-    <div class="node hub"><b>ILI</b><span>跨語言概念索引</span></div><div class="arrow">→</div>
+    <div class="node"><b>CWN 義項</b><span>29,573 個義項，20,809 個同義詞集</span></div><div class="arrow">→</div>
+    <div class="node"><b>Princeton WordNet 3.0</b><span>10,877 條既有對映，8,684 條查得到 ILI</span></div><div class="arrow">→</div>
+    <div class="node hub"><b>ILI</b><span>2,434 個同義詞集已寫入</span></div><div class="arrow">→</div>
     <div class="node"><b>其他語言詞網</b><span>Open Multilingual Wordnet 等</span></div>
   </div>
   <div class="cols">
     <div class="card"><h3>WN-LMF 長這樣</h3>
       <pre id="lmf"></pre>
-      <p class="note">詞形、編號與釋義取自底本；<span class="mono">ili</span> 欄為示意，匯出時由底本的 WordNet 3.0 名稱（此例 <span class="mono">heart.n.02</span>）查表帶入。</p>
+      <p class="note">節錄自實際匯出檔。中研院詞類標記保留在 <span class="mono">dc:subject</span>；每個義項的釋義都以 <span class="mono">sourceSense</span> 標明出處。</p>
     </div>
     <div class="card"><h3>用 Python 載入</h3>
 <pre>import wn
 
-wn.add("cwn-3.0.xml")        # 匯出的 WN-LMF
+wn.add("cwn-3.0.xml.xz")     # 匯出的 WN-LMF
 zh = wn.Wordnet("cwn")
 
 for ss in zh.synsets("心"):
@@ -310,12 +310,19 @@ for ss in zh.synsets("心"):
 
 # 經 ILI 找英文對應
 ss.translate(lexicon="oewn")</pre>
-      <p class="note">檔名與詞網代碼為預定值。</p>
+      <p class="note">已用 wn 1.1.1 實測可載入；最後一行需另裝英文詞網。</p>
     </div>
   </div>
+  <h2 class="sec">這一版怎麼接 ILI</h2>
+  <div class="card"><ul>
+    <li>只採用底本中類型為 generic 的 WordNet 對映，上下位、近義等類型不當作等同。</li>
+    <li>一個同義詞集恰有一個候選，而且該 ILI 在 CWN 內沒有別的同義詞集主張，才寫入。</li>
+    <li>另有 1,444 個同義詞集與別的同義詞集共用同一個 ILI，71 個有多個候選；這些留在對映表，不寫進匯出檔。</li>
+    <li>驗證工具回報 0 個錯誤；警告主要是底本沒有反向關係，照原樣保留。</li>
+  </ul></div>
   <h2 class="sec">下載</h2>
   <div class="dl">
-    <div><span><b>CWN 3.0 WN-LMF</b>　<small>全球詞網通用格式</small></span><span class="tag">12/12 釋出</span></div>
+    <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small>beta1，4.6 MB；15,003 個詞條、29,573 個義項、20,809 個同義詞集、93,351 個例句</small></span><span class="tag">測試版</span></div>
     <div><span><b>CWN 底本 v.2022.08.01</b>　<small>3.0 各層共用的義項編號來源</small></span><span class="tag">現行</span></div>
     <div><span><b><a href="https://github.com/lopentu/CwnGraph">CwnGraph</a></b>　<small>Python 查詢介面</small></span><span class="tag">現行</span></div>
     <div><span><b>CWN 1.0 SQLite</b>　<small>2010 年版，留作存檔</small></span><span class="tag">存檔</span></div>
@@ -331,7 +338,7 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const REL={synonym:'同義',nearsynonym:'近義',antonym:'反義',hypernym:'上位',hyponym:'下位',holonym:'整體',meronym:'部分',varword:'異體詞',variant:'變體',paranym:'類義'};
 const VIEWS=['home','lexicon','tagger','diachrony','global'];
 const DEMO=['打','心','空','法','意','性','識','情','水','走','吃','書','語言','快樂','電腦','打坐'];
-let IX=null, L=null, CUR=null, cur='打', posF='', txtF='', seq=0;
+let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0;
 const cache={};
 
 function route(){
@@ -396,7 +403,7 @@ function renderSenses(){
     if(txtF&&!(s.def.includes(txtF)||s.ex.join('').includes(txtF)))return'';
     shown++;
     const rel=Object.entries(s.rel).map(([k,v])=>`<span>${REL[k]||k}</span>`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')).join('');
-    const pwn=s.pwn.length?`<div class="rel"><span>WordNet</span>${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="只有舊版編號 ${esc(p.id)}">${esc(p.word||'?')}（舊編號）</span>`).join('')}</div>`:'';
+    const pwn=s.pwn.length?`<div class="rel"><span>WordNet</span>${ILI[s.id]?`<span class="chip static mono" title="跨語言概念索引，已寫入 WN-LMF" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="只有舊版編號 ${esc(p.id)}">${esc(p.word||'?')}（舊編號）</span>`).join('')}</div>`:'';
     const fac=s.facets.length?`<ul class="facets">${s.facets.map(f=>`<li><span class="pos">${esc((f.pos||[]).join(','))}</span>義面 <span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${f.id}</span>${f.def&&f.def!==s.def?'　'+esc(f.def):''}</li>`).join('')}</ul>`:'';
     const e=L.ev[s.id];
     const evi=e?`<div class="evi"><span class="state pro">PROPOSED</span>佛典樣本中 ${e.n} 個用例被標為此義項；最早一例 ${e.year} 年《${esc(e.title)}》<span class="mono">${e.work}</span>，模型機率 ${e.p.toFixed(2)}
@@ -489,20 +496,24 @@ function renderDia(){
   $('#ledger').innerHTML=LEDGER.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono" style="white-space:nowrap">${r[1]}</td><td class="ctx">${esc(r[2])}<mark>${r[3]}</mark>${esc(r[4])}</td>${[r[5],r[6]].map(p=>`<td><span class="dot">${p[0]} ${p[1]}</span><br><span style="font-size:12.5px;color:var(--ink2)">${p[2]}</span></td>`).join('')}</tr>`).join('');
 }
 function renderLmf(){
-  $('#lmf').textContent=`<LexicalEntry id="cwn-心-n">
+  $('#lmf').textContent=`<LexicalEntry id="cwn-052316-n">
   <Lemma writtenForm="心" partOfSpeech="n"/>
   <Sense id="cwn-05231601"
-         synset="cwn-syn-05231601"/>
+         synset="cwn-syn001983"
+         dc:subject="Na">
+    <Example>你是否經常出現心痛及胸痛的症狀？</Example>
+  </Sense>
 </LexicalEntry>
-<Synset id="cwn-syn-05231601"
-        ili="（由 heart.n.02 查表）"
-        partOfSpeech="n">
-  <Definition>位於動物胸腔，推運全身血液循環的器官。</Definition>
+<Synset id="cwn-syn001983" ili="i65294"
+        partOfSpeech="n"
+        members="cwn-05231601">
+  <Definition sourceSense="cwn-05231601">位於動物胸腔，
+    推運全身血液循環的器官。</Definition>
 </Synset>`;
 }
 
 const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
-Promise.all([J('data/index/forms.json'),J('data/layers/demo.json')]).then(([ix,l])=>{IX=ix;L=l;
+Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({}))]).then(([ix,l,ili])=>{IX=ix;L=l;ILI=ili;
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
   const my=++seq;return rawEntry(cur).then(raw=>{if(my===seq){CUR=raw.map(norm);$('#lex-q').value=cur;renderLex()}})})
  .catch(()=>{$('#lex-body').innerHTML='<p class="empty">資料沒有載入成功，請重新整理頁面。</p>'});

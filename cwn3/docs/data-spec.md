@@ -124,20 +124,30 @@ cwn_id    cwn_synset    relation   pwn_version   pwn_offset_pos   ili    map_typ
 
 保留命名空間 `data/layers/grounding/`，本版不產出。
 
-## 6. WN-LMF 對映（第 6 天定案）
+## 6. WN-LMF 匯出（12/7 實作，beta1）
+
+`tools/build_ili.py` 產出 `data/layers/ili.tsv`；`tools/export_wnlmf.py` 產出 `export/cwn-3.0.xml.xz`（WN-LMF 1.1）與 `data/layers/ili.json`。
 
 | CWN | WN-LMF |
 |---|---|
-| lemma | `LexicalEntry` ＋ `Lemma` |
-| sense | `Sense`，`id="cwn-<義項碼>"` |
-| synset | `Synset`，`ili` 由 §5.3 帶入 |
-| def、examples | `Definition`、`Example` |
-| hypernym、hyponym、holonym、meronym | 同名的 `SynsetRelation` |
+| （詞條節點, 詞類） | `LexicalEntry`，`id="cwn-<詞條碼>-<詞類>"` |
+| sense | `Sense`，`id="cwn-<義項碼>"`；中研院詞類標記放 `dc:subject` |
+| synset | `Synset`，`id="cwn-syn000153"`；沒有 synset 的義項各自成一個 `cwn-ss<義項碼>` |
+| 釋義 | 每個義項一個 `Definition sourceSense=…` |
+| 例句（含義面的） | `Sense` 下的 `Example`，去掉 `<…>` 標記 |
+| hypernym、hyponym、holonym、meronym | `SynsetRelation` |
 | antonym | `SenseRelation relType="antonym"` |
-| synonym | 併入同一 `Synset`；跨同義詞集者待議 |
-| nearsynonym | `similar`（待議） |
-| varword、variant | `Form`（待議） |
-| 中研院詞類標記 | 對映到 n、v、a、r 等，原標記留在 `dc:subject` |
+| 跨同義詞集的 synonym、nearsynonym | `SenseRelation relType="similar"`，`dc:type` 記原類型 |
+| varword、variant、paranym | `SenseRelation relType="other"`，`dc:type` 記原類型 |
+| 詞類 | N*→n（Ne*、Nf→x）、V*→v、A→a、D*→r、P→p、C*→c、其餘→x |
+
+ILI 規則：只取底本中類型為 `generic` 的 PWN 對映；同義詞集內恰有一個候選，且該 ILI 在 CWN 內只被一個同義詞集主張，才寫入（`--ili-policy unique`）。
+
+結果：15,003 個詞條、29,573 個義項、20,809 個同義詞集、93,351 個例句、義項關係 16,910、同義詞集關係 4,981。10,877 條 PWN 對映中 8,684 條查得到 ILI（2,083 條只有舊編號，110 條的 3.0 名稱查不到）。寫入 ILI 的同義詞集 2,434 個；另 1,444 個因共用 ILI、71 個因多候選而未寫入。
+
+驗證：wn 1.1.1 可直接 `wn.add("cwn-3.0.xml.xz")`；`wn.validate` 回報 0 個錯誤，警告為 W404 缺反向關係 1,331（底本如此，不補）、W307 重複釋義 4,970、W501 上位詞類不同 330、W203 20、W202 12。
+
+待定：`generic` 是否等同「同義對映」；ILI 規則採 unique 或 all；`email` 與 `license` 屬性（現用佔位信箱與現站條款網址）；詞網代碼 `cwn` 與版本字串。
 
 ## 7. 第 1 天發現的問題
 
