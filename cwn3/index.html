@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中文詞彙網路 Chinese Wordnet 3.0</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: 頂部導覽＋單欄內容；與 Sense River 同一套紙、紺、金泥，襯線只用在漢字詞目與標題 */
 :root{color-scheme:light;--wash:radial-gradient(1100px 440px at 88% -8%,rgba(160,122,30,.13),transparent 62%),radial-gradient(900px 420px at 0% 0%,rgba(59,63,128,.11),transparent 60%),linear-gradient(180deg,#f6f4ee 0,#fdfcf8 520px);--topbar:rgba(253,252,248,.84);--lift:0 1px 2px rgba(20,22,40,.04),0 10px 28px rgba(20,22,40,.07);--bg:#fdfcf8;--surface:#ffffff;--surface2:#f2f1ec;--ink:#12152a;--ink2:#3c4057;--ink3:#666b82;--line:#e3e2da;--accent:#3b3f80;--accent-ink:#fff;--accent-soft:#ecedf8;--gold:#a07a1e;--att:#1f7a52;--pro:#a07a1e;--inf:#8a4a9c;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#4a3aa7;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
@@ -381,6 +381,35 @@ html[data-lang="en"] .hero h1{font-size:clamp(30px,8vw,50px)}
 .hero .txt,.hero p{min-width:0;max-width:100%}
 .hero .txt{grid-template-columns:minmax(0,1fr)}
 .search input{min-width:0;width:100%}
+
+/* ---- revision: the earlier typefaces back (Noto Serif TC for headwords and headings, IBM Plex for text and ids); red kept to the logo and to data ---- */
+:root{--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--gold:#b98a2e;--quiet:#187d8c}
+:root[data-cwn-theme="dark"]{--gold:#e0b25a;--quiet:#6cc3d0}
+body{font-size:15px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+.mono,.sense .id,.news time,.tag,.pos,.state,.sr-legend .n,.dot{font-family:var(--mono)}
+.hero h1{font-weight:700;letter-spacing:.02em}
+.glyph{font:700 80px/1 var(--display)}
+.tiles .tile b{font:600 34px/1.15 var(--body)}
+.tiles .tile:nth-child(1) b,.tiles .tile:nth-child(2) b,.tiles .tile:nth-child(3) b{color:var(--ink)}
+.sense .def{font-weight:400}
+.sense .n{font:600 14px/36px var(--body)}
+.tok b{font-weight:500}.sr-words button{font:700 24px/1 var(--display)}
+.net .ctr{font-weight:700}.net text{font-weight:400}
+.evi .kwic,.srt .kwic,.ctx{font-family:var(--display);font-weight:400}
+.sr-k b{font-family:var(--body);font-weight:500;color:var(--ink)}
+.sr-slider input{accent-color:var(--accent)}
+.diag .tile b{font-family:var(--body);font-weight:600;color:var(--ink)}
+.node b,.foot b{font-family:var(--display)}
+.brand span.v{background:var(--ink);color:var(--bg)}
+mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
+.sense:hover .n,.sense.hit .n{background:var(--accent)}
+.sense.hit .def{color:var(--ink)}
+.net .sn.on circle,.net .sn:hover circle{fill:var(--accent)}
+.tag{color:var(--ink3);font-weight:500}
+.tokout{border-left-color:var(--accent)}
+.ac b{color:var(--accent)}
+.state{font-weight:500;letter-spacing:.02em}
 </style>
 
 <header class="top"><div class="in">
