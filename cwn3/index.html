@@ -7,11 +7,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: 頂部導覽＋單欄內容；與 Sense River 同一套紙、紺、金泥，襯線只用在漢字詞目與標題 */
-:root{color-scheme:light;--bg:#f4f4f1;--surface:#fbfbf9;--surface2:#ececea;--ink:#1a1d2b;--ink2:#4d5163;--ink3:#7d8195;--line:#d9dae0;--accent:#3b3f80;--accent-ink:#fff;--accent-soft:#e4e5f3;--gold:#a07a1e;--att:#1f7a52;--pro:#a07a1e;--inf:#8a4a9c;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#4a3aa7;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}
+:root{color-scheme:light;--wash:radial-gradient(1100px 440px at 88% -8%,rgba(160,122,30,.13),transparent 62%),radial-gradient(900px 420px at 0% 0%,rgba(59,63,128,.11),transparent 60%),linear-gradient(180deg,#f6f4ee 0,#fdfcf8 520px);--topbar:rgba(253,252,248,.84);--lift:0 1px 2px rgba(20,22,40,.04),0 10px 28px rgba(20,22,40,.07);--bg:#fdfcf8;--surface:#ffffff;--surface2:#f2f1ec;--ink:#12152a;--ink2:#3c4057;--ink3:#666b82;--line:#e3e2da;--accent:#3b3f80;--accent-ink:#fff;--accent-soft:#ecedf8;--gold:#a07a1e;--att:#1f7a52;--pro:#a07a1e;--inf:#8a4a9c;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#4a3aa7;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-cwn-theme="dark"]{color-scheme:dark;--wash:radial-gradient(1100px 420px at 88% -8%,rgba(217,180,90,.10),transparent 62%),radial-gradient(900px 400px at 0% 0%,rgba(185,189,242,.10),transparent 60%);--topbar:rgba(18,22,42,.82);--lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--wash),var(--bg);background-repeat:no-repeat;color:var(--ink);font:15px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
@@ -153,6 +152,17 @@ html[data-lang="en"] .zh{display:none!important}html:not([data-lang="en"]) .en{d
 .copy{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px;margin-top:8px}
 html[data-lang="en"] .hero h1{font-size:36px}
 .brand b span{font:inherit;color:inherit}
+/* ---- lighter paper: near-white ground with a soft wash at the top; content sits on white, lifted by shadow ---- */
+.top{background:var(--topbar);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.proto{background:color-mix(in oklab,var(--accent-soft) 70%,transparent)}
+.card,.netp,.evi,.ac{box-shadow:var(--lift)}
+.card,.netp{border-color:color-mix(in oklab,var(--line) 70%,transparent)}
+.search input{box-shadow:0 1px 2px rgba(20,22,40,.05)}
+.sense .def{color:var(--ink)}
+.themesw{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:13px;color:var(--ink2);margin-left:6px;flex:none}
+.themesw:hover{color:var(--ink);border-color:var(--accent)}
+
+
 /* ---- Sense River ---- */
 :root{--s7:#9a6b3f}
 .sr-idea{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px;max-width:980px}
@@ -255,13 +265,162 @@ html[data-lang="en"] .rel{grid-template-columns:7.4em minmax(0,1fr)}
 
 .cols{grid-template-columns:repeat(auto-fit,minmax(400px,1fr))}
 @media(max-width:480px){.cols{grid-template-columns:1fr}}
+
+/* ================= CWN identity =================
+   Design plan. Colour comes from the CWN logo itself: teal #54afbc, tomato #fe5c36, amber #ffb449, charcoal #434343.
+   Type: one sans throughout (Noto Sans TC + Lexend), heavy weights for headwords; no serif, no mono labels.
+   Shape: the logo is round nodes joined by thick strokes, so nodes are circles, controls are pills, and
+   the sense list is drawn as a chain of numbered nodes that match the nodes in the relation network.
+   Layout: left-aligned, flat panels on white; one soft wash in the brand colours at the top of the page. */
+:root{--display:"Lexend","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--body:"Lexend","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --bg:#ffffff;--surface:#ffffff;--surface2:#f1f6f6;--ink:#2b3033;--ink2:#4a5256;--ink3:#737d82;--line:#dde5e6;
+  --accent:#187d8c;--accent-ink:#ffffff;--accent-soft:#e3f2f4;--teal:#54afbc;--tomato:#ee4a24;--amber:#ffb449;--amber-soft:#fff1d9;
+  --gold:#ee4a24;--att:#187d8c;--pro:#b56a00;--inf:#7a55a8;
+  --s1:#2f9fad;--s2:#fe5c36;--s3:#f5a524;--s4:#5b6ee1;--s5:#d9488b;--s6:#5e9c3f;--s7:#8a6d3b;
+  --wash:radial-gradient(900px 380px at 92% -6%,rgba(255,180,73,.22),transparent 64%),radial-gradient(820px 400px at 4% -4%,rgba(84,175,188,.20),transparent 62%),radial-gradient(600px 300px at 55% -12%,rgba(254,92,54,.08),transparent 60%);
+  --topbar:rgba(255,255,255,.86);--lift:none}
+:root[data-cwn-theme="dark"]{--bg:#1c2124;--surface:#242a2e;--surface2:#2c3338;--ink:#f0f3f4;--ink2:#c3ccd0;--ink3:#93a0a6;--line:#3a444a;
+  --s1:#4fb6c4;--s2:#ff7350;--s3:#ffb449;--s4:#8f9df0;--s5:#ec6fa6;--s6:#86c065;--s7:#c09a5e;--teal:#3f9aa8;--accent:#6cc3d0;--accent-ink:#10262a;--accent-soft:#1f3a40;--tomato:#ff7350;--amber-soft:#3d3118;--gold:#ff7350;--att:#6cc3d0;--pro:#ffb449;--inf:#c2a3e6;
+  --wash:radial-gradient(900px 380px at 92% -6%,rgba(255,180,73,.10),transparent 64%),radial-gradient(820px 400px at 4% -4%,rgba(84,175,188,.14),transparent 62%);--topbar:rgba(28,33,36,.86)}
+body{font-size:15.5px;line-height:1.7}
+h1,h2,h3{font-weight:800;letter-spacing:0}
+.mono,.sense .id,.news time,.tag,.brand span,.pos,.state,.sr-legend .n,.dot{font-family:var(--body);font-variant-numeric:tabular-nums;letter-spacing:0}
+.eyebrow{display:none}
+/* header */
+.brand{gap:10px;align-items:center}.brand img{height:46px;width:auto;display:block}
+.brand b{display:none}.brand.noimg b{display:inline;font-weight:900;font-size:20px}
+.brand span.v{font-weight:700;font-size:12px;color:#fff;background:var(--tomato);border-radius:999px;padding:2px 9px}
+:root[data-cwn-theme="dark"] .brand img{background:#fff;border-radius:10px;padding:3px 8px}
+.top{border-bottom:0;box-shadow:0 1px 0 var(--line)}
+.top nav a{border-bottom:0;padding:8px 12px;border-radius:999px;font-weight:500;margin:9px 0}
+.top nav a[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.top nav a:hover:not([aria-current="page"]){background:var(--surface2)}
+.langsw,.themesw,.seg{border-radius:999px;border-width:1.5px}.langsw button,.seg button{padding:4px 12px}
+.proto{background:var(--amber-soft);color:var(--ink2)}
+@media(max-width:820px){.top nav a{margin:4px 0;padding:6px 11px}}
+/* hero */
+.hero h1{font-size:60px;font-weight:900;line-height:1.1;letter-spacing:.01em}
+html[data-lang="en"] .hero h1{font-size:50px}
+.hero p{font-size:17px}
+@media(max-width:860px){.hero h1{font-size:42px}}
+.search input{border:2px solid var(--ink);border-radius:999px;padding:12px 22px;box-shadow:none;background:var(--surface)}
+.search input:focus{border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.btn{border-radius:999px;border:0;background:var(--accent);padding:0 26px;font-weight:700}
+.ac{border-radius:18px;padding:6px;box-shadow:0 12px 32px rgba(43,48,51,.14)}.ac button{border-radius:12px}.ac b{color:var(--tomato)}
+.chip{border-width:1.5px;padding:3px 13px;font-weight:500}
+button.chip:hover,a.chip:hover{background:var(--accent-soft);border-color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+/* stats, layers, news */
+.tiles{border-top:2px solid var(--ink);border-bottom:0}
+.tiles .tile b{font:800 38px/1.1 var(--display)}
+.tiles .tile:nth-child(1) b{color:var(--accent)}.tiles .tile:nth-child(2) b{color:var(--tomato)}.tiles .tile:nth-child(3) b{color:var(--pro)}
+.sec{font-size:24px;margin-top:44px}
+.layers{border-top:2px solid var(--ink)}
+.layer small{font-weight:700;color:var(--accent);font-size:12.5px}
+.layer h3{font-size:19px}
+a.layer::after{content:none}
+a.layer:hover{background:var(--surface2)}a.layer:hover h3{color:var(--accent)}
+.news{border-top:2px solid var(--ink)}
+/* panels: flat tinted blocks, no shadow */
+.card,.netp{background:var(--surface2);border:0;border-radius:20px;box-shadow:none}
+.card.sr{background:var(--surface);border:1.5px solid var(--line)}
+pre{background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
+.tokout{background:var(--surface);border-left-color:var(--tomato)}
+.tok{border-radius:14px;background:var(--surface);border-width:1.5px}.tok b{font-family:var(--display);font-weight:800}
+/* entry head */
+.glyph{font:900 84px/1 var(--display)}
+.lex-head{border-bottom:2px solid var(--ink)}
+/* sense list as a chain of nodes */
+#senses{position:relative}
+.sense{position:relative;border-bottom:0;grid-template-columns:38px 1fr;gap:16px;padding:18px 0 22px}
+.sense .n{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 14px/36px var(--body);text-align:center;position:relative;z-index:1}
+.sense::before{content:"";position:absolute;left:16.5px;top:54px;bottom:-18px;width:3px;border-radius:2px;background:var(--line)}
+.sense:last-child::before{display:none}
+.sense:hover .n,.sense.hit .n{background:var(--tomato)}
+.sense.hit{background:none;box-shadow:none}.sense.hit .def{color:var(--tomato)}
+.sense .def{font-size:18px;font-weight:500;line-height:1.55}
+.pos{background:var(--amber-soft);color:var(--ink);border-radius:999px;padding:1px 9px;font-weight:600;font-size:12px}
+mark{color:var(--tomato);border-bottom:0;font-weight:700}
+.ex li{border-left:3px solid var(--line);border-radius:2px}
+.rl{font-weight:600;color:var(--ink3)}
+.plink{color:var(--accent);font-weight:500}
+.evi{background:var(--amber-soft);border-left:0;border-radius:14px;box-shadow:none}
+.evi .kwic,.srt .kwic,.ctx{font-family:var(--body);font-weight:500}
+.state{border:0;border-radius:999px;padding:2px 10px;font-weight:700;font-size:11.5px;text-transform:lowercase;display:inline-block}
+.state::first-letter{text-transform:uppercase}
+.state.att{background:var(--accent-soft);color:var(--att)}.state.pro{background:var(--amber-soft);color:var(--pro)}.state.inf{background:color-mix(in oklab,var(--inf) 14%,transparent);color:var(--inf)}
+.evi .state.pro{background:var(--surface)}
+.states .card{border-top:0}
+/* relation network drawn like the logo: thick rounded strokes, round nodes */
+.net .e{stroke-width:2.2;stroke-linecap:round}.net .spoke{stroke-width:2.2;stroke:var(--line)}
+.net .sn circle{fill:var(--teal)}.net .sn text{font:700 10px var(--body)}
+.net .sn.on circle,.net .sn:hover circle{fill:var(--tomato)}
+.net text{font-family:var(--body);font-weight:500}.net .ctr{font-family:var(--display);font-weight:900}
+.netp summary h3{font-size:16px}
+/* Sense River */
+.sr-words button{border-radius:50%;width:48px;height:48px;font:800 24px/1 var(--display);border-width:1.5px;background:var(--surface)}
+.sr-words button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.sr-k b{font-family:var(--display);font-weight:800;color:var(--tomato)}
+.sr-slider input{accent-color:var(--tomato)}
+.sr-river .bl{font-family:var(--body)}
+.srt .bar i{background:var(--pro)}
+/* global page */
+.node{border:0;background:var(--surface2);border-radius:18px}.node b{font-family:var(--display)}
+.node.hub{background:var(--ink);color:var(--bg)}.node.hub span{color:inherit;opacity:.8}
+.dl{border-top:2px solid var(--ink)}.tag{color:var(--tomato);font-weight:700}
+.diag .tile{background:var(--surface2);border:0;border-radius:20px}.diag .tile b{font-family:var(--display);font-weight:800;color:var(--tomato)}
+.copy{border-radius:999px;border-width:1.5px}
+.foot{background:var(--surface2);border-top:0}.foot b{font-family:var(--display)}
+.sense .n{color:#fff}
+.sr-words button{color:var(--ink2)}
+.top nav a[aria-current="page"]{border-bottom:0}
+@media(max-width:820px){.brand img{height:38px}}
+.hero h1{font-size:clamp(36px,9.6vw,60px)}
+html[data-lang="en"] .hero h1{font-size:clamp(30px,8vw,50px)}
+.hero .txt,.hero p{min-width:0;max-width:100%}
+.hero .txt{grid-template-columns:minmax(0,1fr)}
+.search input{min-width:0;width:100%}
+
+/* ---- revision: the earlier typefaces back (Noto Serif TC for headwords and headings, IBM Plex for text and ids); red kept to the logo and to data ---- */
+:root{--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--gold:#b98a2e;--quiet:#187d8c}
+:root[data-cwn-theme="dark"]{--gold:#e0b25a;--quiet:#6cc3d0}
+body{font-size:15px;line-height:1.65}
+h1,h2,h3{font-family:var(--display);font-weight:700}
+.mono,.sense .id,.news time,.tag,.pos,.state,.sr-legend .n,.dot{font-family:var(--mono)}
+.hero h1{font-weight:700;letter-spacing:.02em}
+.glyph{font:700 80px/1 var(--display)}
+.tiles .tile b{font:600 34px/1.15 var(--body)}
+.tiles .tile:nth-child(1) b,.tiles .tile:nth-child(2) b,.tiles .tile:nth-child(3) b{color:var(--ink)}
+.sense .def{font-weight:400}
+.sense .n{font:600 14px/36px var(--body)}
+.tok b{font-weight:500}.sr-words button{font:700 24px/1 var(--display)}
+.net .ctr{font-weight:700}.net text{font-weight:400}
+.evi .kwic,.srt .kwic,.ctx{font-family:var(--display);font-weight:400}
+.sr-k b{font-family:var(--body);font-weight:500;color:var(--ink)}
+.sr-slider input{accent-color:var(--accent)}
+.diag .tile b{font-family:var(--body);font-weight:600;color:var(--ink)}
+.node b,.foot b{font-family:var(--display)}
+.brand span.v{background:var(--ink);color:var(--bg)}
+mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
+.sense:hover .n,.sense.hit .n{background:var(--accent)}
+.sense.hit .def{color:var(--ink)}
+.net .sn.on circle,.net .sn:hover circle{fill:var(--accent)}
+.tag{color:var(--ink3);font-weight:500}
+.tokout{border-left-color:var(--accent)}
+.ac b{color:var(--accent)}
+.state{font-weight:500;letter-spacing:.02em}
+/* the relation network stays visible at every width */
+@media(max-width:860px){.emblem{display:block;min-height:0;max-width:380px;margin:0 auto}.hero{gap:8px}}
+@media(max-width:900px){.netp{max-width:none}.netp svg{max-width:420px;margin:0 auto}}
 </style>
 
 <header class="top"><div class="in">
-  <a class="brand" href="#home"><b><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></b><span>CWN 3.0</span></a>
+  <a class="brand" href="#home" aria-label="中文詞彙網路 Chinese Wordnet 3.0"><img class="l" src="assets/cwn-logo.svg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><b><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></b><span class="v">3.0</span></a>
   <nav aria-label="主選單">
     <a href="#home"><span class="zh">首頁</span><span class="en" lang="en">Home</span></a><a href="#lexicon"><span class="zh">詞彙查詢</span><span class="en" lang="en">Lexicon</span></a><a href="#tagger"><span class="zh">詞義標記</span><span class="en" lang="en">Sense tagger</span></a><a href="#diachrony"><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></a><a href="#global"><span class="zh">全球連結與下載</span><span class="en" lang="en">Global links &amp; downloads</span></a>
     <span class="langsw" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+    <button type="button" class="themesw" id="themesw" aria-pressed="false"><span class="zh">深色</span><span class="en" lang="en">Dark</span></button>
   </nav>
 </div></header>
 <div class="proto"><span class="zh">預覽版：全部詞條由底本 v.2022.08.01 建出；文案與版面待定稿。</span><span class="en" lang="en">Preview: all entries are built from base image v.2022.08.01. Copy and layout are not final.</span></div>
@@ -578,11 +737,11 @@ function renderLex(){
   const nev=ss.filter(s=>L.ev[s.id]).length;
   body.innerHTML=`<div class="lex-head"><div class="glyph" style="${cur.length>2?'font-size:48px':''}">${esc(cur)}</div><div class="meta">
     <div><span class="mono" style="color:var(--ink2)">${zs.map(esc).join('　')}</span></div>
-    <p>${t(`<b>${ss.length}</b> 個義項`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布 →`,`See ${esc(cur)} in Sense River →`)}</button></p>`:''}
+    <p>${t(`<b>${ss.length}</b> 個義項`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
-  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details ${matchMedia('(max-width:900px)').matches?'':'open'}><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
+  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details open><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
   body.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{posF=b.dataset.pos;renderLex()});
   if($('#to-sr'))$('#to-sr').onclick=()=>srOpen(cur);
   $('#lex-f').oninput=e=>{txtF=e.target.value;renderSenses()};
@@ -625,7 +784,7 @@ function netGeom(word,sr){
   list.forEach(x=>{const [wx,wy]=P(RW,x.a);x.links.forEach(l=>{const o=pos[l.i];used.add(l.k);
     g+=`<path class="e" data-ss="|${l.i}|" stroke="var(${RC[l.k]||'--ink3'})" d="M${o.x.toFixed(1)},${o.y.toFixed(1)}Q${(o.x*1.25).toFixed(1)},${(o.y*1.25).toFixed(1)} ${wx.toFixed(1)},${wy.toFixed(1)}"/>`})});
   list.forEach((x,j)=>{const [wx,wy]=P(RW,x.a),deg=x.a*180/Math.PI,right=Math.cos(x.a)>=0,ok=has(x.w);
-    g+=`<g class="wn" data-wi="${j}" data-ss="|${[...new Set(x.links.map(l=>l.i))].join('|')}|" tabindex="0" role="button" aria-label="${esc(x.w)}"><circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="4.5" fill="var(${ok?'--gold':'--surface'})" stroke="var(${ok?'--gold':'--ink3'})" stroke-width="1.5"/>
+    g+=`<g class="wn" data-wi="${j}" data-ss="|${[...new Set(x.links.map(l=>l.i))].join('|')}|" tabindex="0" role="button" aria-label="${esc(x.w)}"><circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="4.5" fill="var(${ok?'--amber':'--surface'})" stroke="var(${ok?'--amber':'--ink3'})" stroke-width="2"/>
       <text class="wl" transform="translate(${wx.toFixed(1)},${wy.toFixed(1)}) rotate(${n>24?(right?deg:deg+180).toFixed(1):0})" x="${right?9:-9}" y="4" text-anchor="${right?'start':'end'}">${esc(x.w)}</text></g>`});
   sr.forEach(o=>{g+=`<g class="sn" data-si="${o.i}" data-ss="|${o.i}|" tabindex="0" role="button" aria-label="${t('義項','sense')} ${o.i+1}"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="9" fill="var(--accent)"/><text x="${o.x.toFixed(1)}" y="${(o.y+3.3).toFixed(1)}" text-anchor="middle">${o.i+1}</text></g>`});
   const fs=word.length>3?11:word.length>2?15:word.length>1?20:26;
@@ -640,7 +799,7 @@ function renderNet(){
   if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞在底本中沒有語意關係。','This word has no semantic relations in the base image.');return}
   const {g,list,n,used}=netGeom(cur,sr);
   box.innerHTML=`<svg class="net${n>40?' dense':''}" viewBox="-206 -206 412 412" role="img" aria-label="${esc(cur)} 的語意關係網路：${sr.length} 個義項連到 ${n} 個詞">${g}</svg>`;
-  $('#net-legend').innerHTML=Object.keys(RC).filter(k=>used.has(k)).map(k=>`<span><i class="sw" style="background:var(${RC[k]});height:3px;width:16px;border-radius:0"></i>${REL[k]}</span>`).join('')+`<span><i class="sw" style="background:var(--gold);border-radius:50%"></i>${t('可點進的詞','has an entry')}</span>`;
+  $('#net-legend').innerHTML=Object.keys(RC).filter(k=>used.has(k)).map(k=>`<span><i class="sw" style="background:var(${RC[k]});height:3px;width:16px;border-radius:0"></i>${REL[k]}</span>`).join('')+`<span><i class="sw" style="background:var(--amber);border-radius:50%"></i>${t('可點進的詞','has an entry')}</span>`;
   const base=t(`${sr.length} 個義項有語意關係，連到 ${n} 個詞${ss.length>sr.length?`；另 ${ss.length-sr.length} 個義項沒有關係邊`:''}。`,`${sr.length} sense${sr.length>1?'s':''} linked to ${n} word${n>1?'s':''}${ss.length>sr.length?`; ${ss.length-sr.length} without relations`:''}.`)+NET_HINT();
   info.dataset.base=base;info.textContent=base;
   const svg=$('svg',box);
@@ -853,6 +1012,9 @@ attachAC($('#home-search'),$('#home-q'));attachAC($('#lex-search'),$('#lex-q'));
 $('#lex-sugg').onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
 
 document.querySelectorAll('.langsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function setTheme(d){const r=document.documentElement;if(d)r.dataset.cwnTheme='dark';else delete r.dataset.cwnTheme;const b=$('#themesw');b.setAttribute('aria-pressed',!!d);b.querySelector('.zh').textContent=d?'淺色':'深色';b.querySelector('.en').textContent=d?'Light':'Dark';try{localStorage.setItem('cwn-theme',d?'dark':'light')}catch(_){}}
+$('#themesw').onclick=()=>setTheme(document.documentElement.dataset.cwnTheme!=='dark');
+try{if(localStorage.getItem('cwn-theme')==='dark')setTheme(true)}catch(_){}
 setLang(LANG);
 $('#copy-bib').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#bib').textContent);b.dataset.ok='1';b.querySelectorAll('span').forEach(s=>s.dataset.o=s.dataset.o||s.textContent);b.querySelector('.zh').textContent='已複製';b.querySelector('.en').textContent='Copied';setTimeout(()=>b.querySelectorAll('span').forEach(s=>s.textContent=s.dataset.o),1500)}catch(_){const r=document.createRange();r.selectNodeContents($('#bib'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
 </script>
