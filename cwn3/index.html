@@ -7,11 +7,10 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: 頂部導覽＋單欄內容；與 Sense River 同一套紙、紺、金泥，襯線只用在漢字詞目與標題 */
-:root{color-scheme:light;--bg:#f4f4f1;--surface:#fbfbf9;--surface2:#ececea;--ink:#1a1d2b;--ink2:#4d5163;--ink3:#7d8195;--line:#d9dae0;--accent:#3b3f80;--accent-ink:#fff;--accent-soft:#e4e5f3;--gold:#a07a1e;--att:#1f7a52;--pro:#a07a1e;--inf:#8a4a9c;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#4a3aa7;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}}
-:root[data-theme="dark"]{color-scheme:dark;--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}
+:root{color-scheme:light;--wash:radial-gradient(1100px 440px at 88% -8%,rgba(160,122,30,.13),transparent 62%),radial-gradient(900px 420px at 0% 0%,rgba(59,63,128,.11),transparent 60%),linear-gradient(180deg,#f6f4ee 0,#fdfcf8 520px);--topbar:rgba(253,252,248,.84);--lift:0 1px 2px rgba(20,22,40,.04),0 10px 28px rgba(20,22,40,.07);--bg:#fdfcf8;--surface:#ffffff;--surface2:#f2f1ec;--ink:#12152a;--ink2:#3c4057;--ink3:#666b82;--line:#e3e2da;--accent:#3b3f80;--accent-ink:#fff;--accent-soft:#ecedf8;--gold:#a07a1e;--att:#1f7a52;--pro:#a07a1e;--inf:#8a4a9c;--s1:#2a78d6;--s2:#eb6834;--s3:#1baf7a;--s4:#eda100;--s5:#e87ba4;--s6:#4a3aa7;--display:"Noto Serif TC","Songti TC","PMingLiU",serif;--body:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-cwn-theme="dark"]{color-scheme:dark;--wash:radial-gradient(1100px 420px at 88% -8%,rgba(217,180,90,.10),transparent 62%),radial-gradient(900px 400px at 0% 0%,rgba(185,189,242,.10),transparent 60%);--topbar:rgba(18,22,42,.82);--lift:0 1px 2px rgba(0,0,0,.3),0 10px 28px rgba(0,0,0,.28);--bg:#12162a;--surface:#1a1f35;--surface2:#232942;--ink:#eef0f7;--ink2:#b9bdd0;--ink3:#8489a3;--line:#2e3450;--accent:#b9bdf2;--accent-ink:#12162a;--accent-soft:#262c4f;--gold:#d9b45a;--att:#5cc596;--pro:#d9b45a;--inf:#c79ad6;--s1:#3987e5;--s2:#d95926;--s3:#199e70;--s4:#c98500;--s5:#d55181;--s6:#9085e9}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--wash),var(--bg);background-repeat:no-repeat;color:var(--ink);font:15px/1.65 var(--body);-webkit-font-smoothing:antialiased}
 a{color:var(--accent)}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
@@ -153,6 +152,16 @@ html[data-lang="en"] .zh{display:none!important}html:not([data-lang="en"]) .en{d
 .copy{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:3px 10px;cursor:pointer;font-size:13px;margin-top:8px}
 html[data-lang="en"] .hero h1{font-size:36px}
 .brand b span{font:inherit;color:inherit}
+/* ---- lighter paper: near-white ground with a soft wash at the top; content sits on white, lifted by shadow ---- */
+.top{background:var(--topbar);-webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px)}
+.proto{background:color-mix(in oklab,var(--accent-soft) 70%,transparent)}
+.card,.netp,.evi,.ac{box-shadow:var(--lift)}
+.card,.netp{border-color:color-mix(in oklab,var(--line) 70%,transparent)}
+.search input{box-shadow:0 1px 2px rgba(20,22,40,.05)}
+.sense .def{color:var(--ink)}
+.themesw{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:4px 9px;cursor:pointer;font-size:13px;color:var(--ink2);margin-left:6px;flex:none}
+.themesw:hover{color:var(--ink);border-color:var(--accent)}
+
 /* ---- Sense River ---- */
 :root{--s7:#9a6b3f}
 .sr-idea{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:8px 32px;max-width:980px}
@@ -262,6 +271,7 @@ html[data-lang="en"] .rel{grid-template-columns:7.4em minmax(0,1fr)}
   <nav aria-label="主選單">
     <a href="#home"><span class="zh">首頁</span><span class="en" lang="en">Home</span></a><a href="#lexicon"><span class="zh">詞彙查詢</span><span class="en" lang="en">Lexicon</span></a><a href="#tagger"><span class="zh">詞義標記</span><span class="en" lang="en">Sense tagger</span></a><a href="#diachrony"><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></a><a href="#global"><span class="zh">全球連結與下載</span><span class="en" lang="en">Global links &amp; downloads</span></a>
     <span class="langsw" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
+    <button type="button" class="themesw" id="themesw" aria-pressed="false"><span class="zh">深色</span><span class="en" lang="en">Dark</span></button>
   </nav>
 </div></header>
 <div class="proto"><span class="zh">預覽版：全部詞條由底本 v.2022.08.01 建出；文案與版面待定稿。</span><span class="en" lang="en">Preview: all entries are built from base image v.2022.08.01. Copy and layout are not final.</span></div>
@@ -853,6 +863,9 @@ attachAC($('#home-search'),$('#home-q'));attachAC($('#lex-search'),$('#lex-q'));
 $('#lex-sugg').onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
 
 document.querySelectorAll('.langsw button').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function setTheme(d){const r=document.documentElement;if(d)r.dataset.cwnTheme='dark';else delete r.dataset.cwnTheme;const b=$('#themesw');b.setAttribute('aria-pressed',!!d);b.querySelector('.zh').textContent=d?'淺色':'深色';b.querySelector('.en').textContent=d?'Light':'Dark';try{localStorage.setItem('cwn-theme',d?'dark':'light')}catch(_){}}
+$('#themesw').onclick=()=>setTheme(document.documentElement.dataset.cwnTheme!=='dark');
+try{if(localStorage.getItem('cwn-theme')==='dark')setTheme(true)}catch(_){}
 setLang(LANG);
 $('#copy-bib').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#bib').textContent);b.dataset.ok='1';b.querySelectorAll('span').forEach(s=>s.dataset.o=s.dataset.o||s.textContent);b.querySelector('.zh').textContent='已複製';b.querySelector('.en').textContent='Copied';setTimeout(()=>b.querySelectorAll('span').forEach(s=>s.textContent=s.dataset.o),1500)}catch(_){const r=document.createRange();r.selectNodeContents($('#bib'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
 </script>
