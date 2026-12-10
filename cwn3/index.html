@@ -773,6 +773,10 @@ ss.translate(lexicon="oewn")</pre>
 </div></footer>
 
 <script>
+// 語料查詢 API（lopentu/CwnWeb-search，經 Lopen 的 nginx 轉送至 unicorn）。
+window.CWN_SEARCH_API = window.CWN_SEARCH_API || "https://lopen.linguistics.ntu.edu.tw/cwn-search/api/v1";
+</script>
+<script>
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const qstr=p=>{const u=new URLSearchParams();Object.entries(p).forEach(([k,v])=>{if(v!==''&&v!=null&&v!==false)u.set(k,v)});return u.toString()};
@@ -1155,7 +1159,7 @@ async function mockApi(path,q){
   throw nf('Unknown endpoint.');
 }
 
-const SR={mode:'word',q:{word:'',sense:'',semantic:''},w:null,c:null,s:null,m:null,meta:null,facets:null,zero:false,
+const CS={mode:'word',q:{word:'',sense:'',semantic:''},w:null,c:null,s:null,m:null,meta:null,facets:null,zero:false,
   f:{corpus:'asbc',sense:'',pos:'',genre:'',medium:'',min:'',sort:'',seed:1,page:1,size:50}};
 const F0={sense:'',any:false,pos:'',genre:'',medium:'',min:'',sort:'',page:1};
 let wSeq=0,cSeq=0,sSeq=0,mSeq=0,srStarted=false;
@@ -1173,14 +1177,14 @@ const loadingHTML=()=>`<p class="empty" role="status">${t('載入中。','Loadin
 const posHTML=p=>String(Array.isArray(p)?p.join(','):p||'').split(',').filter(x=>x&&x!=='nom').map(x=>`<span class="pos">${esc(x)}</span>`).join('');
 const lexLink=(form,id,label)=>`<a href="?${esc(qstr(id?{cwnid:id}:{query:form}))}#lexicon" data-lexw="${esc(form)}"${id?` data-sid="${esc(id)}"`:''}>${label}</a>`;
 function openLex(form,id){go(form).then(()=>{if(id)setTimeout(()=>focusSense(id),80)})}
-function srURL(){if(location.hash!=='#search')return;const k={word:'sw',sense:'sid',semantic:'sq'}[SR.mode],v=SR.q[SR.mode];
+function srURL(){if(location.hash!=='#search')return;const k={word:'sw',sense:'sid',semantic:'sq'}[CS.mode],v=CS.q[CS.mode];
   try{history.replaceState(null,'','?'+qstr({mock:MOCK,[k]:v})+'#search')}catch(_){}}
 
 function srModeUI(){
-  document.querySelectorAll('#sr-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===SR.mode));
-  document.querySelectorAll('#v-search [data-pane]').forEach(p=>p.hidden=p.dataset.pane!==SR.mode);
-  const i=$('#sr-q'),M=SR.mode;
-  i.value=SR.q[M];
+  document.querySelectorAll('#sr-modes [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===CS.mode));
+  document.querySelectorAll('#v-search [data-pane]').forEach(p=>p.hidden=p.dataset.pane!==CS.mode);
+  const i=$('#sr-q'),M=CS.mode;
+  i.value=CS.q[M];
   i.placeholder=M==='word'?t('輸入一個詞，例如：打','Enter a word, e.g. 打'):M==='sense'?t('輸入義項編號，例如：05229131','Enter a sense ID, e.g. 05229131'):t('描述一個意思，例如：用手撞擊物體','Describe a meaning, e.g. 用手撞擊物體');
   $('#sr-ql').textContent=M==='word'?t('詞語','Word'):M==='sense'?t('義項編號','Sense ID'):t('語意描述','Meaning');
   $('#sr-hint').textContent=M==='word'?t('列出這個詞的 CWN 義項、各義項在兩個語料中的用例數，以及用例。點一個義項，用例表就只顯示該義項。','Lists the CWN senses of the word, the number of occurrences of each sense in the two corpora, and the occurrences. Select a sense to show only its occurrences.')
@@ -1188,34 +1192,34 @@ function srModeUI(){
     :t('以向量相似度比對你的描述與 CWN 的釋義及例句，列出最接近的義項。分數只表示排序，不代表義項判定。','Your description is compared with CWN definitions and examples by vector similarity, and the closest senses are listed. The score is for ranking only and is not a sense judgement.');
 }
 function srSubmit(v){v=v.trim();if(!v){$('#sr-q').focus();return}
-  if(SR.mode==='word')srWord(v);else if(SR.mode==='sense')srSense(v);else srSem(v);
-  const pane=$(`#v-search [data-pane="${SR.mode}"]`);if(pane&&pane.getBoundingClientRect().top>innerHeight*.7)pane.scrollIntoView({block:'start',behavior:reduceMotion()?'auto':'smooth'})}
+  if(CS.mode==='word')srWord(v);else if(CS.mode==='sense')srSense(v);else srSem(v);
+  const pane=$(`#v-search [data-pane="${CS.mode}"]`);if(pane&&pane.getBoundingClientRect().top>innerHeight*.7)pane.scrollIntoView({block:'start',behavior:reduceMotion()?'auto':'smooth'})}
 
 /* 詞語 */
 const isRP=s=>String(s||'').startsWith('RP:');
 async function srWord(form,opt={}){
   form=form.trim();if(!form)return;
-  SR.mode='word';SR.q.word=form;srModeUI();srURL();
+  CS.mode='word';CS.q.word=form;srModeUI();srURL();
   const my=++wSeq;cSeq++;
-  SR.w={st:'loading',form};SR.c=null;SR.zero=false;SR.f={...SR.f,...F0,sense:opt.sense||'',any:!!opt.sense};
+  CS.w={st:'loading',form};CS.c=null;CS.zero=false;CS.f={...CS.f,...F0,sense:opt.sense||'',any:!!opt.sense};
   renderWord();
   try{const [d,sd]=await Promise.all([api('/word/'+encodeURIComponent(form)),opt.sense&&!isRP(opt.sense)?api('/sense/'+encodeURIComponent(opt.sense)).catch(()=>null):null,srFacets()]);if(my!==wSeq)return;
-    SR.w={st:'ok',form,data:d};
+    CS.w={st:'ok',form,data:d};
     const tot=c=>occ(d,c);
     // 所有詞形的義項查詢以 /sense 的計數（涵蓋所有詞形）決定語料
-    const sc=c=>{const s=SR.f.sense;if(!s)return tot(c);if(SR.f.any&&sd&&sd.counts)return +sd.counts[c]||0;if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
-    if(!sc(SR.f.corpus)&&sc(SR.f.corpus==='asbc'?'semcor':'asbc'))SR.f.corpus=SR.f.corpus==='asbc'?'semcor':'asbc';
-  }catch(e){if(my!==wSeq)return;SR.w={st:'err',form,err:e}}
+    const sc=c=>{const s=CS.f.sense;if(!s)return tot(c);if(CS.f.any&&sd&&sd.counts)return +sd.counts[c]||0;if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
+    if(!sc(CS.f.corpus)&&sc(CS.f.corpus==='asbc'?'semcor':'asbc'))CS.f.corpus=CS.f.corpus==='asbc'?'semcor':'asbc';
+  }catch(e){if(my!==wSeq)return;CS.w={st:'err',form,err:e}}
   renderWord();announce($('#sr-word'));
-  if(SR.w.st==='ok'){const d=SR.w.data;if(occ(d,'asbc')||occ(d,'semcor')||(SR.f.any&&SR.f.sense))loadConc()}
+  if(CS.w.st==='ok'){const d=CS.w.data;if(occ(d,'asbc')||occ(d,'semcor')||(CS.f.any&&CS.f.sense))loadConc()}
   if(opt.focus)focusConc();
 }
-async function srFacets(){if(SR.facets)return;try{SR.facets=await api('/facets')}catch(_){SR.facets=null}}
+async function srFacets(){if(CS.facets)return;try{CS.facets=await api('/facets')}catch(_){CS.facets=null}}
 // 一個詞在某語料的全部用例數（含未標記）：v0.3 的 pos_counts；缺少時以義項、點類型與未標記數相加
 function occ(d,c){const pc=d&&d.pos_counts&&d.pos_counts[c];if(Array.isArray(pc))return pc.reduce((a,x)=>a+(+x.count||0),0);
   return (d.senses||[]).reduce((a,s)=>a+((s.counts||{})[c]||0),0)+(c==='asbc'?(d.rp||[]).reduce((a,r)=>a+(+r.count||0),0)+((d.untagged||{}).asbc||0):0)}
 // 詞類選單：該語料中這個詞出現過的詞類（pos_counts；pos 為 null 的損壞詞無法篩選，略去）
-function posList(c){const d=SR.w&&SR.w.data;if(!d)return[];const pc=d.pos_counts&&d.pos_counts[c];
+function posList(c){const d=CS.w&&CS.w.data;if(!d)return[];const pc=d.pos_counts&&d.pos_counts[c];
   if(Array.isArray(pc))return pc.filter(x=>typeof x.pos==='string'&&x.pos).map(x=>[x.pos,+x.count||0]);
   return [...new Set((d.senses||[]).flatMap(s=>Array.isArray(s.pos)?s.pos:String(s.pos||'').split(',')))].filter(p=>p&&p!=='nom').sort().map(p=>[p,null])}
 function posOptions(c){return`<option value="">${t('全部','All')}</option>`+posList(c).map(([p,n])=>`<option value="${esc(p)}">${esc(p)}${LANG==='zh'&&L&&L.pos[p]?' '+esc(L.pos[p]):''}${n!=null?' ('+nf0(n)+')':''}</option>`).join('')}
@@ -1224,10 +1228,10 @@ function wordStats(d){
   const rp=d.rp||[],ta=ss.reduce((x,s)=>x+s.a,0)+rp.reduce((x,r)=>x+r.count,0),th=ss.reduce((x,s)=>x+s.h,0);
   return {ss,rp,ta,th};
 }
-function senseLabel(id){const w=SR.w&&SR.w.data;if(!id)return'';if(isRP(id))return t('點類型：','Dot type: ')+rpName(id.slice(3));
+function senseLabel(id){const w=CS.w&&CS.w.data;if(!id)return'';if(isRP(id))return t('點類型：','Dot type: ')+rpName(id.slice(3));
   const i=w?w.senses.findIndex(s=>s.sense_id===id):-1;return i<0?'cwn:'+id:t(`義項 ${i+1}`,`Sense ${i+1}`)}
 function renderWord(){
-  const el=$('#sr-word'),w=SR.w;
+  const el=$('#sr-word'),w=CS.w;
   if(!w){el.innerHTML=startHTML('word');return}
   if(w.st==='loading'){el.innerHTML=loadingHTML();return}
   if(w.st==='err'){
@@ -1244,15 +1248,15 @@ function renderWord(){
   const head=!ss.length&&!rp.length?t('CWN 沒有收錄這個詞的義項，語料中的用例也都沒有義項或點類型標記。','CWN has no senses for this word, and none of its corpus occurrences carries a sense or dot type.'):ss.length?t(`CWN 收錄 <b>${ss.length}</b> 個義項，其中 <b>${used.length}</b> 個在語料中有用例。`,`<b>${ss.length}</b> CWN sense${ss.length>1?'s':''}, <b>${used.length}</b> with occurrences in the corpora.`):t('CWN 沒有收錄這個詞的義項；ASBC 中的用例由專有名詞的規則多義偵測標上點類型。','CWN has no senses for this word. Its ASBC occurrences were labelled with a dot type by regular polysemy detection for proper nouns.');
   const hu=Math.max(0,occ(d,'semcor')-th);
   const totals=t(`已標記的用例：ASBC ${nf0(ta)} 個、SemCor ${nf0(th)} 個${un?`；另有 ASBC ${nf0(un)} 個用例沒有候選義項，未標記`:''}${hu?`；SemCor 另有 ${nf0(hu)} 個用例不在人工標註範圍內`:''}。`,`Tagged occurrences: ${nf0(ta)} in ASBC and ${nf0(th)} in SemCor${un?`; another ${nf0(un)} ASBC occurrence${un>1?'s have':' has'} no candidate sense and ${un>1?'are':'is'} not tagged`:''}${hu?`; another ${nf0(hu)} SemCor occurrence${hu>1?'s fall':' falls'} outside the hand-annotated target words`:''}.`);
-  const fac=SR.facets||{},opts=(arr,v)=>(arr||[]).map(x=>`<option value="${esc(x.value)}"${x.value===v?' selected':''}>${esc(x.value)}</option>`).join('');
-  const f=SR.f;
+  const fac=CS.facets||{},opts=(arr,v)=>(arr||[]).map(x=>`<option value="${esc(x.value)}"${x.value===v?' selected':''}>${esc(x.value)}</option>`).join('');
+  const f=CS.f;
   el.innerHTML=`<div class="sr-head"><div class="glyph">${esc(d.form)}</div><div class="meta"><p>${head}</p><p style="font-size:14px">${totals}</p>${IX&&has(d.form)?`<p style="font-size:14px">${lexLink(d.form,null,t(`在詞彙查詢中開啟「${esc(d.form)}」`,`Open ${esc(d.form)} in the Lexicon`))}</p>`:''}</div></div>
   <h2 class="sec" id="sr-sh" tabindex="-1">${t('義項分布','Sense distribution')}</h2>
   <div class="legend"><span><i class="sw" style="background:var(--pro)"></i>ASBC · ${t('機器提議','proposed')}</span><span><i class="sw" style="background:var(--att)"></i>SemCor · ${t('人工標記','human')}</span><span>${t('占比的分母是該語料中這個詞已標記的用例數。點義項可篩選下方的用例。','Share is out of the tagged occurrences of this word in each corpus. Select a sense to filter the occurrences below.')}</span></div>
   <div class="tw"><table class="sd"><caption class="vh">${t('各義項的用例數','Occurrences per sense')}</caption><thead><tr><th class="num">#</th><th>${t('義項','Sense')}</th><th style="text-align:right">ASBC</th><th style="text-align:right">SemCor</th><th style="min-width:150px">${t('占比','Share')}</th><th style="text-align:right">${t('ASBC 平均機率','ASBC mean prob.')}</th></tr></thead>
-  <tbody>${used.map(row).join('')}${SR.zero?zero.map(zrow).join(''):''}</tbody>
+  <tbody>${used.map(row).join('')}${CS.zero?zero.map(zrow).join(''):''}</tbody>
   ${rp.length?`<tbody><tr class="grp"><th colspan="6">${t('專有名詞的點類型（規則多義偵測，僅 ASBC）','Dot types of proper nouns (regular polysemy detection, ASBC only)')}</th></tr>${rp.map(rprow).join('')}</tbody>`:''}</table></div>
-  ${zero.length&&!SR.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
+  ${zero.length&&!CS.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
   <h2 class="sec" id="sr-ch" tabindex="-1">${t('用例','Occurrences')}</h2>
   <div class="kf" id="sr-kf">
     <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" style="font-size:12px">${nf0(occ(d,'asbc'))}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" style="font-size:12px">${nf0(occ(d,'semcor'))}</span></button></div></div>
@@ -1272,11 +1276,11 @@ function renderWord(){
   syncFilters();renderConc();
 }
 function syncFilters(){
-  const f=SR.f,kf=$('#sr-kf');if(!kf)return;const sem=f.corpus==='semcor';
+  const f=CS.f,kf=$('#sr-kf');if(!kf)return;const sem=f.corpus==='semcor';
   kf.querySelectorAll('[data-corpus]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.corpus===f.corpus));
   const ps=kf.querySelector('[name=pos]');if(ps&&ps.dataset.c!==f.corpus){ps.innerHTML=posOptions(f.corpus);ps.dataset.c=f.corpus}
   kf.querySelectorAll('select').forEach(s=>{s.value=String(f[s.name]??'');if(s.value!==String(f[s.name]??''))s.value=''});
-  ['genre','medium','min'].forEach(n=>{kf.querySelector(`[name=${n}]`).disabled=sem||(n!=='min'&&!SR.facets)});
+  ['genre','medium','min'].forEach(n=>{kf.querySelector(`[name=${n}]`).disabled=sem||(n!=='min'&&!CS.facets)});
   kf.querySelectorAll('[name=sort] option[value*=prob]').forEach(o=>o.disabled=sem);
   kf.querySelector('[name=sense]').querySelectorAll('option[value^="RP:"]').forEach(o=>o.disabled=sem);
   kf.querySelector('[data-reseed]').hidden=f.sort!=='random';
@@ -1284,7 +1288,7 @@ function syncFilters(){
 }
 function setF(ch,{scroll=false}={}){
   if('sense' in ch&&!('any' in ch))ch={...ch,any:false};
-  Object.assign(SR.f,ch);const f=SR.f;
+  Object.assign(CS.f,ch);const f=CS.f;
   if(f.corpus==='semcor'){f.genre='';f.medium='';f.min='';if(f.sort==='prob'||f.sort==='-prob')f.sort='';if(isRP(f.sense))f.sense=''}
   if(f.pos&&!posList(f.corpus).some(([x])=>x===f.pos))f.pos='';
   if(!('page' in ch))f.page=1;
@@ -1292,13 +1296,13 @@ function setF(ch,{scroll=false}={}){
 }
 function focusConc(){const h=$('#sr-ch');if(!h)return;h.focus({preventScroll:true});h.scrollIntoView({block:'start',behavior:reduceMotion()?'auto':'smooth'})}
 function pickSense(id){
-  const d=SR.w.data,s=d.senses.find(x=>x.sense_id===id),c=SR.f.corpus,o=c==='asbc'?'semcor':'asbc';
+  const d=CS.w.data,s=d.senses.find(x=>x.sense_id===id),c=CS.f.corpus,o=c==='asbc'?'semcor':'asbc';
   const n=k=>isRP(id)?(k==='asbc'?1:0):s?((s.counts||{})[k]||0):0;
   return {sense:id,corpus:!n(c)&&n(o)?o:c};
 }
 async function loadConc(){
-  const w=SR.w;if(!w||w.st!=='ok')return;const f=SR.f,my=++cSeq;
-  SR.c={...(SR.c||{}),st:'loading'};renderConc();
+  const w=CS.w;if(!w||w.st!=='ok')return;const f=CS.f,my=++cSeq;
+  CS.c={...(CS.c||{}),st:'loading'};renderConc();
   const p={corpus:f.corpus};
   // v0.3：word 與 sense 可一起給（這個詞的該義項）；從義項查詢或語意搜尋進來時只給 sense，列出所有詞形的用例
   if(f.sense){p.sense=f.sense;if(!f.any||isRP(f.sense))p.word=w.form}else p.word=w.form;
@@ -1306,8 +1310,8 @@ async function loadConc(){
   if(f.corpus==='asbc'){if(f.genre)p.genre=f.genre;if(f.medium)p.medium=f.medium;if(f.min)p.min_prob=f.min}
   if(f.sort){p.sort=f.sort;if(f.sort==='random')p.seed=f.seed}
   p.page=f.page;p.size=f.size;
-  try{const d=await api('/concordance',p);if(my!==cSeq)return;SR.c={st:'ok',data:d}}
-  catch(e){if(my!==cSeq)return;if(e.code==='page_out_of_range'&&f.page>1){setF({page:1});return}SR.c={st:'err',err:e}}
+  try{const d=await api('/concordance',p);if(my!==cSeq)return;CS.c={st:'ok',data:d}}
+  catch(e){if(my!==cSeq)return;if(e.code==='page_out_of_range'&&f.page>1){setF({page:1});return}CS.c={st:'err',err:e}}
   renderConc();
 }
 function cut(s,n){s=String(s||'');return s.length<=n?s:s.slice(0,n)+'…'}
@@ -1321,7 +1325,7 @@ function renderConc(){
   if(had&&h&&(!a||a===document.body||!a.isConnected))h.focus({preventScroll:true});
 }
 function renderConc0(){
-  const kt=$('#sr-kt'),kc=$('#sr-kc'),pg=$('#sr-pg');if(!kt)return;const c=SR.c,f=SR.f;
+  const kt=$('#sr-kt'),kc=$('#sr-kc'),pg=$('#sr-pg');if(!kt)return;const c=CS.c,f=CS.f;
   if(!c){kt.innerHTML='';kc.textContent='';pg.innerHTML='';return}
   if(c.st==='loading'){kc.textContent=t('載入中。','Loading.');kt.classList.add('busy');kt.setAttribute('aria-busy','true');pg.querySelectorAll('button').forEach(b=>b.disabled=true);return}
   kt.classList.remove('busy');kt.removeAttribute('aria-busy');
@@ -1343,7 +1347,7 @@ function renderConc0(){
     :t(`${sem?'SemCor':'ASBC'}：第 ${nf0(a)}–${nf0(b)} 筆，共 ${nf0(d.total)} 筆`,`${sem?'SemCor':'ASBC'}: ${nf0(a)}–${nf0(b)} of ${nf0(d.total)}`))+(fl.length?t('（',' (')+fl.join(t('，',', '))+t('）',')'):'')+t('。','.');
   const sc=r=>{if(!r.sense_id)return`<span class="sid">${r.corpus==='semcor'?t('未標註','not annotated'):t('未標記','not tagged')}</span>`;
     if(isRP(r.sense_id))return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}">${esc(senseLabel(r.sense_id))}</button>`;
-    const s=SR.w.data.senses.find(x=>x.sense_id===r.sense_id),def=s?s.definition:'';
+    const s=CS.w.data.senses.find(x=>x.sense_id===r.sense_id),def=s?s.definition:'';
     return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}" title="${esc(def)}"><b style="font-weight:600">${esc(senseLabel(r.sense_id))}</b> <span style="color:var(--ink2);font-size:13px">${esc(cut(def,14))}</span></button>`};
   const pc=r=>r.corpus==='semcor'?(r.sense_id?`<span class="state hum">${t('人工標記','Human')}</span>`:`<span class="state non" title="${t('SemCor 只人工標註部分目標詞','SemCor annotates only its target words')}">${t('未標註','Not annotated')}</span>`)
     :r.sense_id?`<span class="state pro" title="${t('CwnSenseTagger 1.0 的機器提議，未經人工審定','Machine proposal by CwnSenseTagger 1.0, not reviewed')}">${t('機器提議','Proposed')}</span><span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span><div class="tg">CwnSenseTagger 1.0</div>`
@@ -1355,16 +1359,16 @@ function renderConc0(){
 
 /* 義項編號 */
 async function srSense(id){
-  id=id.trim().replace(/^cwn:/i,'');SR.mode='sense';SR.q.sense=id;srModeUI();srURL();
+  id=id.trim().replace(/^cwn:/i,'');CS.mode='sense';CS.q.sense=id;srModeUI();srURL();
   const my=++sSeq;
-  if(!/^[0-9a-z]{8,10}$/i.test(id)){SR.s={st:'bad',id};renderSense();return announce($('#sr-sense'))}
-  SR.s={st:'loading',id};renderSense();
-  try{const d=await api('/sense/'+encodeURIComponent(id));if(my!==sSeq)return;SR.s={st:'ok',id,data:d}}
-  catch(e){if(my!==sSeq)return;SR.s={st:'err',id,err:e}}
+  if(!/^[0-9a-z]{8,10}$/i.test(id)){CS.s={st:'bad',id};renderSense();return announce($('#sr-sense'))}
+  CS.s={st:'loading',id};renderSense();
+  try{const d=await api('/sense/'+encodeURIComponent(id));if(my!==sSeq)return;CS.s={st:'ok',id,data:d}}
+  catch(e){if(my!==sSeq)return;CS.s={st:'err',id,err:e}}
   renderSense();announce($('#sr-sense'));
 }
 function renderSense(){
-  const el=$('#sr-sense'),s=SR.s;
+  const el=$('#sr-sense'),s=CS.s;
   if(!s){el.innerHTML=startHTML('sense');return}
   if(s.st==='loading'){el.innerHTML=loadingHTML();return}
   if(s.st==='bad'){el.innerHTML=`<p class="empty">${t(`「${esc(s.id)}」不是 CWN 義項編號的格式。義項編號為 8 碼（義面為 10 碼）的數字或小寫英文字母，例如 05229131。`,`“${esc(s.id)}” is not a CWN sense ID. Sense IDs have 8 characters (10 for facets), digits or lowercase letters, e.g. 05229131.`)}</p>`;return}
@@ -1380,14 +1384,14 @@ function renderSense(){
 
 /* 語意搜尋 */
 async function srSem(q){
-  q=q.trim().slice(0,200);SR.mode='semantic';SR.q.semantic=q;srModeUI();srURL();
-  const my=++mSeq;SR.m={st:'loading',q};renderSem();
-  try{const d=await api('/semantic',{q,k:20});if(my!==mSeq)return;SR.m={st:'ok',q,data:d}}
-  catch(e){if(my!==mSeq)return;SR.m={st:'err',q,err:e}}
+  q=q.trim().slice(0,200);CS.mode='semantic';CS.q.semantic=q;srModeUI();srURL();
+  const my=++mSeq;CS.m={st:'loading',q};renderSem();
+  try{const d=await api('/semantic',{q,k:20});if(my!==mSeq)return;CS.m={st:'ok',q,data:d}}
+  catch(e){if(my!==mSeq)return;CS.m={st:'err',q,err:e}}
   renderSem();announce($('#sr-sem'));
 }
 function renderSem(){
-  const el=$('#sr-sem'),m=SR.m;
+  const el=$('#sr-sem'),m=CS.m;
   if(!m){el.innerHTML=startHTML('semantic');return}
   if(m.st==='loading'){el.innerHTML=loadingHTML();return}
   if(m.st==='err'){el.innerHTML=errHTML(m.err,'semantic');return}
@@ -1404,7 +1408,7 @@ function startHTML(mode){
   return`<div class="chips" style="margin-top:18px"><span style="font-size:13px;color:var(--ink2)">${t('試試','Try')}</span>${ex.map(x=>`<button type="button" class="chip" data-try="${esc(x)}">${esc(x)}</button>`).join('')}</div>`;
 }
 function renderMeta(){
-  const el=$('#sr-meta'),m=SR.meta;if(!el)return;
+  const el=$('#sr-meta'),m=CS.meta;if(!el)return;
   if(!m||m.st==='loading'){el.textContent='';return}
   if(m.st==='err'){el.textContent=m.err.code==='network'?t('查詢服務目前無法連線，查詢可能不會有結果。','The search service cannot be reached at the moment, so searches may fail.'):'';return}
   const s=m.stats||{},a=s.asbc||{},h=s.semcor||{},v=s.data_version||(m.health||{}).data_version||'';
@@ -1414,21 +1418,21 @@ function renderMeta(){
 async function srEnter(){
   if(srStarted)return;srStarted=true;
   $('#sr-mock').hidden=!MOCK;
-  SR.meta={st:'loading'};renderMeta();
-  try{const [health,stats]=await Promise.all([api('/health'),api('/stats').catch(()=>null)]);SR.meta={st:'ok',health,stats}}
-  catch(e){SR.meta={st:'err',err:e}}
+  CS.meta={st:'loading'};renderMeta();
+  try{const [health,stats]=await Promise.all([api('/health'),api('/stats').catch(()=>null)]);CS.meta={st:'ok',health,stats}}
+  catch(e){CS.meta={st:'err',err:e}}
   renderMeta();
 }
 // 非同步查詢完成時向螢幕閱讀器報告結果；錯誤訊息本身是 role=alert，不重複
 function announce(el){const L=$('#sr-live'),on=()=>el&&!el.hidden&&location.hash==='#search';if(!L||!on()||el.querySelector('.err'))return;const x=el.querySelector('.empty,.kcount,.sr-head .meta p,.sr-head .def');L.textContent='';setTimeout(()=>{if(on())L.textContent=x?x.textContent:''},50)}
 function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();renderSem();renderMeta()}
 
-(function srInit(){
+(function searchInit(){
   const V=$('#v-search');
   $('#sr-mock').hidden=!MOCK;
-  $('#sr-modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;SR.mode=b.dataset.mode;srModeUI();srURL()};
+  $('#sr-modes').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;CS.mode=b.dataset.mode;srModeUI();srURL()};
   $('#sr-form').onsubmit=e=>{e.preventDefault();srSubmit($('#sr-q').value)};
-  $('#sr-q').addEventListener('input',e=>{SR.q[SR.mode]=e.target.value});
+  $('#sr-q').addEventListener('input',e=>{CS.q[CS.mode]=e.target.value});
   V.addEventListener('click',e=>{
     const x=e.target.closest('[data-lexw],[data-try],[data-w],[data-sense],[data-occ],[data-zero],[data-corpus],[data-page],[data-reset],[data-reseed],[data-retry]');if(!x||!V.contains(x))return;
     if(x.dataset.lexw!=null){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!IX)return;e.preventDefault();openLex(x.dataset.lexw,x.dataset.sid);return}
@@ -1436,16 +1440,16 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
     if(x.dataset.w!=null){srWord(x.dataset.w);return}
     if(x.dataset.occ!=null){srWord(x.dataset.form,{sense:x.dataset.occ,focus:true});return}
     if(x.dataset.sense!=null){const id=x.dataset.sense,inTable=!!x.closest('.sd');
-      if(inTable&&SR.f.sense===id)setF({sense:''});else setF(pickSense(id),{scroll:inTable});return}
-    if(x.dataset.zero!=null){SR.zero=true;renderWord();const h=$('#sr-sh');if(h)h.focus({preventScroll:true});return}
-    if(x.dataset.corpus!=null){if(SR.f.corpus!==x.dataset.corpus)setF({corpus:x.dataset.corpus});return}
+      if(inTable&&CS.f.sense===id)setF({sense:''});else setF(pickSense(id),{scroll:inTable});return}
+    if(x.dataset.zero!=null){CS.zero=true;renderWord();const h=$('#sr-sh');if(h)h.focus({preventScroll:true});return}
+    if(x.dataset.corpus!=null){if(CS.f.corpus!==x.dataset.corpus)setF({corpus:x.dataset.corpus});return}
     if(x.dataset.page!=null){setF({page:+x.dataset.page});focusConc();return}
     if(x.dataset.reset!=null){setF({...F0});return}
     if(x.dataset.reseed!=null){setF({seed:1+Math.floor(Math.random()*2147483646)});return}
-    if(x.dataset.retry!=null){const r=x.dataset.retry;if(r==='word')srWord(SR.w.form);else if(r==='conc')loadConc();else if(r==='sense')srSense(SR.s.id);else srSem(SR.m.q)}
+    if(x.dataset.retry!=null){const r=x.dataset.retry;if(r==='word')srWord(CS.w.form);else if(r==='conc')loadConc();else if(r==='sense')srSense(CS.s.id);else srSem(CS.m.q)}
   });
   // 動作常會換掉被點的按鈕；焦點掉到 body 時移到目前的結果區
-  V.addEventListener('click',()=>{const a=document.activeElement;if(!a||a===document.body||!a.isConnected||!a.getClientRects().length){const p=$(`#v-search [data-pane="${SR.mode}"]`);if(p)p.focus({preventScroll:true})}});
+  V.addEventListener('click',()=>{const a=document.activeElement;if(!a||a===document.body||!a.isConnected||!a.getClientRects().length){const p=$(`#v-search [data-pane="${CS.mode}"]`);if(p)p.focus({preventScroll:true})}});
   V.addEventListener('change',e=>{const s=e.target.closest('#sr-kf select');if(!s)return;
     const v=s.value,ch={[s.name]:s.name==='size'?+v:v};
     if(s.name==='sense'&&v)Object.assign(ch,pickSense(v));
