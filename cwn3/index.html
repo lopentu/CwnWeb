@@ -410,6 +410,9 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 .tokout{border-left-color:var(--accent)}
 .ac b{color:var(--accent)}
 .state{font-weight:500;letter-spacing:.02em}
+/* the relation network stays visible at every width */
+@media(max-width:860px){.emblem{display:block;min-height:0;max-width:380px;margin:0 auto}.hero{gap:8px}}
+@media(max-width:900px){.netp{max-width:none}.netp svg{max-width:420px;margin:0 auto}}
 </style>
 
 <header class="top"><div class="in">
@@ -738,7 +741,7 @@ function renderLex(){
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
-  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details ${matchMedia('(max-width:900px)').matches?'':'open'}><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
+  <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details open><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
   body.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{posF=b.dataset.pos;renderLex()});
   if($('#to-sr'))$('#to-sr').onclick=()=>srOpen(cur);
   $('#lex-f').oninput=e=>{txtF=e.target.value;renderSenses()};
