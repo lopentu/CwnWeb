@@ -1,0 +1,54 @@
+-- 1280
+PASS nav to lexicon shows default 打
+PASS filter count 顯示 3 / 125
+PASS visible count matches 3
+PASS no-match message
+PASS cleared filter
+PASS pos chip 顯示 102 / 125
+PASS lexicon in English after switch
+PASS diachrony English
+PASS diachrony back to zh
+PASS lexicon re-rendered zh when shown
+PASS search English placeholder
+PASS search 打 conc 50 rows
+PASS sense table complete, no duplicates
+PASS KWIC windows at most 12 chars
+PASS rapid re-query leaves only the new rows
+PASS semcor switch
+PASS back leaves search: #lexicon
+PASS permalink sense in view
+PASS mock word conc
+PASS mock sense filter
+PASS mock semantic -> occurrences
+PASS mock sense id
+PASS missing word
+PASS river word switch
+PASS lexicon -> sense river 心 (cold)
+PASS no console errors []
+-- 390
+PASS nav to lexicon shows default 打
+PASS filter count 顯示 3 / 125
+PASS visible count matches 3
+PASS no-match message
+PASS cleared filter
+PASS pos chip 顯示 102 / 125
+PASS lexicon in English after switch
+PASS diachrony English
+PASS diachrony back to zh
+PASS lexicon re-rendered zh when shown
+PASS search English placeholder
+PASS search 打 conc 50 rows
+PASS sense table complete, no duplicates
+PASS KWIC windows at most 12 chars
+PASS rapid re-query leaves only the new rows
+PASS semcor switch
+PASS back leaves search: #lexicon
+PASS permalink sense in view
+PASS mock word conc
+PASS mock sense filter
+PASS mock semantic -> occurrences
+PASS mock sense id
+PASS missing word
+PASS river word switch
+PASS lexicon -> sense river 心 (cold)
+PASS no console errors []
