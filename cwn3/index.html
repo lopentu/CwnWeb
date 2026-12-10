@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>中文詞彙網路 Chinese Wordnet 3.0</title>
 <link rel="icon" type="image/png" href="../assets/img/cwn-logo-256.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: 頂部導覽＋單欄內容；與 Sense River 同一套紙、紺、金泥，襯線只用在漢字詞目與標題 */
@@ -205,6 +206,9 @@ html[data-lang="en"] .hero h1{font-size:36px}
 .srt .cl{display:flex;gap:6px;align-items:center;font-weight:500}.srt .cl i{width:10px;height:10px;border-radius:2px;flex:none}
 .srt .bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}.srt .bar i{display:block;height:100%;background:var(--accent)}
 .srt .fine{font-size:11.5px;color:var(--ink3)}
+/* 用例與證據帳本的佛典引文各要十幾個襯線字型檔；在畫面外時先不排版，字型檔也就等捲到時才下載 */
+.srt{content-visibility:auto;contain-intrinsic-size:auto 96px}
+#ledger-card{content-visibility:auto;contain-intrinsic-size:auto 640px}
 @media(max-width:860px){.sr-main{grid-template-columns:1fr}.sr-legend{max-height:200px}.sr-ctl{justify-items:start}.sr-gran{grid-template-columns:1fr}.srt{grid-template-columns:1fr}}
 
 /* ---- polish pass: quieter chrome, one signature (the relation network), rules instead of boxes ---- */
@@ -335,6 +339,8 @@ table.kw .p{font-family:var(--mono);font-size:12.5px}
 .mt{font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .kind{display:inline-block;font-size:11.5px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
 .busy{opacity:.5;transition:opacity .15s}
+/* 用例表常在義項分布表下方、畫面之外：先不排版，捲到時才排；高度估計由 renderConc0 依列數設定 */
+#sr-kt{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0 0;font-size:13.5px;color:var(--ink2)}
 .err{border-left:3px solid var(--s2);background:var(--surface);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0;color:var(--ink)}
 .err p{margin:0 0 6px}
@@ -409,7 +415,13 @@ pre{background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
 .sense{position:relative;border-bottom:0;grid-template-columns:38px 1fr;gap:16px;padding:18px 0 22px}
 .sense .n{width:36px;height:36px;border-radius:50%;background:var(--teal);color:#fff;font:700 14px/36px var(--body);text-align:center;position:relative;z-index:1}
 .sense::before{content:"";position:absolute;left:16.5px;top:54px;bottom:-18px;width:3px;border-radius:2px;background:var(--line)}
-.sense:last-child::before{display:none}
+.sense:last-child::before,.sense.end::before{display:none}
+.sense[hidden]{display:none}
+/* 畫面外的義項不排版也不繪製：打 有 125 個義項、六千多個版面物件。佛典例句用 Noto Serif TC，
+   Google Fonts 把它切成上百個小檔，只有排版到的字才會下載；每下載一個檔，Chrome 就重排整頁。
+   延後畫面外的義項，字型檔隨捲動才載入，每次重排也只涉及畫面上的義項。
+   padding 與負 margin 抵銷，讓按鈕的焦點框不被裁切；min-width:0 讓視窗變窄時欄寬能跟著縮。 */
+.sense>.n+div{content-visibility:auto;contain-intrinsic-size:auto 240px;padding:4px;margin:-4px;min-width:0}
 .sense:hover .n,.sense.hit .n{background:var(--tomato)}
 .sense.hit{background:none;box-shadow:none}.sense.hit .def{color:var(--tomato)}
 .sense .def{font-size:18px;font-weight:500;line-height:1.55}
@@ -691,7 +703,7 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
 
 
   <h2 class="sec"><span class="zh">證據帳本：兩種連結法各提議什麼</span><span class="en" lang="en">Evidence ledger: what two linkers propose</span></h2>
-  <div class="card tw">
+  <div class="card tw" id="ledger-card">
     <table>
       <thead><tr><th><span class="zh">典籍</span><span class="en" lang="en">Work</span></th><th><span class="zh">年代</span><span class="en" lang="en">Date</span></th><th><span class="state att">ATTESTED</span><span class="zh">語境</span><span class="en" lang="en">Context</span></th><th><span class="state pro">PROPOSED</span><span class="zh">BGE 檢索</span><span class="en" lang="en">BGE retrieval</span></th><th><span class="state pro">PROPOSED</span>DottedWSD</th></tr></thead>
       <tbody id="ledger"></tbody>
@@ -779,6 +791,9 @@ window.CWN_SEARCH_API = window.CWN_SEARCH_API || "https://lopen.linguistics.ntu.
 </script>
 <script>
 const $=(s,r=document)=>r.querySelector(s);
+const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+// 背景預取：在瀏覽器空閒時再做，不和首屏所需的請求搶頻寬與主執行緒
+const idle=f=>'requestIdleCallback' in window?requestIdleCallback(()=>f(),{timeout:4000}):setTimeout(f,1500);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const qstr=p=>{const u=new URLSearchParams();Object.entries(p).forEach(([k,v])=>{if(v!==''&&v!=null&&v!==false)u.set(k,v)});return u.toString()};
 let MOCK='';try{MOCK=new URLSearchParams(location.search).get('mock')||'';if(MOCK==='0')MOCK=''}catch(_){}
@@ -789,11 +804,13 @@ const t=(zh,en)=>LANG==='en'?en:zh;
 const REL=new Proxy({}, {get:(_,k)=>(LANG==='en'?REL_EN:REL_ZH)[k]});
 function setLang(l){LANG=l==='en'?'en':'zh';document.documentElement.dataset.lang=LANG;document.documentElement.lang=LANG==='en'?'en':'zh-Hant';try{localStorage.setItem('cwn-lang',LANG)}catch(_){}
   document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  if(IX&&L){emblem();chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(CUR||!has(cur))renderLex()}
-  srRender()}
+  if(IX&&L){emblem();chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(lexInit&&(CUR||!has(cur))){if(shown('lexicon'))renderLex();else LEXD=true}}
+  if(SR.ready){if(shown('diachrony'))srUpdate();else SR.dirty=true}
+  if(shown('search'))srRender();else srDirty=true}
 const VIEWS=['home','lexicon','search','tagger','diachrony','global'];
 const DEMO=['打','心','空','法','意','性','識','情','水','走','吃','書','語言','快樂','電腦','打坐'];
-let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0;
+let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0, lexInit=false, LEXD=false, srDirty=false;
+const shown=v=>!$('#v-'+v).hidden;
 const cache={};
 
 function route(){
@@ -801,12 +818,15 @@ function route(){
   VIEWS.forEach(x=>{$('#v-'+x).hidden=x!==v});
   document.querySelectorAll('.top nav a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
   window.scrollTo(0,0);
-  if(v==='search')setTimeout(srEnter);
+  if(v==='search'){setTimeout(srEnter);if(srDirty){srDirty=false;srRender()}}
+  // 詞彙頁與語義河只在第一次顯示時才建；隱藏時改了語言，顯示時再重繪
+  if(v==='lexicon'){lexDefault();if(LEXD){LEXD=false;renderLex()}}
+  if(v==='diachrony')srShow();
 }
-addEventListener('hashchange',route); route();
+addEventListener('hashchange',route);
 
 const has=w=>!!IX&&Object.prototype.hasOwnProperty.call(IX.forms,w);
-function shard(w){const s=String(IX.forms[w]).padStart(2,'0');return cache[s]||(cache[s]=fetch(`data/lemma/${s}.json`).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}))}
+function shard(w){const s=String(IX.forms[w]).padStart(2,'0');if(!cache[s]){const p=cache[s]=J(`data/lemma/${s}.json`);p.catch(()=>{if(cache[s]===p)delete cache[s]})}return cache[s]}
 async function rawEntry(w){return has(w)?(await shard(w)).entries[w]:null}
 function norm(r){
   const fs=r.facets||[], all=[r,...fs];
@@ -819,7 +839,7 @@ function norm(r){
 }
 
 async function go(w){
-  cur=w.trim();posF='';txtF='';const my=++seq;
+  cur=w.trim();posF='';txtF='';lexInit=true;LEXD=false;const my=++seq;
   if(location.hash!=='#lexicon')location.hash='lexicon';else window.scrollTo(0,0);
   $('#lex-q').value=cur;$('#lex-sugg').innerHTML='';
   try{history.replaceState(null,'','?'+qstr({mock:MOCK,query:cur})+'#lexicon')}catch(_){}
@@ -827,6 +847,10 @@ async function go(w){
   $('#lex-body').innerHTML=`<p class="empty">${t('載入中。','Loading.')}</p>`;
   try{const raw=await rawEntry(cur);if(my!==seq)return;CUR=raw.map(norm);renderLex()}
   catch(e){if(my===seq)$('#lex-body').innerHTML=`<p class="empty">${t('這個詞條的資料沒有載入成功，請再試一次。','This entry failed to load. Please try again.')}</p>`}
+}
+function lexDefault(){
+  if(lexInit||!IX)return;lexInit=true;const my=++seq;$('#lex-q').value=cur;
+  rawEntry(cur).then(raw=>{if(my===seq){CUR=raw.map(norm);renderLex()}}).catch(()=>{if(my===seq)$('#lex-body').innerHTML=`<p class="empty">${t('資料沒有載入成功，請重新整理頁面。','Data failed to load. Please reload the page.')}</p>`});
 }
 function chips(el){el.innerHTML='<span style="font-size:13px;color:var(--ink3)">'+t('試試','Try')+'</span>'+DEMO.map(w=>`<button type="button" class="chip" data-w="${esc(w)}">${esc(w)}</button>`).join('');
   el.onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)}}
@@ -849,17 +873,24 @@ function renderLex(){
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
   <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details open><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
-  body.querySelectorAll('[data-pos]').forEach(b=>b.onclick=()=>{posF=b.dataset.pos;renderLex()});
+  const pb=body.querySelectorAll('[data-pos]');pb.forEach(b=>b.onclick=()=>{posF=b.dataset.pos;pb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.pos===posF));lexFilter()});
   if($('#to-sr'))$('#to-sr').onclick=()=>srOpen(cur);
-  $('#lex-f').oninput=e=>{txtF=e.target.value;renderSenses()};
+  $('#lex-f').oninput=e=>{txtF=e.target.value;lexFilter()};
   renderSenses();renderNet();
 }
+// 篩選只切換既有義項的 hidden，不重建整份清單（打 有 125 個義項，重建一次在手機上要數百毫秒）
+function lexFilter(){
+  const ss=CUR,el=$('#senses');if(!ss||!el)return;let n=0,last=null;
+  el.querySelectorAll('.sense').forEach(a=>{const s=ss[+a.dataset.si];
+    const ok=(!posF||s.pos.split(',').includes(posF))&&(!txtF||s.def.includes(txtF)||s.ex.join('').includes(txtF));
+    if(a.hidden===ok)a.hidden=!ok;a.classList.remove('end');if(ok){n++;last=a}});
+  if(last&&last!==el.lastElementChild)last.classList.add('end');
+  $('#lex-none').hidden=n>0;
+  $('#lex-count').textContent=n===ss.length?'':t(`顯示 ${n} / ${ss.length}`,`showing ${n} of ${ss.length}`);
+}
 function renderSenses(){
-  const ss=CUR; let shown=0;
-  $('#senses').innerHTML=ss.map((s,i)=>{
-    if(posF&&!s.pos.split(',').includes(posF))return'';
-    if(txtF&&!(s.def.includes(txtF)||s.ex.join('').includes(txtF)))return'';
-    shown++;
+  const ss=CUR;
+  $('#senses').innerHTML=`<p class="empty" id="lex-none" hidden>${t('沒有符合的義項。','No matching senses.')}</p>`+ss.map((s,i)=>{
     const rel=Object.entries(s.rel).map(([k,v])=>`<span class="rl">${REL[k]||k}</span><div class="chips">`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')+'</div>').join('');
     const pwn=s.pwn.length?`<div class="rel"><span class="rl">WordNet</span><div class="chips">${ILI[s.id]?`<span class="chip static mono" title="${t('跨語言概念索引，已寫入 WN-LMF','Interlingual Index, written to the WN-LMF export')}" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="${t('只有舊版編號','legacy offset only')} ${esc(p.id)}">${esc(p.word||'?')}${t('（舊編號）',' (legacy id)')}</span>`).join('')}</div></div>`:'';
     const fac=s.facets.length?`<ul class="facets">${s.facets.map(f=>`<li><span class="pos">${esc((f.pos||[]).join(','))}</span>${t('義面','facet')} <span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${f.id}</span>${f.def&&f.def!==s.def?'　'+esc(f.def):''}</li>`).join('')}</ul>`:'';
@@ -872,8 +903,8 @@ function renderSenses(){
       <p class="def">${esc(s.def)}</p>
       <ul class="ex">${ex2.map(x=>`<li>${hl(x)}</li>`).join('')}</ul>
       ${more.length?`<details class="more"><summary>${t(`其餘 ${more.length} 個例句`,`${more.length} more example${more.length>1?'s':''}`)}</summary><ul class="ex">${more.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></details>`:''}
-      ${fac}${rel?`<div class="rel">${rel}</div>`:''}${pwn}${evi}</div></article>`}).join('')||`<p class="empty">${t('沒有符合的義項。','No matching senses.')}</p>`;
-  $('#lex-count').textContent=shown===ss.length?'':t(`顯示 ${shown} / ${ss.length}`,`showing ${shown} of ${ss.length}`);
+      ${fac}${rel?`<div class="rel">${rel}</div>`:''}${pwn}${evi}</div></article>`}).join('');
+  lexFilter();
   $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b)return go(b.dataset.w);const p=e.target.closest('[data-pl]');if(p){const u=location.origin+location.pathname+'?cwnid='+p.dataset.pl;const o=p.textContent;navigator.clipboard.writeText(u).then(()=>{p.textContent=t('已複製','copied');setTimeout(()=>p.textContent=o,1400)}).catch(()=>{p.textContent=u})}};
   $('#senses').onmouseover=e=>{const a=e.target.closest('[data-si]');if(a)netFocus(+a.dataset.si)};
   $('#senses').onmouseleave=()=>netFocus(null);
@@ -913,9 +944,9 @@ function renderNet(){
   svg.onmouseover=e=>{const s=e.target.closest('.sn');if(s)netFocus(+s.dataset.si)};
   svg.onmouseleave=()=>netFocus(null);
   const act=async e=>{const s=e.target.closest('.sn'),w=e.target.closest('.wn');
-    if(s){const c=$('#s-'+s.dataset.si);if(c){c.scrollIntoView({block:'center',behavior:'smooth'});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),1600)}}
+    if(s){const c=$('#s-'+s.dataset.si);if(c){toSense(c,true);c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),1600)}}
     else if(w){const x=list[+w.dataset.wi];
-      svg.classList.add('foc');svg.querySelectorAll('[data-ss]').forEach(el=>el.classList.toggle('on',el===w||x.links.some(l=>el.dataset.ss.includes('|'+l.i+'|')&&(el.classList.contains('sn')||el.classList.contains('spoke')))));
+      svg.__on=undefined;svg.classList.add('foc');svg.querySelectorAll('[data-ss]').forEach(el=>el.classList.toggle('on',el===w||x.links.some(l=>el.dataset.ss.includes('|'+l.i+'|')&&(el.classList.contains('sn')||el.classList.contains('spoke')))));
       const draw=defs=>{info.innerHTML=`<b style="font:700 17px var(--display);color:var(--ink)">${esc(x.w)}</b> `+(has(x.w)?`<button type="button" class="chip" data-w="${esc(x.w)}">${t('開啟詞條','Open entry')}</button>`:`<span style="color:var(--ink3)">${t('（沒有獨立詞條）','(no entry of its own)')}</span>`)+
         x.links.map(l=>`<div>${t(`義項 ${l.i+1} 的${REL[l.k]||l.k}`,`${REL[l.k]||l.k} of sense ${l.i+1}`)}　<span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${l.id}</span>${defs[l.id]?'<br>'+esc(defs[l.id]):''}</div>`).join('')};
       draw({});
@@ -932,7 +963,14 @@ async function emblem(){
 }
 function focusSense(id){
   const i=(CUR||[]).findIndex(s=>s.id===id||s.facets.some(f=>f.id===id)); if(i<0)return;
-  const c=$('#s-'+i); if(c){c.scrollIntoView({block:'center'});c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2400)}
+  const c=$('#s-'+i); if(c){toSense(c);c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2400)}
+}
+// 畫面外義項的高度是估計值（content-visibility），第一次捲動的落點可能偏；附近的義項排版後再依實際位置校正
+function toSense(c,smooth){
+  const go=b=>c.scrollIntoView({block:'center',behavior:b});let n=0,y=-1;
+  const fix=()=>{const r=c.getBoundingClientRect();if(!c.isConnected||Math.abs(r.top+r.height/2-innerHeight/2)<24||scrollY===y||n++>5)return;y=scrollY;go('auto');requestAnimationFrame(()=>requestAnimationFrame(fix))};
+  if(smooth&&!reduceMotion()&&'onscrollend' in window){go('smooth');let done=false;const end=()=>{if(done)return;done=true;removeEventListener('scrollend',end);fix()};addEventListener('scrollend',end);setTimeout(end,1500)}
+  else{go('auto');requestAnimationFrame(()=>requestAnimationFrame(fix))}
 }
 function attachAC(form,input){
   const box=document.createElement('div');box.className='ac';box.setAttribute('role','listbox');form.appendChild(box);let sel=-1;
@@ -951,7 +989,7 @@ function attachAC(form,input){
   form.addEventListener('submit',close);
 }
 function netFocus(i){
-  const svg=$('#net svg');if(!svg)return;const info=$('#net-info');
+  const svg=$('#net svg');if(!svg||svg.__on===i)return;svg.__on=i;const info=$('#net-info');
   if(i===null||!svg.querySelector(`.sn[data-si="${i}"]`)){svg.classList.remove('foc');svg.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));if(i===null)info.textContent=info.dataset.base;return}
   svg.classList.add('foc');svg.querySelectorAll('[data-ss]').forEach(el=>el.classList.toggle('on',el.dataset.ss.includes('|'+i+'|')));
   const s=CUR[i];info.innerHTML=`<b style="color:var(--ink)">${t('義項','Sense')} ${i+1}</b>　${esc(s.def)}<br>`+Object.entries(s.rel).map(([k,v])=>`${REL[k]||k}${t('：',': ')}${v.map(x=>esc(x[0])).join('、')}`).join('　');
@@ -976,11 +1014,10 @@ const LEDGER=[
  ['T2076','1004','如何是無位真人。師便','打','云。無位真人是什麼',['●','74','convey (a message)'],['○','74','convey (a message)']]];
 function renderDia(){
   $('#ledger').innerHTML=LEDGER.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono" style="white-space:nowrap">${r[1]}</td><td class="ctx">${esc(r[2])}<mark>${r[3]}</mark>${esc(r[4])}</td>${[r[5],r[6]].map(p=>`<td><span class="dot">${p[0]} ${p[1]}</span><br><span style="font-size:12.5px;color:var(--ink2)">${p[2]}</span></td>`).join('')}</tr>`).join('');
-  srInit();
 }
 
 /* ---------- Sense River: granularity-adaptive sense distribution over time ---------- */
-const SR={words:['心','空','法','意','性','識','情','打'],word:'打',k:8,mode:'gloss',measure:'mass',sel:null,era:null,shown:6,cache:{},ready:false,D:null};
+const SR={words:['心','空','法','意','性','識','情','打'],word:'打',k:8,mode:'gloss',measure:'mass',sel:null,era:null,shown:6,cache:{},ready:false,dirty:false,D:null};
 const srFile=w=>'data/layers/sense-river/u'+w.codePointAt(0).toString(16).padStart(4,'0')+'.json';
 const srLeaves=(n,o=[])=>{if(n.children)n.children.forEach(c=>srLeaves(c,o));else o.push(n.id);return o};
 function srCut(root,k){
@@ -1055,11 +1092,11 @@ function srTokens(D){
   const cl=$('#sr-clear');if(cl)cl.onclick=()=>{SR.sel=null;SR.era=null;SR.shown=6;srUpdate()};
 }
 async function srUpdate(){
-  if(!SR.ready)return;const w=SR.word;
+  if(!SR.ready)return;SR.dirty=false;const w=SR.word;
   $('#sr-words').innerHTML=SR.words.map(x=>`<button type="button" data-w="${x}" aria-pressed="${x===w}">${x}</button>`).join('');
   document.querySelectorAll('#sr [data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===SR.mode));
   document.querySelectorAll('#sr [data-measure]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.measure===SR.measure));
-  let P;try{P=await (SR.cache[w]||(SR.cache[w]=J(srFile(w)).then(srPrep)))}catch(_){delete SR.cache[w];$('#sr-river').innerHTML=`<p class="empty">${t('語義河資料沒有載入成功。','Sense River data failed to load.')}</p>`;return}
+  let P;try{P=await srLoad(w)}catch(_){$('#sr-river').innerHTML=`<p class="empty">${t('語義河資料沒有載入成功。','Sense River data failed to load.')}</p>`;return}
   if(w!==SR.word)return;
   if(SR.k==null||SR.k>P.N)SR.k=Math.min(P.N,8);
   const D=SR.D=srDerive(P);if(SR.sel&&!D.clusters.some(c=>c.id===SR.sel))SR.sel=null;
@@ -1085,6 +1122,8 @@ function srInit(){
   $('#sr-k').addEventListener('input',e=>{SR.k=+e.target.value;srUpdate()});
   srUpdate();
 }
+function srShow(){if(!SR.ready)srInit();else if(SR.dirty)srUpdate()}
+function srLoad(w){if(!SR.cache[w]){const p=SR.cache[w]=J(srFile(w)).then(srPrep);p.catch(()=>{if(SR.cache[w]===p)delete SR.cache[w]})}return SR.cache[w]}
 function srOpen(w){if(SR.words.includes(w)){SR.word=w;SR.k=null;SR.sel=null;SR.era=null;SR.shown=6}location.hash='diachrony';if(SR.ready)srUpdate()}
 
 function renderLmf(){
@@ -1160,7 +1199,7 @@ async function mockApi(path,q){
   throw nf('Unknown endpoint.');
 }
 
-const CS={mode:'word',q:{word:'',sense:'',semantic:''},w:null,c:null,s:null,m:null,meta:null,facets:null,zero:false,
+const CS={mode:'word',q:{word:'',sense:'',semantic:''},w:null,c:null,s:null,m:null,meta:null,facets:null,zero:false,pre:null,
   f:{corpus:'asbc',sense:'',pos:'',genre:'',medium:'',min:'',sort:'',seed:1,page:1,size:50}};
 const F0={sense:'',any:false,pos:'',genre:'',medium:'',min:'',sort:'',page:1};
 let wSeq=0,cSeq=0,sSeq=0,mSeq=0,srStarted=false;
@@ -1203,6 +1242,8 @@ async function srWord(form,opt={}){
   CS.mode='word';CS.q.word=form;srModeUI();srURL();
   const my=++wSeq;cSeq++;
   CS.w={st:'loading',form};CS.c=null;CS.zero=false;CS.f={...CS.f,...F0,sense:opt.sense||'',any:!!opt.sense};
+  // 用例的第一頁與 /word 同時請求，省掉一次往返；/word 回來後若改了語料，loadConc 會發新的請求
+  CS.pre=null;if(!opt.sense){const p=concParams(form);CS.pre={key:qstr(p),pr:api('/concordance',p)};CS.pre.pr.catch(()=>{})}
   renderWord();
   try{const [d,sd]=await Promise.all([api('/word/'+encodeURIComponent(form)),opt.sense&&!isRP(opt.sense)?api('/sense/'+encodeURIComponent(opt.sense)).catch(()=>null):null,srFacets()]);if(my!==wSeq)return;
     CS.w={st:'ok',form,data:d,sd};
@@ -1305,17 +1346,20 @@ function pickSense(id){
   const n=k=>isRP(id)?(k==='asbc'?1:0):s?((s.counts||{})[k]||0):0;
   return {sense:id,corpus:!n(c)&&n(o)?o:c};
 }
-async function loadConc(){
-  const w=CS.w;if(!w||w.st!=='ok')return;const f=CS.f,my=++cSeq;
-  CS.c={...(CS.c||{}),st:'loading'};renderConc();
-  const p={corpus:f.corpus};
+function concParams(form){
+  const f=CS.f,p={corpus:f.corpus};
   // v0.3：word 與 sense 可一起給（這個詞的該義項）；從義項查詢或語意搜尋進來時只給 sense，列出所有詞形的用例
-  if(f.sense){p.sense=f.sense;if(!f.any||isRP(f.sense))p.word=w.form}else p.word=w.form;
+  if(f.sense){p.sense=f.sense;if(!f.any||isRP(f.sense))p.word=form}else p.word=form;
   if(f.pos)p.pos=f.pos;
   if(f.corpus==='asbc'){if(f.genre)p.genre=f.genre;if(f.medium)p.medium=f.medium;if(f.min)p.min_prob=f.min}
   if(f.sort){p.sort=f.sort;if(f.sort==='random')p.seed=f.seed}
-  p.page=f.page;p.size=f.size;
-  try{const d=await api('/concordance',p);if(my!==cSeq)return;CS.c={st:'ok',data:d}}
+  p.page=f.page;p.size=f.size;return p;
+}
+async function loadConc(){
+  const w=CS.w;if(!w||w.st!=='ok')return;const f=CS.f,my=++cSeq;
+  CS.c={...(CS.c||{}),st:'loading'};renderConc();
+  const p=concParams(w.form),pre=CS.pre;CS.pre=null;
+  try{const d=await (pre&&pre.key===qstr(p)?pre.pr:api('/concordance',p));if(my!==cSeq)return;CS.c={st:'ok',data:d}}
   catch(e){if(my!==cSeq)return;if(e.code==='page_out_of_range'&&f.page>1){setF({page:1});return}CS.c={st:'err',err:e}}
   renderConc();
 }
@@ -1358,6 +1402,7 @@ function renderConc0(){
     :r.sense_id?`<span class="state pro" title="${t('CwnSenseTagger 1.0 的機器提議，未經人工審定','Machine proposal by CwnSenseTagger 1.0, not reviewed')}">${t('機器提議','Proposed')}</span><span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span><div class="tg">CwnSenseTagger 1.0</div>`
     :`<span class="state non" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出義項','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('未標記','Not tagged')}</span><span class="p">p —</span><div class="tg">CwnSenseTagger 1.0 · ${t('沒有候選義項','no candidate sense')}</div>`;
   const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
+  kt.style.containIntrinsicSize=`auto ${items.length*44+48}px`;
   kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('義項','Sense')}</th><th>${t('標記','Annotation')}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody>${items.map(r=>`<tr><td class="l ctxt">${esc(win(r.left,true))}</td><td class="h ctxt"><mark>${esc(r.hit)}</mark></td><td class="r ctxt">${esc(win(r.right))}</td><td>${sc(r)}</td><td>${pc(r)}</td><td class="mt">${mt(r)}</td></tr>`).join('')}</tbody></table></div>`;
   pg.innerHTML=P>1?`<button type="button" class="pbtn" data-page="${d.page-1}"${d.page<=1?' disabled':''}>${t('上一頁','Previous')}</button><span>${t(`第 ${d.page} 頁，共 ${P} 頁`,`Page ${d.page} of ${P}`)}</span><button type="button" class="pbtn" data-page="${d.page+1}"${d.page>=P?' disabled':''}>${t('下一頁','Next')}</button>`:'';
 }
@@ -1465,14 +1510,15 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
   setTimeout(()=>{if(sw)srWord(sw);else if(sid)srSense(sid);else if(sq)srSem(sq)});
 })();
 
-const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
 Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({}))]).then(([ix,l,ili])=>{IX=ix;L=l;ILI=ili;
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
-  emblem();
+  // 首頁圖先載入；預設詞條（打）與語義河資料等瀏覽器空閒再預取，進入那兩頁時就不必等
+  const pre=()=>idle(()=>{if(!lexInit)shard(cur).catch(()=>{});srLoad(SR.word).catch(()=>{})});
+  emblem().then(pre,pre);
   let q=null,id=null;try{const sp=new URLSearchParams(location.search);q=sp.get('query');id=sp.get('cwnid')}catch(_){}
   if(id&&/^[0-9a-z]{8,10}$/.test(id))return J('data/index/lemmas.json').then(m=>{const w=m[id.slice(0,6)];return w?go(w).then(()=>focusSense(id)):go(id)});
   if(q)return go(q);
-  const my=++seq;return rawEntry(cur).then(raw=>{if(my===seq){CUR=raw.map(norm);$('#lex-q').value=cur;renderLex()}})})
+  if(shown('lexicon'))lexDefault()})
  .catch(()=>{$('#lex-body').innerHTML=`<p class="empty">${t('資料沒有載入成功，請重新整理頁面。','Data failed to load. Please reload the page.')}</p>`});
 $('#home-search').onsubmit=e=>{e.preventDefault();const q=$('#home-q').value.trim();if(q&&IX)go(q)};
 $('#lex-search').onsubmit=e=>{e.preventDefault();const q=$('#lex-q').value.trim();if(q&&IX)go(q)};
@@ -1484,6 +1530,7 @@ function setTheme(d){const r=document.documentElement;if(d)r.dataset.cwnTheme='d
 $('#themesw').onclick=()=>setTheme(document.documentElement.dataset.cwnTheme!=='dark');
 try{if(localStorage.getItem('cwn-theme')==='dark')setTheme(true)}catch(_){}
 setLang(LANG);
+route();
 $('#copy-bib').onclick=async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('#bib').textContent);b.dataset.ok='1';b.querySelectorAll('span').forEach(s=>s.dataset.o=s.dataset.o||s.textContent);b.querySelector('.zh').textContent='已複製';b.querySelector('.en').textContent='Copied';setTimeout(()=>b.querySelectorAll('span').forEach(s=>s.textContent=s.dataset.o),1500)}catch(_){const r=document.createRange();r.selectNodeContents($('#bib'));const s=getSelection();s.removeAllRanges();s.addRange(r)}};
 </script>
 </body>
