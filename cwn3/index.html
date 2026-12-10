@@ -413,6 +413,13 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 /* the relation network stays visible at every width */
 @media(max-width:860px){.emblem{display:block;min-height:0;max-width:380px;margin:0 auto}.hero{gap:8px}}
 @media(max-width:900px){.netp{max-width:none}.netp svg{max-width:420px;margin:0 auto}}
+/* highlight: navy instead of charcoal */
+:root{--navy:#1f3a68;--navy-ink:#ffffff}
+:root[data-cwn-theme="dark"]{--navy:#8fb0e6;--navy-ink:#10203a}
+.top nav a[aria-current="page"],.seg button[aria-pressed="true"],.brand span.v,.node.hub{background:var(--navy);color:var(--navy-ink)}
+.chip[aria-pressed="true"],.sr-words button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--navy-ink)}
+.lang-on,.langsw button[aria-pressed="true"]{background:color-mix(in oklab,var(--navy) 14%,transparent);color:var(--navy)}
+:root[data-cwn-theme="dark"] .langsw button[aria-pressed="true"]{color:var(--navy)}
 </style>
 
 <header class="top"><div class="in">
