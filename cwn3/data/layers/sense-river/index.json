@@ -1,0 +1,62 @@
+{
+ "source": "https://lopentu.github.io/sindia/ciwn/sense-river/",
+ "model": "lopentu/ckiplab-bert-base-chinese-DottedWSD",
+ "words": {
+  "心": {
+   "file": "u5fc3.json",
+   "senses": 13,
+   "tokens": 495,
+   "works": 65,
+   "reference": 66
+  },
+  "空": {
+   "file": "u7a7a.json",
+   "senses": 43,
+   "tokens": 495,
+   "works": 65,
+   "reference": 66
+  },
+  "法": {
+   "file": "u6cd5.json",
+   "senses": 14,
+   "tokens": 495,
+   "works": 64,
+   "reference": 66
+  },
+  "意": {
+   "file": "u610f.json",
+   "senses": 10,
+   "tokens": 495,
+   "works": 63,
+   "reference": 66
+  },
+  "性": {
+   "file": "u6027.json",
+   "senses": 5,
+   "tokens": 457,
+   "works": 62,
+   "reference": 66
+  },
+  "識": {
+   "file": "u8b58.json",
+   "senses": 4,
+   "tokens": 495,
+   "works": 64,
+   "reference": 66
+  },
+  "情": {
+   "file": "u60c5.json",
+   "senses": 9,
+   "tokens": 427,
+   "works": 58,
+   "reference": 66
+  },
+  "打": {
+   "file": "u6253.json",
+   "senses": 125,
+   "tokens": 391,
+   "works": 34,
+   "reference": 59
+  }
+ }
+}
