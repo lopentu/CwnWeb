@@ -268,11 +268,11 @@ html[data-lang="en"] .rel{grid-template-columns:7.4em minmax(0,1fr)}
 /* ---- 語料查詢 #search ---- */
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 select{font:inherit;color:inherit}
-.seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);max-width:100%}
-.seg button{border:0;background:transparent;padding:6px 14px;cursor:pointer;font-size:14px;color:var(--ink2)}
-.seg button+button{border-left:1px solid var(--line)}
-.seg button:hover{color:var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:500}
+#v-search .seg{display:inline-flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);max-width:100%}
+#v-search .seg button{border:0;background:transparent;padding:6px 14px;cursor:pointer;font-size:14px;color:var(--ink2)}
+#v-search .seg button+button{border-left:1px solid var(--line)}
+#v-search .seg button:hover{color:var(--ink)}
+#v-search .seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg);font-weight:500}
 .sr-bar{display:grid;gap:10px;margin:18px 0 0;justify-items:start}
 .sr-bar .search{width:100%;max-width:640px}
 .sr-bar .note{margin:0;max-width:72ch}
@@ -337,7 +337,7 @@ table.kw .p{font-family:var(--mono);font-size:12.5px}
 .pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0 0;font-size:13.5px;color:var(--ink2)}
 .err{border-left:3px solid var(--s2);background:var(--surface);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0;color:var(--ink)}
 .err p{margin:0 0 6px}
-@media(max-width:520px){.sr-head{grid-template-columns:1fr;gap:6px}.sr-head .glyph{font-size:44px}.seg button{padding:6px 11px}.kf select{font-size:16px}}
+@media(max-width:520px){.sr-head{grid-template-columns:1fr;gap:6px}.sr-head .glyph{font-size:44px}#v-search .seg button{padding:6px 11px}.kf select{font-size:16px}}
 
 /* ================= CWN identity =================
    Design plan. Colour comes from the CWN logo itself: teal #54afbc, tomato #fe5c36, amber #ffb449, charcoal #434343.
@@ -1204,7 +1204,7 @@ async function srWord(form,opt={}){
   CS.w={st:'loading',form};CS.c=null;CS.zero=false;CS.f={...CS.f,...F0,sense:opt.sense||'',any:!!opt.sense};
   renderWord();
   try{const [d,sd]=await Promise.all([api('/word/'+encodeURIComponent(form)),opt.sense&&!isRP(opt.sense)?api('/sense/'+encodeURIComponent(opt.sense)).catch(()=>null):null,srFacets()]);if(my!==wSeq)return;
-    CS.w={st:'ok',form,data:d};
+    CS.w={st:'ok',form,data:d,sd};
     const tot=c=>occ(d,c);
     // 所有詞形的義項查詢以 /sense 的計數（涵蓋所有詞形）決定語料
     const sc=c=>{const s=CS.f.sense;if(!s)return tot(c);if(CS.f.any&&sd&&sd.counts)return +sd.counts[c]||0;if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
@@ -1216,10 +1216,12 @@ async function srWord(form,opt={}){
 }
 async function srFacets(){if(CS.facets)return;try{CS.facets=await api('/facets')}catch(_){CS.facets=null}}
 // 一個詞在某語料的全部用例數（含未標記）：v0.3 的 pos_counts；缺少時以義項、點類型與未標記數相加
+// 語料按鈕上的數字：從義項查詢或語意搜尋進來（所有詞形）時用 /sense 的計數，否則是這個詞的用例數
+function corpusCount(c){const w=CS.w,f=CS.f;if(!w||!w.data)return 0;if(f.any&&f.sense&&!isRP(f.sense))return w.sd&&w.sd.counts?+w.sd.counts[c]||0:0;return occ(w.data,c)}
 function occ(d,c){const pc=d&&d.pos_counts&&d.pos_counts[c];if(Array.isArray(pc))return pc.reduce((a,x)=>a+(+x.count||0),0);
   return (d.senses||[]).reduce((a,s)=>a+((s.counts||{})[c]||0),0)+(c==='asbc'?(d.rp||[]).reduce((a,r)=>a+(+r.count||0),0)+((d.untagged||{}).asbc||0):0)}
 // 詞類選單：該語料中這個詞出現過的詞類（pos_counts；pos 為 null 的損壞詞無法篩選，略去）
-function posList(c){const d=CS.w&&CS.w.data;if(!d)return[];const pc=d.pos_counts&&d.pos_counts[c];
+function posList(c){const d=CS.w&&CS.w.data;if(!d||(CS.f.any&&CS.f.sense))return[];const pc=d.pos_counts&&d.pos_counts[c];
   if(Array.isArray(pc))return pc.filter(x=>typeof x.pos==='string'&&x.pos).map(x=>[x.pos,+x.count||0]);
   return [...new Set((d.senses||[]).flatMap(s=>Array.isArray(s.pos)?s.pos:String(s.pos||'').split(',')))].filter(p=>p&&p!=='nom').sort().map(p=>[p,null])}
 function posOptions(c){return`<option value="">${t('全部','All')}</option>`+posList(c).map(([p,n])=>`<option value="${esc(p)}">${esc(p)}${LANG==='zh'&&L&&L.pos[p]?' '+esc(L.pos[p]):''}${n!=null?' ('+nf0(n)+')':''}</option>`).join('')}
@@ -1259,9 +1261,9 @@ function renderWord(){
   ${zero.length&&!CS.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
   <h2 class="sec" id="sr-ch" tabindex="-1">${t('用例','Occurrences')}</h2>
   <div class="kf" id="sr-kf">
-    <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" style="font-size:12px">${nf0(occ(d,'asbc'))}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" style="font-size:12px">${nf0(occ(d,'semcor'))}</span></button></div></div>
+    <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" data-cc style="font-size:12px">${nf0(corpusCount('asbc'))}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" data-cc style="font-size:12px">${nf0(corpusCount('semcor'))}</span></button></div></div>
     <label>${t('義項','Sense')}<select name="sense"><option value="">${t('全部義項','All senses')}</option>${[...used,...ss.filter(s=>s.sense_id===f.sense&&!used.includes(s))].map(s=>`<option value="${esc(s.sense_id)}">${s.n}. ${esc(s.definition.length>22?s.definition.slice(0,22)+'…':s.definition)}</option>`).join('')}${rp.map(r=>`<option value="RP:${esc(r.type)}">RP · ${esc(rpName(r.type))}</option>`).join('')}</select></label>
-    <label>${t('詞類','POS')}<select name="pos" data-c="${f.corpus}">${posOptions(f.corpus)}</select></label>
+    <label>${t('詞類','POS')}<select name="pos" data-c="${f.corpus}${f.any?'*':''}">${posOptions(f.corpus)}</select></label>
     <label>${t('文類','Genre')}<select name="genre"><option value="">${t('全部','All')}</option>${opts(fac.genre,f.genre)}</select></label>
     <label>${t('媒體','Medium')}<select name="medium"><option value="">${t('全部','All')}</option>${opts(fac.medium,f.medium)}</select></label>
     <label>${t('最低機率','Min. probability')}<select name="min"><option value="">${t('不限','Any')}</option>${['0.5','0.6','0.7','0.8','0.9','0.95'].map(v=>`<option value="${v}">≥ ${v}</option>`).join('')}</select></label>
@@ -1277,8 +1279,8 @@ function renderWord(){
 }
 function syncFilters(){
   const f=CS.f,kf=$('#sr-kf');if(!kf)return;const sem=f.corpus==='semcor';
-  kf.querySelectorAll('[data-corpus]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.corpus===f.corpus));
-  const ps=kf.querySelector('[name=pos]');if(ps&&ps.dataset.c!==f.corpus){ps.innerHTML=posOptions(f.corpus);ps.dataset.c=f.corpus}
+  kf.querySelectorAll('[data-corpus]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.corpus===f.corpus);const n=b.querySelector('[data-cc]');if(n)n.textContent=nf0(corpusCount(b.dataset.corpus))});
+  const pk=f.corpus+(f.any?'*':''),ps=kf.querySelector('[name=pos]');if(ps&&ps.dataset.c!==pk){ps.innerHTML=posOptions(f.corpus);ps.dataset.c=pk}
   kf.querySelectorAll('select').forEach(s=>{s.value=String(f[s.name]??'');if(s.value!==String(f[s.name]??''))s.value=''});
   ['genre','medium','min'].forEach(n=>{kf.querySelector(`[name=${n}]`).disabled=sem||(n!=='min'&&!CS.facets)});
   kf.querySelectorAll('[name=sort] option[value*=prob]').forEach(o=>o.disabled=sem);
@@ -1446,7 +1448,7 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
     if(x.dataset.page!=null){setF({page:+x.dataset.page});focusConc();return}
     if(x.dataset.reset!=null){setF({...F0});return}
     if(x.dataset.reseed!=null){setF({seed:1+Math.floor(Math.random()*2147483646)});return}
-    if(x.dataset.retry!=null){const r=x.dataset.retry;if(r==='word')srWord(CS.w.form);else if(r==='conc')loadConc();else if(r==='sense')srSense(CS.s.id);else srSem(CS.m.q)}
+    if(x.dataset.retry!=null){const r=x.dataset.retry;if(r==='word')srWord(CS.w.form,CS.f.any&&CS.f.sense?{sense:CS.f.sense}:{});else if(r==='conc')loadConc();else if(r==='sense')srSense(CS.s.id);else srSem(CS.m.q)}
   });
   // 動作常會換掉被點的按鈕；焦點掉到 body 時移到目前的結果區
   V.addEventListener('click',()=>{const a=document.activeElement;if(!a||a===document.body||!a.isConnected||!a.getClientRects().length){const p=$(`#v-search [data-pane="${CS.mode}"]`);if(p)p.focus({preventScroll:true})}});
