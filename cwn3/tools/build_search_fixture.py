@@ -4,10 +4,9 @@
 用法：
     python build_search_fixture.py --data ../data --out ../data/mock/search.json
 
-回應格式依 cwn-search 的 docs/spec.md（API v1）。義項編號與釋義取自本站的底本資料；
+回應格式依 cwn-search 的 docs/spec.md（API v1，規格 v0.3 的 Response details）。義項編號與釋義取自本站的底本資料；
 用例文字全部是為示範而寫的句子，不是 ASBC 或 SemCor 的原文，計數也只是這些示範句的計數。
-兩個語料的用例都只輸出命中詞左右各 12 字以內的窗，與 API 相同。
-規格沒有寫明的欄位（/sense、/stats、/facets 的形狀）在 index.html 的 mock 說明中列出。
+兩個語料的用例都經 window() 輸出（左右各至多 12 字，且不重現完整句子），與 API 相同。
 只用標準函式庫；輸出是決定性的。
 """
 import argparse
@@ -77,8 +76,7 @@ ASBC_CP = [
     ("RP:location", "從", "出來後，我們沿著河堤", .71, "小說", "書", 1995),
 ]
 
-# SemCor：人工標記。SemCor 收有 ASBC 的句子，所以也只輸出左右各 12 字以內的窗（規格 v0.1 修訂）；
-# 這裡寫的是較長的示範句，輸出時截成窗。
+# SemCor：人工標記。SemCor 收有 ASBC 的句子，所以和 ASBC 一樣經 window() 輸出。
 SEMCOR_DA = [
     ("05229131", "每天放學後，他都會和同學在學校的球場", "一個小時的籃球才回家。", "VC"),
     ("05229131", "我", "網球已經十年了，最近膝蓋不太舒服。", "VC"),
@@ -92,6 +90,8 @@ SEMCOR_DA = [
     ("05229126", "爺爺年輕的時候", "過仗，常常跟我們講當年的事。", "VC"),
     ("05229133", "週末晚上我們幾個朋友常常一起", "牌。", "VC"),
     ("05229193", "他一邊讀書一邊", "零工，日子過得很辛苦。", "VC"),
+    (None, "兩個人在公園裡", "太極拳，動作很慢。", "VC"),
+    (None, "這件事從頭到尾都是他在", "點。", "VC"),
 ]
 
 COLLOCATES = {
@@ -117,6 +117,24 @@ GENRES = [("報導", 412310), ("評論", 98421), ("小說", 140882), ("散文", 
 MEDIA = [("報紙", 380221), ("雜誌", 301009), ("書", 240117), ("視聽媒體", 48220), ("其他", 6292)]
 
 
+CONTEXT_CHARS = 12
+
+
+def window(left: str, hit: str, right: str) -> tuple[str, str, str]:
+    """與 cwn-search backend 的 kwic.window 相同：左右各至多 12 字；若窗會涵蓋整句，
+    只留靠近命中詞的一半上下文，使任何一列都不重現完整句子。示範句視為完整句子。"""
+    n = CONTEXT_CHARS
+    whole = len(left) <= n and len(right) <= n
+    left, right = (left[-n:] if len(left) > n else left), right[:n]
+    if whole and (left or right):
+        budget = (len(left) + len(right)) // 2
+        keep_left = min(len(left), (budget + 1) // 2)
+        keep_right = min(len(right), budget - keep_left)
+        keep_left = min(len(left), budget - keep_right)
+        left, right = left[len(left) - keep_left:], right[:keep_right]
+    return left, hit, right
+
+
 def load_entry(data: Path, form: str):
     forms = json.loads((data / "index/forms.json").read_text())["forms"]
     shard = json.loads((data / f"lemma/{str(forms[form]).zfill(2)}.json").read_text())
@@ -124,7 +142,7 @@ def load_entry(data: Path, form: str):
 
 
 def sense_pos(r):
-    return ",".join(p for p in r.get("pos", []) if p != "nom") or ",".join(r.get("pos", []))
+    return list(r.get("pos", []))
 
 
 def examples(r):
@@ -141,20 +159,20 @@ def main():
 
     conc = {"asbc": [], "semcor": []}
     for i, (sid, l, r, pos, p, g, m, y) in enumerate(ASBC_DA):
-        assert len(l) <= 12 and len(r) <= 12, (l, r)
-        conc["asbc"].append({"corpus": "asbc", "sent_id": f"asbc:fx{i + 1:04d}", "left": l, "hit": "打",
+        l, _, r = window(l, "打", r)
+        conc["asbc"].append({"corpus": "asbc", "sent_id": f"asbc_fx_001:9{i + 1:05d}:1", "left": l, "hit": "打",
                              "right": r, "sense_id": sid, "prob": p, "is_rp": False, "pos": pos,
                              "meta": {"genre": g, "medium": m, "year": y}})
     for i, (sid, l, r, p, g, m, y) in enumerate(ASBC_CP):
-        assert len(l) <= 12 and len(r) <= 12, (l, r)
-        conc["asbc"].append({"corpus": "asbc", "sent_id": f"asbc:fx{i + 101:04d}", "left": l, "hit": "誠品",
+        l, _, r = window(l, "誠品", r)
+        conc["asbc"].append({"corpus": "asbc", "sent_id": f"asbc_fx_002:9{i + 1:05d}:1", "left": l, "hit": "誠品",
                              "right": r, "sense_id": sid, "prob": p, "is_rp": True, "pos": "Nb",
                              "meta": {"genre": g, "medium": m, "year": y}})
     for i, (sid, l, r, pos) in enumerate(SEMCOR_DA):
-        l, r = l[-12:], r[:12]
-        conc["semcor"].append({"corpus": "semcor", "sent_id": f"semcor:fx{i + 1:04d}", "left": l, "hit": "打",
+        l, _, r = window(l, "打", r)
+        conc["semcor"].append({"corpus": "semcor", "sent_id": f"semcor:FX_{i + 1:06d}-1", "left": l, "hit": "打",
                                "right": r, "sense_id": sid, "prob": None, "is_rp": False, "pos": pos,
-                               "meta": {"genre": None, "medium": None, "year": None, "title": None}})
+                               "meta": {"genre": None, "medium": None, "year": None}})
 
     def counts(form):
         c = {}
@@ -180,18 +198,34 @@ def main():
                     "mean_prob": {"asbc": round(sum(asbc) / len(asbc), 3) if asbc else None}}
             ss.append(item)
             if asbc or cc.get("semcor"):
-                senses[r["id"]] = {"sense_id": r["id"], "form": form, "pos": item["pos"],
+                senses[r["id"]] = {"sense_id": r["id"], "form": form, "lemma": r.get("lemma", r["id"][:6]),
+                                   "pos": item["pos"],
                                    "definition": r["def"], "counts": item["counts"],
                                    "mean_prob": item["mean_prob"],
-                                   "collocates": [{"word": w, "count": n} for w, n in COLLOCATES.get(r["id"], [])]}
+                                   "collocates": [{"word": w, "count": n} for w, n in
+                                                  sorted(COLLOCATES.get(r["id"], []), key=lambda x: (-x[1], x[0]))]}
         rp = {}
         for k, v in c.items():
             if k.startswith("RP:"):
                 rp[k[3:]] = len(v.get("asbc", []))
         untagged = sum(1 for row in conc["asbc"] if row["hit"] == form and not row["sense_id"])
+        pos_counts = {}
+        for corpus, rows in conc.items():
+            pc = {}
+            for row in rows:
+                if row["hit"] == form:
+                    pc[row["pos"]] = pc.get(row["pos"], 0) + 1
+            pos_counts[corpus] = [{"pos": k, "count": n} for k, n in sorted(pc.items(), key=lambda x: (-x[1], x[0]))]
         words[form] = {"form": form, "senses": ss,
                        "rp": [{"type": t, "count": n} for t, n in sorted(rp.items(), key=lambda x: -x[1])],
-                       "untagged": {"asbc": untagged}}
+                       "untagged": {"asbc": untagged}, "pos_counts": pos_counts}
+
+    # 語意搜尋結果中的其他詞：CWN 有義項、示範語料中沒有用例（/word 仍回應，計數為 0）
+    for form in sorted({f for f, *_ in SEMANTIC} - set(words)):
+        words[form] = {"form": form, "senses": [
+            {"sense_id": r["id"], "pos": sense_pos(r), "definition": r["def"],
+             "counts": {"asbc": 0, "semcor": 0}, "mean_prob": {"asbc": None}} for r in load_entry(data, form)],
+            "rp": [], "untagged": {"asbc": 0}, "pos_counts": {"asbc": [], "semcor": []}}
 
     sem = []
     for form, sid, score, kind in SEMANTIC:
@@ -204,8 +238,9 @@ def main():
         "_note": "Fixture for cwn3/index.html?mock=1. Sense IDs and definitions come from CWN v.2022.08.01; "
                  "all corpus text and counts are invented for the demo and are not ASBC or SemCor data.",
         "health": {"status": "ok", "data_version": DATA_VERSION},
-        "stats": {"asbc": {"sentences": 1396133, "tokens": 11245330, "tagged": 4821907},
-                  "semcor": {"sentences": 3054, "tokens": 51270, "tagged": 8912}},
+        "stats": {"data_version": DATA_VERSION,
+                  "asbc": {"sentences": 120000, "tokens": 960000, "tagged_tokens": 610000, "rp_tokens": 29000},
+                  "semcor": {"sentences": 3000, "tokens": 30000, "tagged_tokens": 3300, "rp_tokens": 0}},
         "facets": {"genre": [{"value": v, "count": n} for v, n in GENRES],
                    "medium": [{"value": v, "count": n} for v, n in MEDIA]},
         "word": words, "sense": senses, "concordance": conc, "semantic": sem,

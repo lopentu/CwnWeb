@@ -547,7 +547,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
     <h1><span class="zh">語料查詢：義項在語料中的用例</span><span class="en" lang="en">Corpus search: senses in use</span></h1>
     <p class="zh">查詢一個詞的各個 CWN 義項在中研院平衡語料庫（ASBC）與 CWN SemCor 中出現幾次，並閱讀用例；也可以用義項編號查詢單一義項，或用一段描述搜尋意思相近的義項。</p><p class="en" lang="en">Look up how often each CWN sense of a word occurs in the Academia Sinica Balanced Corpus (ASBC) and in CWN SemCor, and read the occurrences in context. You can also look up a single sense by its identifier, or search for senses by describing a meaning.</p>
   </div>
-  <div class="mockbar" id="sr-mock" hidden><p class="zh"><b>示範模式。</b>以下結果取自預先寫好的示範資料：義項編號與釋義來自 CWN，用例文字與所有數字則是為示範而編寫，不是 ASBC 或 SemCor 的內容。可查詢的詞為「打」與「誠品」；語意搜尋不論輸入什麼都回傳同一組結果。</p><p class="en" lang="en"><b>Fixture mode.</b> The results below come from prepared demonstration data. Sense identifiers and definitions are from CWN; the corpus text and all numbers were written for the demonstration and are not ASBC or SemCor content. The words available are 打 and 誠品. Semantic search returns the same results for any query.</p></div>
+  <div class="mockbar" id="sr-mock" hidden><p class="zh"><b>示範模式。</b>以下結果取自預先寫好的示範資料：義項編號與釋義來自 CWN，用例文字與所有數字則是為示範而編寫，不是 ASBC 或 SemCor 的內容。有用例的詞為「打」與「誠品」；語意搜尋結果中的其他詞只有義項，沒有用例。語意搜尋不論輸入什麼都回傳同一組結果。</p><p class="en" lang="en"><b>Fixture mode.</b> The results below come from prepared demonstration data. Sense identifiers and definitions are from CWN; the corpus text and all numbers were written for the demonstration and are not ASBC or SemCor content. Only 打 and 誠品 have occurrences; the other words in the semantic results have senses but no occurrences. Semantic search returns the same results for any query.</p></div>
   <div class="sr-bar">
     <div class="seg" role="group" aria-label="查詢方式 Search type" id="sr-modes"><button type="button" data-mode="word" aria-pressed="true"><span class="zh">詞語</span><span class="en" lang="en">Word</span></button><button type="button" data-mode="sense" aria-pressed="false"><span class="zh">義項編號</span><span class="en" lang="en">Sense ID</span></button><button type="button" data-mode="semantic" aria-pressed="false"><span class="zh">語意搜尋</span><span class="en" lang="en">Semantic search</span></button></div>
     <form class="search" id="sr-form" role="search"><label for="sr-q" class="vh" id="sr-ql"></label><input id="sr-q" type="search" maxlength="200" autocomplete="off" spellcheck="false"><button class="btn"><span class="zh">查詢</span><span class="en" lang="en">Search</span></button></form>
@@ -560,7 +560,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
   <div class="prov">
     <p><span class="state pro"><span class="zh">機器提議</span><span class="en" lang="en">Proposed</span></span><span class="zh">ASBC 的義項由 CwnSenseTagger 1.0 自動標記（模型 <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>，義項庫 CWN v.2022.08.01）。每筆都附模型機率，未經人工審定。</span><span class="en" lang="en">ASBC senses are assigned automatically by CwnSenseTagger 1.0 (model <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>, sense inventory CWN v.2022.08.01). Each occurrence carries the model probability and has not been reviewed by an annotator.</span></p>
     <p><span class="state hum"><span class="zh">人工標記</span><span class="en" lang="en">Human</span></span><span class="zh">CWN SemCor 的義項由人工標記。</span><span class="en" lang="en">CWN SemCor senses are annotated by hand.</span></p>
-    <p class="note" style="margin:0"><span class="zh">ASBC 受授權限制，CWN SemCor 的句子也取自 ASBC，因此兩個語料都只顯示命中詞前後各 12 字以內的文字，不提供完整句子或大量下載。</span><span class="en" lang="en">The ASBC is a licensed corpus, and the sentences in CWN SemCor are taken from it. For both corpora this page therefore shows text only in windows of at most 12 characters on each side of the word, and offers neither full sentences nor bulk export.</span></p>
+    <p class="note" style="margin:0"><span class="zh">ASBC 受授權限制，CWN SemCor 的句子也取自 ASBC，因此兩個語料都只顯示命中詞前後各 12 字以內的文字，不提供完整句子或大量下載。用例只取自每個詞、每個義項固定抽出的至多 2,000 筆公開樣本；篩選、排序與隨機抽樣都在這份樣本內進行，計數則涵蓋全部語料。</span><span class="en" lang="en">The ASBC is a licensed corpus, and the sentences in CWN SemCor are taken from it. For both corpora this page therefore shows text only in windows of at most 12 characters on each side of the word, and offers neither full sentences nor bulk export. Occurrences are drawn only from a fixed public sample of at most 2,000 per word and per sense; filters, sorting and random samples work within that sample, while the counts cover the whole corpus.</span></p>
   </div>
   <p class="sr-meta" id="sr-meta" aria-live="polite"></p>
   <p class="vh" id="sr-live" role="status"></p>
@@ -1118,34 +1118,38 @@ async function api(path,p={}){
   return j;
 }
 // 示範模式：依規格回應，資料來自 data/mock/search.json。?mock=error 模擬服務中斷，?mock=empty 模擬查無資料。
-// 規格未寫明形狀者採用以下假設：/sense → {sense_id, form, pos, definition, counts, mean_prob, collocates:[{word,count}]}；
-// /stats → {asbc:{sentences,tokens,tagged}, semcor:{…}}；/facets → {genre:[{value,count}], medium:[…]}；
-// 點類型（RP）的用例以 word＋sense=RP:<type> 一起查詢。
+// 形狀依規格 v0.3 的 Response details：用例只取自每個詞、義項及詞—義項組合固定抽出的至多 2,000 筆樣本（available）。
 let FX=null;
 function shuffle(a,seed){let s=seed>>>0||1;const r=()=>{s=s+0x6D2B79F5>>>0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
   a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)?o[k]:null;
 async function mockApi(path,q){
   FX=FX||J('data/mock/search.json');const fx=await FX;
   await new Promise(r=>setTimeout(r,180+Math.random()*220));
   if(MOCK==='error')throw new ApiErr(503,'unavailable','Simulated outage (fixture mode).');
-  const empty=MOCK==='empty',bad=m=>new ApiErr(400,'bad_request',m),nf=m=>new ApiErr(404,'not_found',m);
-  const int=(k,d,lo,hi)=>Math.min(hi,Math.max(lo,parseInt(q.get(k)||d,10)||d));
+  const empty=MOCK==='empty',bad=m=>new ApiErr(400,'invalid_parameter',m),nf=m=>new ApiErr(404,'not_found',m);
+  const int=(k,d,lo,hi)=>{if(!q.has(k))return d;const v=q.get(k);if(!/^-?\d+$/.test(v)||+v<lo||+v>hi)throw bad(`${k} must be an integer from ${lo} to ${hi}.`);return +v};
   let m;
   if(path==='/health')return fx.health;
   if(path==='/stats')return fx.stats;
   if(path==='/facets')return fx.facets;
-  if((m=path.match(/^\/word\/(.+)$/))){const w=decodeURIComponent(m[1]),d=!empty&&fx.word[w];if(!d)throw nf(`No data for ${w}.`);return d}
-  if((m=path.match(/^\/sense\/(.+)$/))){const id=decodeURIComponent(m[1]);let d=!empty&&fx.sense[id];
-    if(!d&&!empty)for(const w of Object.values(fx.word)){const s=w.senses.find(x=>x.sense_id===id);if(s){d={...s,form:w.form,collocates:[]};break}}
+  if((m=path.match(/^\/word\/(.+)$/))){const w=decodeURIComponent(m[1]),d=!empty&&own(fx.word,w);if(!d)throw nf(`No data for ${w}.`);return d}
+  if((m=path.match(/^\/sense\/(.+)$/))){const id=decodeURIComponent(m[1]).replace(/^cwn:/,'');let d=!empty&&own(fx.sense,id);
+    if(!d&&!empty)for(const w of Object.values(fx.word)){const s=w.senses.find(x=>x.sense_id===id);if(s){d={...s,form:w.form,lemma:id.slice(0,6),collocates:[]};break}}
     if(!d)throw nf(`No sense ${id}.`);return d}
-  if(path==='/concordance'){const c=q.get('corpus'),w=q.get('word'),s=q.get('sense'),mp=q.has('min_prob')?parseFloat(q.get('min_prob')):null;
+  if(path==='/concordance'){const c=q.get('corpus'),w=q.get('word'),s=(q.get('sense')||'').replace(/^cwn:/,''),mp=q.has('min_prob')?q.get('min_prob'):null;
+    if(mp!=null&&!(/^(?:0|1|0?\.\d+|0\.\d*|1\.0*)$/.test(mp)&&+mp>=0&&+mp<=1))throw bad('min_prob must be a number from 0 to 1.');
+    const seed=int('seed',0,0,2147483647);
+    if(q.has('sort')&&!['prob','-prob','random'].includes(q.get('sort')))throw bad('sort must be prob, -prob or random.');
     if(c!=='asbc'&&c!=='semcor')throw bad('corpus must be asbc or semcor.');if(!w&&!s)throw bad('word or sense is required.');
-    let rows=empty?[]:fx.concordance[c].filter(r=>(!w||r.hit===w)&&(!s||r.sense_id===s)&&(!q.get('pos')||r.pos===q.get('pos'))&&(!q.get('genre')||r.meta.genre===q.get('genre'))&&(!q.get('medium')||r.meta.medium===q.get('medium'))&&(mp==null||(r.prob!=null&&r.prob>=mp)));
+    if(c==='semcor')for(const k of ['genre','medium','min_prob'])if(q.has(k))throw bad(`'${k}' is not available for SemCor.`);
+    let rows=empty?[]:fx.concordance[c].filter(r=>(!w||r.hit===w)&&(!s||r.sense_id===s)&&(!q.get('pos')||r.pos===q.get('pos'))&&(!q.get('genre')||r.meta.genre===q.get('genre'))&&(!q.get('medium')||r.meta.medium===q.get('medium'))&&(mp==null||(r.prob!=null&&r.prob>=+mp)));
     const so=q.get('sort');
-    if(so==='prob'||so==='-prob'){const k=so==='prob'?1:-1;rows=[...rows].sort((a,b)=>k*((a.prob??-1)-(b.prob??-1)))}
-    else if(so==='random')rows=shuffle(rows,int('seed',0,0,2**31));
-    const pg=int('page',1,1,1e6),sz=int('size',50,1,200);
-    return {total:rows.length,page:pg,size:sz,items:rows.slice((pg-1)*sz,pg*sz)}}
+    if((so==='prob'||so==='-prob')&&c==='asbc'){const k=so==='prob'?1:-1;rows=[...rows].sort((a,b)=>a.prob==null?(b.prob==null?0:1):b.prob==null?-1:k*(a.prob-b.prob))}
+    else if(so==='random')rows=shuffle(rows,seed);
+    const pg=int('page',1,1,1e6),sz=int('size',50,1,200),av=Math.min(rows.length,2000);
+    if((pg-1)*sz>=2000)throw new ApiErr(400,'page_out_of_range','Page lies beyond the sample.');
+    return {total:rows.length,available:av,page:pg,size:sz,items:rows.slice(0,av).slice((pg-1)*sz,pg*sz)}}
   if(path==='/semantic'){const s=q.get('q')||'';if(!s.trim())throw bad('q is required.');if(s.length>200)throw bad('q must be at most 200 characters.');
     const k=int('k',20,1,50),items=empty?[]:fx.semantic.slice(0,k);return {total:items.length,page:1,size:k,items}}
   throw nf('Unknown endpoint.');
@@ -1153,11 +1157,12 @@ async function mockApi(path,q){
 
 const SR={mode:'word',q:{word:'',sense:'',semantic:''},w:null,c:null,s:null,m:null,meta:null,facets:null,zero:false,
   f:{corpus:'asbc',sense:'',pos:'',genre:'',medium:'',min:'',sort:'',seed:1,page:1,size:50}};
-const F0={sense:'',pos:'',genre:'',medium:'',min:'',sort:'',page:1};
+const F0={sense:'',any:false,pos:'',genre:'',medium:'',min:'',sort:'',page:1};
 let wSeq=0,cSeq=0,sSeq=0,mSeq=0,srStarted=false;
 
 function errHTML(e,retry){
   const m=e.code==='network'?t('無法連線到查詢服務。服務可能尚未啟用或暫時中斷，請稍後再試。','The search service could not be reached. It may not be running yet or may be temporarily unavailable. Please try again later.')
+    :e.code==='semantic_unavailable'?t('語意搜尋目前尚未啟用。','Semantic search is not available at the moment.')
     :e.status===429?t('查詢次數超過上限（每分鐘 60 次）。請等一分鐘後再試。','Too many requests: the limit is 60 per minute. Please wait a minute and try again.')
     :e.status>=500?t('查詢服務發生錯誤，請稍後再試。','The search service returned an error. Please try again later.')
     :e.status===400?t('查詢條件不正確。','The request was not valid.')
@@ -1192,19 +1197,28 @@ async function srWord(form,opt={}){
   form=form.trim();if(!form)return;
   SR.mode='word';SR.q.word=form;srModeUI();srURL();
   const my=++wSeq;cSeq++;
-  SR.w={st:'loading',form};SR.c=null;SR.zero=false;SR.posSeen=new Set();SR.f={...SR.f,...F0,sense:opt.sense||''};
+  SR.w={st:'loading',form};SR.c=null;SR.zero=false;SR.f={...SR.f,...F0,sense:opt.sense||'',any:!!opt.sense};
   renderWord();
-  try{const [d]=await Promise.all([api('/word/'+encodeURIComponent(form)),srFacets()]);if(my!==wSeq)return;
+  try{const [d,sd]=await Promise.all([api('/word/'+encodeURIComponent(form)),opt.sense&&!isRP(opt.sense)?api('/sense/'+encodeURIComponent(opt.sense)).catch(()=>null):null,srFacets()]);if(my!==wSeq)return;
     SR.w={st:'ok',form,data:d};
-    const tot=c=>d.senses.reduce((a,s)=>a+((s.counts||{})[c]||0),0)+(c==='asbc'?(d.rp||[]).reduce((a,r)=>a+r.count,0)+((d.untagged||{}).asbc||0):0);
-    const sc=c=>{const s=SR.f.sense;if(!s)return tot(c);if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
+    const tot=c=>occ(d,c);
+    // 所有詞形的義項查詢以 /sense 的計數（涵蓋所有詞形）決定語料
+    const sc=c=>{const s=SR.f.sense;if(!s)return tot(c);if(SR.f.any&&sd&&sd.counts)return +sd.counts[c]||0;if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
     if(!sc(SR.f.corpus)&&sc(SR.f.corpus==='asbc'?'semcor':'asbc'))SR.f.corpus=SR.f.corpus==='asbc'?'semcor':'asbc';
   }catch(e){if(my!==wSeq)return;SR.w={st:'err',form,err:e}}
   renderWord();announce($('#sr-word'));
-  if(SR.w.st==='ok'){const d=SR.w.data;if((d.senses||[]).length||(d.rp||[]).length||(d.untagged||{}).asbc)loadConc()}
+  if(SR.w.st==='ok'){const d=SR.w.data;if(occ(d,'asbc')||occ(d,'semcor')||(SR.f.any&&SR.f.sense))loadConc()}
   if(opt.focus)focusConc();
 }
 async function srFacets(){if(SR.facets)return;try{SR.facets=await api('/facets')}catch(_){SR.facets=null}}
+// 一個詞在某語料的全部用例數（含未標記）：v0.3 的 pos_counts；缺少時以義項、點類型與未標記數相加
+function occ(d,c){const pc=d&&d.pos_counts&&d.pos_counts[c];if(Array.isArray(pc))return pc.reduce((a,x)=>a+(+x.count||0),0);
+  return (d.senses||[]).reduce((a,s)=>a+((s.counts||{})[c]||0),0)+(c==='asbc'?(d.rp||[]).reduce((a,r)=>a+(+r.count||0),0)+((d.untagged||{}).asbc||0):0)}
+// 詞類選單：該語料中這個詞出現過的詞類（pos_counts；pos 為 null 的損壞詞無法篩選，略去）
+function posList(c){const d=SR.w&&SR.w.data;if(!d)return[];const pc=d.pos_counts&&d.pos_counts[c];
+  if(Array.isArray(pc))return pc.filter(x=>typeof x.pos==='string'&&x.pos).map(x=>[x.pos,+x.count||0]);
+  return [...new Set((d.senses||[]).flatMap(s=>Array.isArray(s.pos)?s.pos:String(s.pos||'').split(',')))].filter(p=>p&&p!=='nom').sort().map(p=>[p,null])}
+function posOptions(c){return`<option value="">${t('全部','All')}</option>`+posList(c).map(([p,n])=>`<option value="${esc(p)}">${esc(p)}${LANG==='zh'&&L&&L.pos[p]?' '+esc(L.pos[p]):''}${n!=null?' ('+nf0(n)+')':''}</option>`).join('')}
 function wordStats(d){
   const ss=(d.senses||[]).map((s,i)=>({...s,definition:String(s.definition??''),n:i+1,a:(s.counts||{}).asbc||0,h:(s.counts||{}).semcor||0}));
   const rp=d.rp||[],ta=ss.reduce((x,s)=>x+s.a,0)+rp.reduce((x,r)=>x+r.count,0),th=ss.reduce((x,s)=>x+s.h,0);
@@ -1220,17 +1234,18 @@ function renderWord(){
     if(w.err.code==='not_found'){const m=IX?near(w.form,10):[];el.innerHTML=`<p class="empty">${t(`語料中查無「${esc(w.form)}」的資料。`,`No corpus data for “${esc(w.form)}”.`)}${IX&&has(w.form)?' '+lexLink(w.form,null,t('在詞彙查詢中查看這個詞','See this word in the Lexicon')):''}${m.length?'<br>'+t('含有這個字串的 CWN 詞：','CWN words containing this string:'):''}</p>${m.length?`<div class="chips">${m.map(x=>`<button type="button" class="chip" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`;return}
     el.innerHTML=errHTML(w.err,'word');return}
   const d=w.data,{ss,rp,ta,th}=wordStats(d),un=(d.untagged||{}).asbc||0;
-  if(!ss.length&&!rp.length&&!un){el.innerHTML=`<p class="empty">${t(`「${esc(d.form)}」在兩個語料中都沒有標記到義項的用例。`,`“${esc(d.form)}” has no sense-tagged occurrences in either corpus.`)}</p>`;return}
+  if(!ss.length&&!rp.length&&!occ(d,'asbc')&&!occ(d,'semcor')){el.innerHTML=`<p class="empty">${t(`「${esc(d.form)}」在兩個語料中都沒有標記到義項的用例。`,`“${esc(d.form)}” has no sense-tagged occurrences in either corpus.`)}</p>`;return}
   const used=ss.filter(s=>s.a||s.h).sort((x,y)=>(y.a+y.h)-(x.a+x.h)||x.n-y.n),zero=ss.filter(s=>!s.a&&!s.h);
   const pct=(n,T)=>T?n/T*100:0,fmt=v=>v<0.05&&v>0?'<0.1%':v.toFixed(1)+'%';
   const bars=(a,h)=>`<div class="bars"><span><i class="bar"><i style="width:${pct(a,ta).toFixed(2)}%;background:var(--pro)"></i></i><b>${a?fmt(pct(a,ta)):'—'}</b></span>${h==null?'':`<span><i class="bar"><i style="width:${pct(h,th).toFixed(2)}%;background:var(--att)"></i></i><b>${h?fmt(pct(h,th)):'—'}</b></span>`}</div>`;
   const row=s=>`<tr data-row="${esc(s.sense_id)}"><td class="num sid">${s.n}</td><td><button type="button" class="slink" data-sense="${esc(s.sense_id)}" aria-pressed="false">${posHTML(s.pos)}${esc(s.definition)}</button> <span class="sid">cwn:${esc(s.sense_id)}</span></td><td class="num">${nf0(s.a)}</td><td class="num">${nf0(s.h)}</td><td>${bars(s.a,s.h)}</td><td class="num mono">${s.mean_prob&&s.mean_prob.asbc!=null?(+s.mean_prob.asbc).toFixed(2):'—'}</td></tr>`;
   const zrow=s=>`<tr><td class="num sid">${s.n}</td><td>${posHTML(s.pos)}${esc(s.definition)} <span class="sid">cwn:${esc(s.sense_id)}</span></td><td class="num">0</td><td class="num">0</td><td></td><td class="num">—</td></tr>`;
   const rprow=r=>`<tr data-row="RP:${esc(r.type)}"><td class="num sid">RP</td><td><button type="button" class="slink" data-sense="RP:${esc(r.type)}" aria-pressed="false">${esc(rpName(r.type))}</button>${LANG==='en'?'':` <span class="sid">${esc(r.type)}</span>`}</td><td class="num">${nf0(r.count)}</td><td class="num">—</td><td>${bars(r.count,null)}</td><td class="num">—</td></tr>`;
-  const head=!ss.length&&!rp.length?t('CWN 沒有收錄這個詞的義項，ASBC 中的用例也沒有點類型標記。','CWN has no senses for this word, and its ASBC occurrences carry no dot type.'):ss.length?t(`CWN 收錄 <b>${ss.length}</b> 個義項，其中 <b>${used.length}</b> 個在語料中有用例。`,`<b>${ss.length}</b> CWN sense${ss.length>1?'s':''}, <b>${used.length}</b> with occurrences in the corpora.`):t('CWN 沒有收錄這個詞的義項；ASBC 中的用例由專有名詞的規則多義偵測標上點類型。','CWN has no senses for this word. Its ASBC occurrences were labelled with a dot type by regular polysemy detection for proper nouns.');
-  const totals=t(`已標記的用例：ASBC ${nf0(ta)} 個、SemCor ${nf0(th)} 個${un?`；另有 ASBC ${nf0(un)} 個用例沒有候選義項，未標記`:''}。`,`Tagged occurrences: ${nf0(ta)} in ASBC and ${nf0(th)} in SemCor${un?`; another ${nf0(un)} ASBC occurrence${un>1?'s have':' has'} no candidate sense and ${un>1?'are':'is'} not tagged`:''}.`);
+  const head=!ss.length&&!rp.length?t('CWN 沒有收錄這個詞的義項，語料中的用例也都沒有義項或點類型標記。','CWN has no senses for this word, and none of its corpus occurrences carries a sense or dot type.'):ss.length?t(`CWN 收錄 <b>${ss.length}</b> 個義項，其中 <b>${used.length}</b> 個在語料中有用例。`,`<b>${ss.length}</b> CWN sense${ss.length>1?'s':''}, <b>${used.length}</b> with occurrences in the corpora.`):t('CWN 沒有收錄這個詞的義項；ASBC 中的用例由專有名詞的規則多義偵測標上點類型。','CWN has no senses for this word. Its ASBC occurrences were labelled with a dot type by regular polysemy detection for proper nouns.');
+  const hu=Math.max(0,occ(d,'semcor')-th);
+  const totals=t(`已標記的用例：ASBC ${nf0(ta)} 個、SemCor ${nf0(th)} 個${un?`；另有 ASBC ${nf0(un)} 個用例沒有候選義項，未標記`:''}${hu?`；SemCor 另有 ${nf0(hu)} 個用例不在人工標註範圍內`:''}。`,`Tagged occurrences: ${nf0(ta)} in ASBC and ${nf0(th)} in SemCor${un?`; another ${nf0(un)} ASBC occurrence${un>1?'s have':' has'} no candidate sense and ${un>1?'are':'is'} not tagged`:''}${hu?`; another ${nf0(hu)} SemCor occurrence${hu>1?'s fall':' falls'} outside the hand-annotated target words`:''}.`);
   const fac=SR.facets||{},opts=(arr,v)=>(arr||[]).map(x=>`<option value="${esc(x.value)}"${x.value===v?' selected':''}>${esc(x.value)}</option>`).join('');
-  const f=SR.f,posSet=[...new Set([...ss.filter(s=>s.a||s.h).flatMap(s=>String(Array.isArray(s.pos)?s.pos.join(','):s.pos||'').split(',')),...(rp.length?['Nb','Nc']:[]),...(SR.posSeen||[])])].filter(p=>p&&p!=='nom').sort();
+  const f=SR.f;
   el.innerHTML=`<div class="sr-head"><div class="glyph">${esc(d.form)}</div><div class="meta"><p>${head}</p><p style="font-size:14px">${totals}</p>${IX&&has(d.form)?`<p style="font-size:14px">${lexLink(d.form,null,t(`在詞彙查詢中開啟「${esc(d.form)}」`,`Open ${esc(d.form)} in the Lexicon`))}</p>`:''}</div></div>
   <h2 class="sec" id="sr-sh" tabindex="-1">${t('義項分布','Sense distribution')}</h2>
   <div class="legend"><span><i class="sw" style="background:var(--pro)"></i>ASBC · ${t('機器提議','proposed')}</span><span><i class="sw" style="background:var(--att)"></i>SemCor · ${t('人工標記','human')}</span><span>${t('占比的分母是該語料中這個詞已標記的用例數。點義項可篩選下方的用例。','Share is out of the tagged occurrences of this word in each corpus. Select a sense to filter the occurrences below.')}</span></div>
@@ -1240,9 +1255,9 @@ function renderWord(){
   ${zero.length&&!SR.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
   <h2 class="sec" id="sr-ch" tabindex="-1">${t('用例','Occurrences')}</h2>
   <div class="kf" id="sr-kf">
-    <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" style="font-size:12px">${nf0(ta+un)}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" style="font-size:12px">${nf0(th)}</span></button></div></div>
+    <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" style="font-size:12px">${nf0(occ(d,'asbc'))}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" style="font-size:12px">${nf0(occ(d,'semcor'))}</span></button></div></div>
     <label>${t('義項','Sense')}<select name="sense"><option value="">${t('全部義項','All senses')}</option>${[...used,...ss.filter(s=>s.sense_id===f.sense&&!used.includes(s))].map(s=>`<option value="${esc(s.sense_id)}">${s.n}. ${esc(s.definition.length>22?s.definition.slice(0,22)+'…':s.definition)}</option>`).join('')}${rp.map(r=>`<option value="RP:${esc(r.type)}">RP · ${esc(rpName(r.type))}</option>`).join('')}</select></label>
-    <label>${t('詞類','POS')}<select name="pos"><option value="">${t('全部','All')}</option>${posSet.map(p=>`<option value="${esc(p)}">${esc(p)}${LANG==='zh'&&L&&L.pos[p]?' '+esc(L.pos[p]):''}</option>`).join('')}</select></label>
+    <label>${t('詞類','POS')}<select name="pos" data-c="${f.corpus}">${posOptions(f.corpus)}</select></label>
     <label>${t('文類','Genre')}<select name="genre"><option value="">${t('全部','All')}</option>${opts(fac.genre,f.genre)}</select></label>
     <label>${t('媒體','Medium')}<select name="medium"><option value="">${t('全部','All')}</option>${opts(fac.medium,f.medium)}</select></label>
     <label>${t('最低機率','Min. probability')}<select name="min"><option value="">${t('不限','Any')}</option>${['0.5','0.6','0.7','0.8','0.9','0.95'].map(v=>`<option value="${v}">≥ ${v}</option>`).join('')}</select></label>
@@ -1259,6 +1274,7 @@ function renderWord(){
 function syncFilters(){
   const f=SR.f,kf=$('#sr-kf');if(!kf)return;const sem=f.corpus==='semcor';
   kf.querySelectorAll('[data-corpus]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.corpus===f.corpus));
+  const ps=kf.querySelector('[name=pos]');if(ps&&ps.dataset.c!==f.corpus){ps.innerHTML=posOptions(f.corpus);ps.dataset.c=f.corpus}
   kf.querySelectorAll('select').forEach(s=>{s.value=String(f[s.name]??'');if(s.value!==String(f[s.name]??''))s.value=''});
   ['genre','medium','min'].forEach(n=>{kf.querySelector(`[name=${n}]`).disabled=sem||(n!=='min'&&!SR.facets)});
   kf.querySelectorAll('[name=sort] option[value*=prob]').forEach(o=>o.disabled=sem);
@@ -1267,8 +1283,10 @@ function syncFilters(){
   document.querySelectorAll('#sr-word .sd [data-sense]').forEach(b=>{const on=b.dataset.sense===f.sense;b.setAttribute('aria-pressed',on);b.closest('tr').toggleAttribute('data-on',on)});
 }
 function setF(ch,{scroll=false}={}){
+  if('sense' in ch&&!('any' in ch))ch={...ch,any:false};
   Object.assign(SR.f,ch);const f=SR.f;
   if(f.corpus==='semcor'){f.genre='';f.medium='';f.min='';if(f.sort==='prob'||f.sort==='-prob')f.sort='';if(isRP(f.sense))f.sense=''}
+  if(f.pos&&!posList(f.corpus).some(([x])=>x===f.pos))f.pos='';
   if(!('page' in ch))f.page=1;
   syncFilters();loadConc();if(scroll)focusConc();
 }
@@ -1278,21 +1296,18 @@ function pickSense(id){
   const n=k=>isRP(id)?(k==='asbc'?1:0):s?((s.counts||{})[k]||0):0;
   return {sense:id,corpus:!n(c)&&n(o)?o:c};
 }
-// API 沒有提供一個詞在語料中出現的全部詞類，所以詞類選單由義項詞類加上已載入用例中見到的詞類組成
-function addPos(items){const sel=$('#sr-kf [name=pos]');if(!sel||!Array.isArray(items))return;
-  const have=new Set([...sel.options].map(o=>o.value)),add=[...new Set(items.map(r=>r&&r.pos).filter(x=>typeof x==='string'&&x&&!have.has(x)))].sort();
-  add.forEach(x=>{SR.posSeen.add(x);const o=document.createElement('option');o.value=x;o.textContent=x+(LANG==='zh'&&L&&L.pos[x]?' '+L.pos[x]:'');sel.appendChild(o)})}
 async function loadConc(){
   const w=SR.w;if(!w||w.st!=='ok')return;const f=SR.f,my=++cSeq;
   SR.c={...(SR.c||{}),st:'loading'};renderConc();
   const p={corpus:f.corpus};
-  if(f.sense){p.sense=f.sense;if(isRP(f.sense))p.word=w.form}else p.word=w.form;
+  // v0.3：word 與 sense 可一起給（這個詞的該義項）；從義項查詢或語意搜尋進來時只給 sense，列出所有詞形的用例
+  if(f.sense){p.sense=f.sense;if(!f.any||isRP(f.sense))p.word=w.form}else p.word=w.form;
   if(f.pos)p.pos=f.pos;
   if(f.corpus==='asbc'){if(f.genre)p.genre=f.genre;if(f.medium)p.medium=f.medium;if(f.min)p.min_prob=f.min}
   if(f.sort){p.sort=f.sort;if(f.sort==='random')p.seed=f.seed}
   p.page=f.page;p.size=f.size;
-  try{const d=await api('/concordance',p);if(my!==cSeq)return;SR.c={st:'ok',data:d};addPos(d.items)}
-  catch(e){if(my!==cSeq)return;SR.c={st:'err',err:e}}
+  try{const d=await api('/concordance',p);if(my!==cSeq)return;SR.c={st:'ok',data:d}}
+  catch(e){if(my!==cSeq)return;if(e.code==='page_out_of_range'&&f.page>1){setF({page:1});return}SR.c={st:'err',err:e}}
   renderConc();
 }
 function cut(s,n){s=String(s||'');return s.length<=n?s:s.slice(0,n)+'…'}
@@ -1311,24 +1326,29 @@ function renderConc0(){
   if(c.st==='loading'){kc.textContent=t('載入中。','Loading.');kt.classList.add('busy');kt.setAttribute('aria-busy','true');pg.querySelectorAll('button').forEach(b=>b.disabled=true);return}
   kt.classList.remove('busy');kt.removeAttribute('aria-busy');
   if(c.st==='err'){kc.textContent='';pg.innerHTML='';kt.innerHTML=errHTML(c.err,'conc');return}
-  const d0=c.data||{},sem=f.corpus==='semcor',num=(v,x)=>Number.isFinite(+v)&&+v>0?Math.floor(+v):x;
-  const d={total:num(d0.total,0),page:num(d0.page,1),size:num(d0.size,f.size)},items=Array.isArray(d0.items)?d0.items:[];
-  if(d.total&&!items.length&&d.page>1){setF({page:Math.max(1,Math.ceil(d.total/d.size))});return}
+  const d0=c.data||{},sem=f.corpus==='semcor',num=(v,x,z)=>Number.isFinite(+v)&&+v>=(z?0:1)?Math.floor(+v):x;
+  const d={total:num(d0.total,0,1),page:num(d0.page,1),size:num(d0.size,f.size)},items=Array.isArray(d0.items)?d0.items:[];
+  // v0.3：available 是公開樣本（至多 2,000 筆）中符合條件的筆數，分頁只到樣本為止
+  const av=Math.min(num(d0.available,d.total,1),d.total,2000);
+  if(av&&!items.length&&d.page>1){setF({page:Math.max(1,Math.ceil(av/d.size))});return}
+  if(d.total&&!av&&!items.length){pg.innerHTML='';kt.innerHTML='';
+    kc.textContent=t(`${sem?'SemCor':'ASBC'} 中有 ${nf0(d.total)} 筆符合，但都不在公開樣本中，無法顯示。`,`${nf0(d.total)} occurrence${d.total>1?'s match':' matches'} in ${sem?'SemCor':'ASBC'}, but none ${d.total>1?'are':'is'} in the public sample, so none can be shown.`);return}
   if(!d.total||!items.length){pg.innerHTML='';
     const filt=f.sense||f.pos||f.genre||f.medium||f.min;
     kc.textContent=filt?t('沒有符合這些條件的用例。','No occurrences match these filters.'):t(`${sem?'SemCor':'ASBC'} 中沒有這個詞的用例。`,`This word has no occurrences in ${sem?'SemCor':'ASBC'}.`);
     kt.innerHTML=filt?`<p class="empty" style="padding-top:4px"><button type="button" class="linkbtn" data-reset>${t('清除篩選','Clear filters')}</button></p>`:'';return}
-  const a=(d.page-1)*d.size+1,b=a+items.length-1,P=Math.max(1,Math.ceil(d.total/d.size));
-  const fl=[f.sense?senseLabel(f.sense):'',f.pos,f.genre,f.medium,f.min?t('機率','prob.')+' ≥ '+f.min:''].filter(Boolean);
-  kc.textContent=t(`${sem?'SemCor':'ASBC'}：第 ${nf0(a)}–${nf0(b)} 筆，共 ${nf0(d.total)} 筆`,`${sem?'SemCor':'ASBC'}: ${nf0(a)}–${nf0(b)} of ${nf0(d.total)}`)+(fl.length?t('（',' (')+fl.join(t('，',', '))+t('）',')'):'')+t('。','.');
-  const sc=r=>{if(!r.sense_id)return`<span class="sid">${t('未標記','not tagged')}</span>`;
+  const a=(d.page-1)*d.size+1,b=a+items.length-1,P=Math.max(1,Math.ceil(av/d.size));
+  const fl=[f.sense?senseLabel(f.sense)+(f.any&&!isRP(f.sense)?t('，所有詞形',', all forms'):''):'',f.pos,f.genre,f.medium,f.min?t('機率','prob.')+' ≥ '+f.min:''].filter(Boolean);
+  kc.textContent=(av<d.total?t(`${sem?'SemCor':'ASBC'}：共 ${nf0(d.total)} 筆，其中 ${nf0(av)} 筆在公開樣本中；顯示第 ${nf0(a)}–${nf0(b)} 筆`,`${sem?'SemCor':'ASBC'}: ${nf0(d.total)} occurrences, ${nf0(av)} of them in the public sample; showing ${nf0(a)}–${nf0(b)}`)
+    :t(`${sem?'SemCor':'ASBC'}：第 ${nf0(a)}–${nf0(b)} 筆，共 ${nf0(d.total)} 筆`,`${sem?'SemCor':'ASBC'}: ${nf0(a)}–${nf0(b)} of ${nf0(d.total)}`))+(fl.length?t('（',' (')+fl.join(t('，',', '))+t('）',')'):'')+t('。','.');
+  const sc=r=>{if(!r.sense_id)return`<span class="sid">${r.corpus==='semcor'?t('未標註','not annotated'):t('未標記','not tagged')}</span>`;
     if(isRP(r.sense_id))return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}">${esc(senseLabel(r.sense_id))}</button>`;
     const s=SR.w.data.senses.find(x=>x.sense_id===r.sense_id),def=s?s.definition:'';
     return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}" title="${esc(def)}"><b style="font-weight:600">${esc(senseLabel(r.sense_id))}</b> <span style="color:var(--ink2);font-size:13px">${esc(cut(def,14))}</span></button>`};
-  const pc=r=>r.corpus==='semcor'?`<span class="state hum">${t('人工標記','Human')}</span>`
+  const pc=r=>r.corpus==='semcor'?(r.sense_id?`<span class="state hum">${t('人工標記','Human')}</span>`:`<span class="state non" title="${t('SemCor 只人工標註部分目標詞','SemCor annotates only its target words')}">${t('未標註','Not annotated')}</span>`)
     :r.sense_id?`<span class="state pro" title="${t('CwnSenseTagger 1.0 的機器提議，未經人工審定','Machine proposal by CwnSenseTagger 1.0, not reviewed')}">${t('機器提議','Proposed')}</span><span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span><div class="tg">CwnSenseTagger 1.0</div>`
     :`<span class="state non" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出義項','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('未標記','Not tagged')}</span><span class="p">p —</span><div class="tg">CwnSenseTagger 1.0 · ${t('沒有候選義項','no candidate sense')}</div>`;
-  const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year,m.title].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
+  const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
   kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('義項','Sense')}</th><th>${t('標記','Annotation')}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody>${items.map(r=>`<tr><td class="l ctxt">${esc(win(r.left,true))}</td><td class="h ctxt"><mark>${esc(r.hit)}</mark></td><td class="r ctxt">${esc(win(r.right))}</td><td>${sc(r)}</td><td>${pc(r)}</td><td class="mt">${mt(r)}</td></tr>`).join('')}</tbody></table></div>`;
   pg.innerHTML=P>1?`<button type="button" class="pbtn" data-page="${d.page-1}"${d.page<=1?' disabled':''}>${t('上一頁','Previous')}</button><span>${t(`第 ${d.page} 頁，共 ${P} 頁`,`Page ${d.page} of ${P}`)}</span><button type="button" class="pbtn" data-page="${d.page+1}"${d.page>=P?' disabled':''}>${t('下一頁','Next')}</button>`:'';
 }
@@ -1387,14 +1407,15 @@ function renderMeta(){
   const el=$('#sr-meta'),m=SR.meta;if(!el)return;
   if(!m||m.st==='loading'){el.textContent='';return}
   if(m.st==='err'){el.textContent=m.err.code==='network'?t('查詢服務目前無法連線，查詢可能不會有結果。','The search service cannot be reached at the moment, so searches may fail.'):'';return}
-  const s=m.stats||{},a=s.asbc||{},h=s.semcor||{};
-  el.textContent=t(`資料版本 ${m.health.data_version}。ASBC ${nf0(a.sentences)} 句，其中 ${nf0(a.tagged)} 個詞有義項標記；SemCor ${nf0(h.sentences)} 句，${nf0(h.tagged)} 個詞有義項標記。`,`Data version ${m.health.data_version}. ASBC: ${nf0(a.sentences)} sentences, ${nf0(a.tagged)} sense-tagged tokens. SemCor: ${nf0(h.sentences)} sentences, ${nf0(h.tagged)} sense-tagged tokens.`)+(MOCK?t('（示範數字）',' (fixture figures)'):'');
+  const s=m.stats||{},a=s.asbc||{},h=s.semcor||{},v=s.data_version||(m.health||{}).data_version||'';
+  if(!m.stats){el.textContent=t(`資料版本 ${v}。語料統計暫時無法取得。`,`Data version ${v}. Corpus statistics are not available at the moment.`);return}
+  el.textContent=t(`資料版本 ${v}。ASBC ${nf0(a.sentences)} 句、${nf0(a.tokens)} 詞，其中 ${nf0(a.tagged_tokens)} 詞有義項標記、${nf0(a.rp_tokens)} 詞標上點類型；SemCor ${nf0(h.sentences)} 句、${nf0(h.tokens)} 詞，其中 ${nf0(h.tagged_tokens)} 詞有人工義項標註。`,`Data version ${v}. ASBC: ${nf0(a.sentences)} sentences, ${nf0(a.tokens)} tokens, ${nf0(a.tagged_tokens)} with a sense tag and ${nf0(a.rp_tokens)} with a dot type. SemCor: ${nf0(h.sentences)} sentences, ${nf0(h.tokens)} tokens, ${nf0(h.tagged_tokens)} with a hand-annotated sense.`)+(MOCK?t('（示範數字）',' (fixture figures)'):'');
 }
 async function srEnter(){
   if(srStarted)return;srStarted=true;
   $('#sr-mock').hidden=!MOCK;
   SR.meta={st:'loading'};renderMeta();
-  try{const [health,stats]=await Promise.all([api('/health'),api('/stats').catch(()=>({}))]);SR.meta={st:'ok',health,stats}}
+  try{const [health,stats]=await Promise.all([api('/health'),api('/stats').catch(()=>null)]);SR.meta={st:'ok',health,stats}}
   catch(e){SR.meta={st:'err',err:e}}
   renderMeta();
 }
