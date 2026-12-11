@@ -82,7 +82,7 @@ details.more{margin:4px 0}details.more summary{cursor:pointer;font-size:13px;col
 .evi .kwic{font-family:var(--display);font-size:15px;color:var(--ink);margin-top:3px}
 .state{display:inline-block;font:500 11px var(--mono);letter-spacing:.04em;border-radius:4px;padding:1px 7px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
 .state.att{color:var(--att)}.state.pro{color:var(--pro)}.state.inf{color:var(--inf)}
-.revn{margin:6px 0 4px;font-size:13px;color:var(--ink2);line-height:1.6}.revn .revo{display:block;color:var(--ink3);margin-top:2px}
+.revn{margin:6px 0 4px;font-size:13px;color:var(--ink2);line-height:1.6}.revn .revo{display:block;color:var(--ink3);margin-top:2px}.ex .state{margin:0 0 0 6px;vertical-align:1px}.revq{display:block;font-size:12.5px;color:var(--ink3)}.revfail{margin:8px 0;padding:8px 12px;border-radius:8px;border:1px solid var(--att);color:var(--ink);font-size:13.5px}
 .empty{padding:28px 0;color:var(--ink2)}
 
 .lex-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
@@ -837,8 +837,8 @@ ss.translate(lexicon="oewn")</pre>
   </div>
   <h2 class="sec"><span class="zh">2026-12 修訂</span><span class="en" lang="en">December 2026 revision</span></h2>
   <div class="card">
-    <p class="zh">針對底本 v.2022.08.01 中明確有錯或有警訊的地方，分兩步修正，已併入本站的詞彙查詢，詞意頁看到的是修訂後的資料。修訂<b>未經專家審定</b>；每一筆變動都附上舊值、新值與依據，可以逐筆檢查。詞意頁上，被改到的詞意會標出改動種類與原本的釋義；證據不足的標為「候選釋義」，並寫出理由。WN-LMF 下載檔與 ILI 對映仍由底本匯出，尚未更新。</p>
-    <p class="en" lang="en">Fixes for places in base image v.2022.08.01 that show a clear error or a warning sign, made in two steps and merged into the lexicon on this site, so the sense pages show the revised data. The revision has <b>not been reviewed by experts</b>. Every change lists its old value, new value and basis, so each can be checked. On the sense pages, every changed sense shows what changed and its previous definition; those with weak evidence are marked “Candidate” with the reason. The WN-LMF download and the ILI mapping are still exported from the base image and have not been updated.</p>
+    <p class="zh">針對底本 v.2022.08.01 中明確有錯或有警訊的地方，分兩步修正，已併入本站的詞彙查詢，詞意頁看到的是修訂後的資料。修訂<b>未經專家審定</b>；每一筆變動都附上舊值、新值與依據，可以逐筆檢查。詞意頁上，被改到的詞意標出改動種類與原本的釋義，並註明模型自評的信心；模型留下的候選釋義或有審閱意見的標為「候選釋義」；被標記的例句在該句旁註明「例句待查」與原因。WN-LMF 下載檔與 ILI 對映仍由底本匯出，尚未更新。</p>
+    <p class="en" lang="en">Fixes for places in base image v.2022.08.01 that show a clear error or a warning sign, made in two steps and merged into the lexicon on this site, so the sense pages show the revised data. The revision has <b>not been reviewed by experts</b>. Every change lists its old value, new value and basis, so each can be checked. On the sense pages, every changed sense shows what changed, its previous definition and the model’s own confidence. Candidate definitions left by the model, and senses with a reviewer note, are marked “Candidate”. Flagged examples are marked “Example flagged” next to the sentence, with the reason. The WN-LMF download and the ILI mapping are still exported from the base image and have not been updated.</p>
     <ul class="zh">
       <li><b>程式修正</b>，規則明確的錯誤：由萌典補上 12,387 個詞條的注音（只取萌典只有一個讀音的詞）；統一 3,558 個例句欄的格式；移除 998 條多餘的同義詞集連線與 542 條自己連自己的關係；去掉 629 個義面釋義開頭重複的詞類；121 個壞掉的義項編號改號，新舊對照另附。</li>
       <li><b>模型修正</b>，以 Qwen3.8-27B-FP8 逐題判斷，每題只答一次，通過程式檢查才採用，共 4,081 題：補上缺少的另一個方向 5,503 條；改關係名稱 1,989 條；改連到同詞的另一個詞意 368 條；對調方向 43 條；改寫釋義 353 個，其中 57 個只是加上詞類開頭；模板釋義（如「點物件。人類。人的總稱。」）改寫為具體釋義 184 個；為沒有詞意的詞條補上關係所指的詞意 23 個。另有 2,002 處檢查後保留原狀。</li>
@@ -857,7 +857,7 @@ ss.translate(lexicon="oewn")</pre>
   <h2 class="sec"><span class="zh">下載</span><span class="en" lang="en">Downloads</span></h2>
   <div class="dl">
     <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">2022-08 底本版，尚未納入 2026-12 修訂；beta1，4.6 MB；15,003 個詞條、29,573 個詞意、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">built from the 2022-08 base image, without the December 2026 revision; beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
-    <div><span><b><a href="https://github.com/lopentu/CwnWeb/tree/master/cwn3/data"><span class="zh">2026-12 修訂版查詢資料</span><span class="en" lang="en">Lexicon data with the December 2026 revision</span></a></b>　<small><span class="zh">本站詞彙查詢用的 JSON，256 片；版本與雜湊見 <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span><span class="en" lang="en">the JSON behind the lexicon pages, in 256 shards; version and hash in <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span></small></span><span class="tag">JSON</span></div>
+    <div><span><b><a href="https://github.com/lopentu/CwnWeb/tree/master/cwn3/data"><span class="zh">2026-12 修訂版查詢資料：瀏覽資料目錄（GitHub）</span><span class="en" lang="en">Lexicon data with the December 2026 revision: browse the folder on GitHub</span></a></b>　<small><span class="zh">本站詞彙查詢用的 JSON，256 片；版本與雜湊見 <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span><span class="en" lang="en">the JSON behind the lexicon pages, in 256 shards; version and hash in <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span></small></span><span class="tag">JSON</span></div>
     <div><span><b><a href="data/layers/revision-2026-12/changes.tsv"><span class="zh">2026-12 修訂：變動表</span><span class="en" lang="en">December 2026 revision: change table</span></a></b>　<small><span class="zh">10,888 列，每列一筆變動，附舊值、新值、詞形與依據 · <a href="data/layers/revision-2026-12/summary.json">摘要</a> · <a href="data/layers/revision-2026-12/senses.json">逐詞意標記</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">編號對照</a></span><span class="en" lang="en">10,888 rows, one per change, with old and new values, word forms and basis · <a href="data/layers/revision-2026-12/summary.json">Summary</a> · <a href="data/layers/revision-2026-12/senses.json">Per-sense marks</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">ID mapping</a></span></small></span><span class="tag"><span class="zh">未審定</span><span class="en" lang="en">Unreviewed</span></span></div>
     <div><span><b><a href="data/layers/ili.tsv"><span class="zh">PWN／ILI 對映表</span><span class="en" lang="en">PWN / ILI mapping table</span></a></b>　<small><span class="zh">10,877 列，含未寫入匯出檔的候選</span><span class="en" lang="en">10,877 rows, including candidates not written to the export</span></small></span><span class="tag">TSV</span></div>
     <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的詞意編號來源；詞彙查詢另加 2026-12 修訂</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
@@ -991,12 +991,13 @@ function renderLex(){
   body.onclick=null;
   const ss=CUR, zs=[...new Set(ss.map(s=>s.z))], ps=[...new Set(ss.flatMap(s=>s.pos.split(',')))].filter(Boolean);
   const nev=ss.filter(s=>L.ev[s.id]).length;
+  const revFail=REV&&REV._failed?`<p class="revfail" role="status">${t('修訂狀態暫時無法載入：釋義是 2026-12 修訂後的內容，但無法顯示哪些地方改過、哪些是候選或待查。請重新整理頁面。','The revision status could not be loaded. Definitions are from the December 2026 revision, but which parts changed and which are candidates or flagged cannot be shown. Please reload the page.')}</p>`:'';
   body.innerHTML=`<div class="lex-head"><div class="glyph" style="${cur.length>2?'font-size:48px':''}">${esc(cur)}</div><div class="meta">
     <div><span class="mono" style="color:var(--ink2)">${zs.map(esc).join('　')}</span></div>
     <p>${tbBadge(cur)} ${t(`<b>${ss.length}</b> 個詞意`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
-  <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
+  ${revFail}<div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
   <div class="lex-grid"><div id="senses"></div><aside class="netp" aria-label="語意關係網路"><details open><summary><h3>${t('語意關係網路','Relation network')}</h3></summary><div id="net"></div><div class="legend" id="net-legend" style="margin:0 0 8px"></div><div class="info" id="net-info"></div></details></aside></div>`;
   const pb=body.querySelectorAll('[data-pos]');pb.forEach(b=>b.onclick=()=>{posF=b.dataset.pos;pb.forEach(x=>x.setAttribute('aria-pressed',x.dataset.pos===posF));lexFilter()});
   if($('#to-sr'))$('#to-sr').onclick=()=>srOpen(cur);
@@ -1013,14 +1014,20 @@ function lexFilter(){
   $('#lex-none').hidden=n>0;
   $('#lex-count').textContent=n===ss.length?'':t(`顯示 ${n} / ${ss.length}`,`showing ${n} of ${ss.length}`);
 }
-// 2026-12 修訂：被改到的義項標出改動種類、原釋義與證據狀態（data/layers/revision-2026-12/senses.json）
+// 2026-12 修訂（data/layers/revision-2026-12/senses.json，由 tools/build_revision_layer.py 產生）：
+// 「候選釋義」只用在模型留下的候選釋義或有審閱意見；例句的疑點標在那一句；模型自評信心只當作說明。
 const REVK={def:['釋義改寫','definition rewritten'],tpl:['模板釋義改寫','template definition replaced'],cand:['採用候選釋義','candidate definition adopted'],new:['新增的詞意','new sense'],pos:['補上詞類','part of speech added'],attach:['掛回詞條','attached to its lemma']};
-function revNote(s){const R=REV.senses||{},ids=[s.id,...s.facets.map(f=>f.id)].filter(i=>R[i]);if(!ids.length)return'';
+const REVQ={both:['這句也可讀成同詞另一個詞意','also fits another sense of this word'],misplaced:['這句可能屬於同詞另一個詞意','may belong to another sense of this word'],nofit:['這句和釋義不合','does not fit the definition'],unclear:['看不出這句指的是哪一面','unclear which aspect this sentence refers to']};
+const CONF={medium:['中','medium'],low:['低','low']};
+function revQ(s){const R=REV.senses||{},m={};[s.id,...s.facets.map(f=>f.id)].forEach(i=>((R[i]&&R[i].q)||[]).forEach(([x,f])=>{m[x]=f}));return m}
+function exLi(x,Q){const f=Q[x];return `<li>${hl(x)}${f?` <span class="state att" title="${esc(t(REVQ[f][0],REVQ[f][1]))}">${t('例句待查','Example flagged')}</span><span class="revq">${t(REVQ[f][0],REVQ[f][1])}</span>`:''}</li>`}
+function revNote(s){const R=REV.senses||{},ids=[s.id,...s.facets.map(f=>f.id)].filter(i=>R[i]&&R[i].k!=='kept');if(!ids.length)return'';
   return ids.map(i=>{const v=R[i],k=REVK[v.k]||[v.k,v.k],fac=i!==s.id?t(`義面 cwn:${i}：`,`Facet cwn:${i}: `):'';
     return `<div class="revn"><span class="state ${v.cand?'inf':'pro'}">${v.cand?t('候選釋義','Candidate'):t('2026-12 修訂','Rev. 2026-12')}</span>${fac}${t(k[0],k[1])}${t('，由模型提出，未經專家審定。','; proposed by a model, not reviewed by experts.')}`+
-      (v.old?`<span class="revo">${t('原本：','Before: ')}${esc(v.old)}</span>`:'')+
-      (v.why?`<span class="revo">${t('列為候選：','Why candidate: ')}${esc(v.why)}</span>`:'')+
-      (v.rn?`<span class="revo">${t('審閱意見：','Reviewer note: ')}${esc(v.rn)}</span>`:'')+`</div>`}).join('')}
+      (v.k==='cand'?`<span class="revo">${t('模型判斷例句不足以確定這個意思，這是它留下的候選釋義。','The model judged the examples insufficient to settle this meaning; this is the candidate definition it left.')}</span>`:'')+
+      (v.old!==undefined?`<span class="revo">${t('原本：','Before: ')}${esc(v.old||t('（無）','(none)'))}</span>`:'')+
+      (CONF[v.c]?`<span class="revo">${t('模型自評：'+CONF[v.c][0],'Model\'s own confidence: '+CONF[v.c][1])}</span>`:'')+
+      (v.rn?`<span class="revo">${t('審閱意見：','Reviewer note: ')}${esc(t(v.rn.zh,v.rn.en))}</span>`:'')+`</div>`}).join('')}
 function statTiles(){const st=IX&&IX.stats;if(!st)return;document.querySelectorAll('[data-stat]').forEach(b=>{const v=st[b.dataset.stat];if(typeof v==='number')b.textContent=v.toLocaleString('en-US')})}
 function renderSenses(){
   const ss=CUR;
@@ -1031,12 +1038,12 @@ function renderSenses(){
     const e=L.ev[s.id];
     const evi=e?`<div class="evi"><span class="state pro">PROPOSED</span>${t(`佛典樣本中 ${e.n} 個用例被標為此詞意；最早一例 ${e.year} 年《${esc(e.title)}》`,`${e.n} occurrence${e.n>1?'s':''} in the Buddhist sample tagged with this sense; earliest ${e.year} CE, ${esc(e.title)} `)}<span class="mono">${e.work}</span>${t('，未校準機率 ',', uncalibrated probability ')}${e.p.toFixed(2)}
       <div class="kwic">${esc(e.text.slice(0,e.off))}<mark>${esc(e.text[e.off])}</mark>${esc(e.text.slice(e.off+1))}</div></div>`:'';
-    const ex2=s.ex.slice(0,2), more=s.ex.slice(2);
+    const ex2=s.ex.slice(0,2), more=s.ex.slice(2), Q=revQ(s);
     return `<article class="sense" id="s-${i}" data-si="${i}"><div class="n">${i+1}</div><div>
       <div class="id">${s.pos.split(',').filter(Boolean).map(p=>`<span class="pos" title="${esc(L.pos[p]||'')}">${esc(p)}</span>`).join('')}<span>cwn:${s.id}</span><button type="button" class="plink" data-pl="${s.id}">${t('複製連結','copy link')}</button></div>
       ${illu(s.id)}<p class="def">${esc(s.def)}</p>${revNote(s)}
-      <ul class="ex">${ex2.map(x=>`<li>${hl(x)}</li>`).join('')}</ul>
-      ${more.length?`<details class="more"><summary>${t(`其餘 ${more.length} 個例句`,`${more.length} more example${more.length>1?'s':''}`)}</summary><ul class="ex">${more.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></details>`:''}
+      <ul class="ex">${ex2.map(x=>exLi(x,Q)).join('')}</ul>
+      ${more.length?`<details class="more"><summary>${t(`其餘 ${more.length} 個例句`,`${more.length} more example${more.length>1?'s':''}`)}</summary><ul class="ex">${more.map(x=>exLi(x,Q)).join('')}</ul></details>`:''}
       ${fac}${rel?`<div class="rel">${rel}</div>`:''}${pwn}${evi}</div></article>`}).join('');
   lexFilter();
   $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const sid=b.dataset.sid;return go(b.dataset.w).then(()=>{if(sid)focusSense(sid)})}const p=e.target.closest('[data-pl]');if(p){const u=location.origin+location.pathname+'?cwnid='+p.dataset.pl;const o=p.textContent;navigator.clipboard.writeText(u).then(()=>{p.textContent=t('已複製','copied');setTimeout(()=>p.textContent=o,1400)}).catch(()=>{p.textContent=u})}};
@@ -1659,7 +1666,7 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
   setTimeout(()=>{if(sw)srWord(sw);else if(sid)srSense(sid);else if(sq)srSem(sq)});
 })();
 
-Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({})),J('data/layers/revision-2026-12/senses.json').catch(()=>({}))]).then(([ix,l,ili,rev])=>{IX=ix;L=l;ILI=ili;REV=rev||{};statTiles();
+Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({})),J('data/layers/revision-2026-12/senses.json').catch(()=>({_failed:true}))]).then(([ix,l,ili,rev])=>{IX=ix;L=l;ILI=ili;REV=rev||{};statTiles();
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
   // 首頁圖先載入；預設詞條（打）與語義河資料等瀏覽器空閒再預取，進入那兩頁時就不必等
   const deep=/[?&](query|cwnid)=/.test(location.search);

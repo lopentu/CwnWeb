@@ -126,7 +126,8 @@
  "files": {
   "changes.tsv": "every change in the main copy (one row per edge or field), with the word forms; columns: item id, operation, node or source, word, field or target, target word, old value, new value, note",
   "id_old_to_new.json": "121 sense ids renumbered in stage 1",
-  "senses.json": "every sense whose definition or part of speech was changed, or that was added or attached: kind of change, previous definition, model confidence, candidate flag with reason (by rule), and reviewer notes (kept separate)"
+  "senses.json": "every changed sense and every sense with a flagged example; built by tools/build_revision_layer.py from changes.tsv and sources/",
+  "sources/": "inputs for tools/build_revision_layer.py: senses_in.tsv, example_flags.tsv, reviewer_notes.tsv"
  },
- "candidate_rule": "a changed sense is a candidate if it is a pending template sense whose candidate definition was adopted, if the model rated its confidence below high, or if any of its examples were flagged"
+ "candidate_rule": "A sense is marked “Candidate” only when the model left it as a pending candidate definition (15) or a reviewer note gives a specific reason (2). Doubts about single examples are marked on the example (“Example flagged”). The model’s own medium or low confidence is shown as information, not as a candidate mark."
 }
