@@ -1425,7 +1425,7 @@ function renderConc0(){
     const s=CS.w.data.senses.find(x=>x.sense_id===r.sense_id),def=s?s.definition:'';
     return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}" title="${esc(def)}"><b style="font-weight:600">${esc(senseLabel(r.sense_id))}</b> <span style="color:var(--ink2);font-size:13px">${esc(cut(def,14))}</span></button>`};
   const pc=r=>r.corpus==='semcor'?(r.sense_id?`<span class="state hum">${t('人工標記','Human')}</span>`:`<span class="state non" title="${t('SemCor 只人工標註部分目標詞','SemCor annotates only its target words')}">${t('未標註','Not annotated')}</span>`)
-    :r.sense_id?`<span class="state pro" title="${t('CwnSenseTagger 1.0 的機器提議，未經人工審定','Machine proposal by CwnSenseTagger 1.0, not reviewed')}">${t('機器提議','Proposed')}</span><span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span><div class="tg">CwnSenseTagger 1.0</div>`
+    :r.sense_id?`<span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span><div class="tg" title="${t('CwnSenseTagger 1.0 自動標記，未經人工審定','Assigned automatically by CwnSenseTagger 1.0, not reviewed')}">CwnSenseTagger 1.0</div>`
     :`<span class="state non" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出義項','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('未標記','Not tagged')}</span><span class="p">p —</span><div class="tg">CwnSenseTagger 1.0 · ${t('沒有候選義項','no candidate sense')}</div>`;
   const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
   kt.style.containIntrinsicSize=`auto ${items.length*44+48}px`;
