@@ -136,8 +136,9 @@ def window(left: str, hit: str, right: str) -> tuple[str, str, str]:
 
 
 def load_entry(data: Path, form: str):
-    forms = json.loads((data / "index/forms.json").read_text())["forms"]
-    shard = json.loads((data / f"lemma/{str(forms[form]).zfill(2)}.json").read_text())
+    ix = json.loads((data / "index/forms.json").read_text())
+    forms, width = ix["forms"], len(str(ix.get("shards", 64) - 1))
+    shard = json.loads((data / f"lemma/{str(forms[form]).zfill(width)}.json").read_text())
     return shard["entries"][form]
 
 

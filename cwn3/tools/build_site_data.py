@@ -7,7 +7,7 @@
 產出：
     data/index/forms.json     詞形 → 分片號
     data/index/lemmas.json    詞條碼 → 詞形（供 ?cwnid= 反查）
-    data/lemma/NN.json        依詞形分片的義項紀錄
+    data/lemma/NNN.json       依詞形分片的義項紀錄
 只用標準函式庫；輸出是決定性的（同一底本重跑，位元組相同）。
 """
 import argparse
@@ -17,7 +17,8 @@ import json
 import pickle
 from pathlib import Path
 
-N_SHARDS = 64
+N_SHARDS = 256  # 每片約 25 KB（gzip 後）；查一個詞只下載一片，片越小越快
+WIDTH = len(str(N_SHARDS - 1))
 SEM = {"synonym", "nearsynonym", "antonym", "hypernym", "hyponym",
        "holonym", "meronym", "varword", "variant", "paranym", "generic"}
 
@@ -125,7 +126,7 @@ def main():
     (args.out / "lemma").mkdir(parents=True, exist_ok=True)
     (args.out / "index").mkdir(parents=True, exist_ok=True)
     for i in range(N_SHARDS):
-        (args.out / "lemma" / f"{i:02d}.json").write_text(
+        (args.out / "lemma" / f"{i:0{WIDTH}d}.json").write_text(
             dump({**tag, "entries": dict(sorted(shards[i].items()))}), encoding="utf-8")
     n_senses = sum(len(r) for r in by_form.values())
     n_rel = sum(len(r.get("relations", [])) + sum(len(f.get("relations", [])) for f in r.get("facets", []))

@@ -4,7 +4,7 @@
 
 - `index.html`：新站單頁（查詢、語意關係網路、詞義標記、歷時、全球連結）
 - `data/BASE.json`：底本 v.2022.08.01 的凍結紀錄
-- `data/index/forms.json`、`data/lemma/NN.json`：由底本建出的查詢資料
+- `data/index/forms.json`、`data/lemma/NNN.json`（256 片）：由底本建出的查詢資料
 - `data/layers/demo.json`：示範用的歷時與標記層，未經審定
 - `docs/data-spec.md`：資料規格
 - `data/mock/search.json`：語料查詢的示範資料（`?mock=1`），由 `tools/build_search_fixture.py` 產生
