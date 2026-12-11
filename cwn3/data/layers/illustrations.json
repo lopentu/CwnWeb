@@ -1,0 +1,7 @@
+{"note":"多模態語意示範：每個詞意一張示意圖。圖為 AI 以程式繪製的原創示意，未經審定。kind: prototype＝典型圖例；scene＝依例句畫的場景。",
+ "senses":{
+  "05231601":{"src":"assets/illus/05231601.svg","kind":"prototype","zh":"心臟，連著血管；下方是心跳的波形。","en":"The heart with its vessels, above a heartbeat trace."},
+  "05231602":{"src":"assets/illus/05231602.svg","kind":"scene","zh":"依例句：用蠟筆畫出兩顆心。","en":"From the example: two hearts drawn in crayon."},
+  "05231603":{"src":"assets/illus/05231603.svg","kind":"scene","zh":"依例句：江心浮現一團黑影。","en":"From the example: a dark shape surfacing mid-river."},
+  "05231606":{"src":"assets/illus/05231606.svg","kind":"scene","zh":"依例句：看到這本書，心裡有種難以形容的感覺。","en":"From the example: a book stirring a feeling that is hard to put into words."},
+  "06039601":{"src":"assets/illus/06039601.svg","kind":"prototype","zh":"心宿三星，中間是紅色的心宿二。","en":"The three stars of the Heart mansion, with red Antares in the middle."}}}
