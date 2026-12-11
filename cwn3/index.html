@@ -6,6 +6,7 @@
 <title>中文詞彙網路 Chinese Wordnet 3.0</title>
 <link rel="icon" type="image/png" href="../assets/img/cwn-logo-256.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" href="data/index/forms.json" as="fetch" crossorigin="anonymous">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 /* layout: 頂部導覽＋單欄內容；與 Sense River 同一套紙、紺、金泥，襯線只用在漢字詞目與標題 */
@@ -910,7 +911,16 @@ function route(){
 addEventListener('hashchange',route);
 
 const has=w=>!!IX&&Object.prototype.hasOwnProperty.call(IX.forms,w);
-function shard(w){const s=String(IX.forms[w]).padStart(2,'0');if(!cache[s]){const p=cache[s]=J(`data/lemma/${s}.json`);p.catch(()=>{if(cache[s]===p)delete cache[s]})}return cache[s]}
+const shardW=()=>String((IX&&IX.shards||64)-1).length;
+function shard(w){const s=String(IX.forms[w]).padStart(shardW(),'0');if(!cache[s]){const p=cache[s]=J(`data/lemma/${s}.json`);p.catch(()=>{if(cache[s]===p)delete cache[s]})}return cache[s]}
+// 直接以 ?query= 進站時，不等索引：依建置時同一個雜湊（SHA-1 前 8 個十六進位數 mod 片數）先抓那一片。
+// 猜錯片數或詞不存在時只是白抓一次，之後仍以索引為準。
+const SHARDS_HINT=256;
+async function shardEarly(w){try{if(!w||!crypto.subtle)return;
+  const h=new Uint8Array(await crypto.subtle.digest('SHA-1',new TextEncoder().encode(w)));
+  const n=((h[0]<<24|h[1]<<16|h[2]<<8|h[3])>>>0)%SHARDS_HINT,s=String(n).padStart(String(SHARDS_HINT-1).length,'0');
+  if(!cache[s]){const p=cache[s]=J(`data/lemma/${s}.json`);p.catch(()=>{if(cache[s]===p)delete cache[s]})}}catch(_){}}
+try{const q0=new URLSearchParams(location.search).get('query');if(q0)shardEarly(q0.trim())}catch(_){}
 async function rawEntry(w){return has(w)?(await shard(w)).entries[w]:null}
 function norm(r){
   const fs=r.facets||[], all=[r,...fs];
@@ -1062,7 +1072,7 @@ function attachAC(form,input){
   const draw=()=>{const q=input.value.trim();if(!IX||!q)return close();
     const m=(has(q)?[q]:[]).concat(near(q,8));if(!m.length)return close();
     box.innerHTML=m.map((w,i)=>`<button type="button" role="option" data-w="${esc(w)}" aria-selected="${i===sel}">${esc(w).replace(esc(q),'<b>'+esc(q)+'</b>')}</button>`).join('');box.classList.add('open')};
-  input.addEventListener('input',()=>{sel=-1;draw()});
+  input.addEventListener('input',()=>{sel=-1;draw();const q=input.value.trim();if(has(q))shard(q).catch(()=>{})});
   input.addEventListener('focus',draw);
   input.addEventListener('blur',()=>setTimeout(close,150));
   input.addEventListener('keydown',e=>{const n=box.children.length;if(!box.classList.contains('open')||!n)return;
@@ -1612,7 +1622,8 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
 Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({}))]).then(([ix,l,ili])=>{IX=ix;L=l;ILI=ili;
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
   // 首頁圖先載入；預設詞條（打）與語義河資料等瀏覽器空閒再預取，進入那兩頁時就不必等
-  const pre=()=>idle(()=>{if(!lexInit)shard(cur).catch(()=>{});srLoad(SR.word).catch(()=>{})});
+  const deep=/[?&](query|cwnid)=/.test(location.search);
+  const pre=()=>{if(!deep)idle(()=>{if(!lexInit)shard(cur).catch(()=>{});srLoad(SR.word).catch(()=>{})})};
   emblem().then(pre,pre);
   let q=null,id=null;try{const sp=new URLSearchParams(location.search);q=sp.get('query');id=sp.get('cwnid')}catch(_){}
   if(id&&/^[0-9a-z]{8,10}$/.test(id))return J('data/index/lemmas.json').then(m=>{const w=m[id.slice(0,6)];return w?go(w).then(()=>focusSense(id)):go(id)});
