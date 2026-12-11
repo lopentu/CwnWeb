@@ -604,7 +604,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
   <div id="sr-sem" data-pane="semantic" tabindex="-1" hidden></div>
   <h2 class="sec"><span class="zh">關於資料</span><span class="en" lang="en">About the data</span></h2>
   <div class="prov">
-    <p><span class="zh">ASBC 的詞意由 CwnSenseTagger 1.0 自動標記（模型 <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>，詞意庫 CWN v.2022.08.01）。每筆都附模型機率，未經人工審定。</span><span class="en" lang="en">ASBC senses are assigned automatically by CwnSenseTagger 1.0 (model <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>, sense inventory CWN v.2022.08.01). Each occurrence carries the model probability and has not been reviewed by an annotator.</span></p>
+    <p><span class="zh">ASBC 的詞意由 <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger 1.0</a> 自動標記（模型 <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>，詞意庫 CWN v.2022.08.01）。每筆都附模型機率，未經人工審定。</span><span class="en" lang="en">ASBC senses are assigned automatically by <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger 1.0</a> (model <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>, sense inventory CWN v.2022.08.01). Each occurrence carries the model probability and has not been reviewed by an annotator.</span></p>
     <p><span class="zh">CWN SemCor 的詞意由人工標記。</span><span class="en" lang="en">CWN SemCor senses are annotated by hand.</span></p>
     <p class="note" style="margin:0"><span class="zh">ASBC 受授權限制，CWN SemCor 的句子也取自 ASBC，因此兩個語料都只顯示命中詞前後各 12 字以內的文字，不提供完整句子或大量下載。用例只取自每個詞、每個詞意固定抽出的至多 2,000 筆公開樣本；篩選、排序與隨機抽樣都在這份樣本內進行，計數則涵蓋全部語料。</span><span class="en" lang="en">The ASBC is a licensed corpus, and the sentences in CWN SemCor are taken from it. For both corpora this page therefore shows text only in windows of at most 12 characters on each side of the word, and offers neither full sentences nor bulk export. Occurrences are drawn only from a fixed public sample of at most 2,000 per word and per sense; filters, sorting and random samples work within that sample, while the counts cover the whole corpus.</span></p>
   </div>
@@ -661,6 +661,13 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
     </div>
     <div class="card">
       <h3><span class="zh">安裝與重現</span><span class="en" lang="en">Install and reproduce</span></h3>
+      <p class="zh">標記自己的文本，請安裝 <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger</a>（<a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a>，<a href="https://github.com/lopentu/CwnSenseTagger">GitHub</a>）。它以 <a href="https://github.com/lopentu/CwnGraph">CwnGraph</a> 讀取 CWN，預設使用本頁的 DottedWSD 模型。</p><p class="en" lang="en">To tag your own text, install <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger</a> (<a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a>, <a href="https://github.com/lopentu/CwnSenseTagger">GitHub</a>). It reads CWN through <a href="https://github.com/lopentu/CwnGraph">CwnGraph</a> and uses the DottedWSD model on this page by default.</p>
+      <pre>pip install "CwnSenseTagger[ckip]"   # Python ≥ 3.11
+
+from CwnSenseTagger import DottedWsdTagger
+tagger = DottedWsdTagger()
+tagger.tag_text("他打電話到谷歌找朋友。")</pre>
+      <p class="zh">重現論文的實驗：</p><p class="en" lang="en">To reproduce the paper's experiments:</p>
       <pre>git clone https://github.com/lopentu/dotted-wsd-public
 cd dotted-wsd-public
 uv sync                      # Python ≥ 3.10
@@ -683,7 +690,7 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
     </div>
     <div class="card" style="grid-column:1/-1">
       <h3><span class="zh">詞意標記語料與適用範圍</span><span class="en" lang="en">Sense-tagged corpus and scope</span></h3>
-      <p class="zh">論文以各模型標記整部中研院平衡語料庫，約 3,270 萬個實例。本站以 CwnSenseTagger 1.0 重新標記 ASBC，各詞與各詞意的用例數和用例可在<a href="#search">語料查詢</a>頁查看。受語料授權限制，ASBC 的文字只以命中詞前後各 12 字以內的短窗顯示。</p><p class="en" lang="en">In the paper each model tags the full Academia Sinica Balanced Corpus, about 32.7 million instances. This site re-tags the ASBC with CwnSenseTagger 1.0; counts and occurrences for each word and sense are available on the <a href="#search">Corpus search</a> page. Because of the corpus licence, ASBC text is shown only in windows of at most 12 characters on each side of the word.</p>
+      <p class="zh">論文以各模型標記整部中研院平衡語料庫，約 3,270 萬個實例。本站以 <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger 1.0</a> 重新標記 ASBC，各詞與各詞意的用例數和用例可在<a href="#search">語料查詢</a>頁查看。受語料授權限制，ASBC 的文字只以命中詞前後各 12 字以內的短窗顯示。</p><p class="en" lang="en">In the paper each model tags the full Academia Sinica Balanced Corpus, about 32.7 million instances. This site re-tags the ASBC with <a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger 1.0</a>; counts and occurrences for each word and sense are available on the <a href="#search">Corpus search</a> page. Because of the corpus licence, ASBC text is shown only in windows of at most 12 characters on each side of the word.</p>
       <p class="zh">模型以當代臺灣華語訓練。用在古代文本時，輸出只能當作機器提議，見<a href="#diachrony">歷時語意</a>頁。</p><p class="en" lang="en">The models were trained on contemporary Taiwan Mandarin. On historical text their output should be read only as a machine proposal; see the <a href="#diachrony">Diachronic semantics</a> page.</p>
     </div>
   </div>
@@ -831,7 +838,8 @@ ss.translate(lexicon="oewn")</pre>
     <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">beta1，4.6 MB；15,003 個詞條、29,573 個詞意、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
     <div><span><b><a href="data/layers/ili.tsv"><span class="zh">PWN／ILI 對映表</span><span class="en" lang="en">PWN / ILI mapping table</span></a></b>　<small><span class="zh">10,877 列，含未寫入匯出檔的候選</span><span class="en" lang="en">10,877 rows, including candidates not written to the export</span></small></span><span class="tag">TSV</span></div>
     <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的詞意編號來源</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
-    <div><span><b><a href="https://github.com/lopentu/CwnGraph">CwnGraph</a></b>　<small><span class="zh">Python 查詢介面</span><span class="en" lang="en">Python query interface</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
+    <div><span><b><a href="https://github.com/lopentu/CwnGraph">CwnGraph</a></b>　<small><span class="zh">讀取 CWN 的 Python 套件（<a href="https://pypi.org/project/CwnGraph/">PyPI</a>）</span><span class="en" lang="en">Python package for reading CWN (<a href="https://pypi.org/project/CwnGraph/">PyPI</a>)</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
+    <div><span><b><a href="https://lopentu.github.io/CwnSenseTagger/">CwnSenseTagger</a></b>　<small><span class="zh">為文本標記 CWN 詞意的 Python 套件（<a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a>）</span><span class="en" lang="en">Python package that tags text with CWN senses (<a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a>)</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b>CWN 1.0 SQLite</b>　<small><span class="zh">2010 年版，留作存檔</span><span class="en" lang="en">2010 release, archived</span></small></span><span class="tag"><span class="zh">存檔</span><span class="en" lang="en">Archive</span></span></div>
   </div>
   <p class="zh src">資料供學術研究使用。授權條款沿用現站，發布前請確認文字。</p><p class="en src" lang="en">The data are for academic research. Licence terms follow the current site and are to be confirmed before release.</p>
