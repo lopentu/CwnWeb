@@ -339,7 +339,7 @@ table.kw .p{font-family:var(--mono);font-size:12.5px}
 .mt{font-size:12.5px;color:var(--ink2);white-space:nowrap}
 .kind{display:inline-block;font-size:11.5px;color:var(--ink3);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-right:6px}
 .busy{opacity:.5;transition:opacity .15s}
-/* 用例表常在義項分布表下方、畫面之外：先不排版，捲到時才排；高度估計由 renderConc0 依列數設定 */
+/* 用例表常在詞意分布表下方、畫面之外：先不排版，捲到時才排；高度估計由 renderConc0 依列數設定 */
 #sr-kt{content-visibility:auto;contain-intrinsic-size:auto 600px}
 .pager{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:12px 0 0;font-size:13.5px;color:var(--ink2)}
 .err{border-left:3px solid var(--s2);background:var(--surface);border-radius:0 8px 8px 0;padding:10px 14px;margin:18px 0;color:var(--ink)}
@@ -417,8 +417,8 @@ pre{background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
 .sense::before{content:"";position:absolute;left:16.5px;top:54px;bottom:-18px;width:3px;border-radius:2px;background:var(--line)}
 .sense:last-child::before,.sense.end::before{display:none}
 .sense[hidden]{display:none}
-/* 畫面外的義項不排版也不繪製：打 有 125 個義項、六千多個版面物件；網路字型每載入一個檔，Chrome 就重排整頁，
-   延後畫面外的義項，每次重排只涉及畫面上的義項。
+/* 畫面外的詞意不排版也不繪製：打 有 125 個詞意、六千多個版面物件；網路字型每載入一個檔，Chrome 就重排整頁，
+   延後畫面外的詞意，每次重排只涉及畫面上的詞意。
    padding 與負 margin 抵銷，讓按鈕的焦點框不被裁切；min-width:0 讓視窗變窄時欄寬能跟著縮。 */
 .sense>.n+div{content-visibility:auto;contain-intrinsic-size:auto 240px;padding:4px;margin:-4px;min-width:0}
 .sense:hover .n,.sense.hit .n{background:var(--tomato)}
@@ -538,23 +538,23 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
   <div class="hero"><div class="txt">
     <div class="eyebrow">Chinese Wordnet · 3.0</div>
     <h1><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></h1>
-    <p class="zh">以細緻的義項區分與語意關係描寫中文詞彙。3.0 版把義項標記工具、歷時證據與全球詞網連結，掛到同一組義項編號上。</p><p class="en" lang="en">A lexical resource for Mandarin Chinese built on fine-grained sense distinctions and semantic relations. Version 3.0 attaches a sense tagger, diachronic evidence and links to the global wordnet community to one stable set of sense identifiers.</p>
+    <p class="zh">以細緻的詞意區分與語意關係描寫中文詞彙。3.0 版把詞意標記工具、歷時證據與全球詞網連結，掛到同一組詞意編號上。</p><p class="en" lang="en">A lexical resource for Mandarin Chinese built on fine-grained sense distinctions and semantic relations. Version 3.0 attaches a sense tagger, diachronic evidence and links to the global wordnet community to one stable set of sense identifiers.</p>
     <form class="search" id="home-search"><input id="home-q" type="search" placeholder="查詢詞彙，例如：打 · Search a word" aria-label="查詢詞彙 Search"><button class="btn"><span class="zh">查詢</span><span class="en" lang="en">Search</span></button></form>
     <div class="chips" id="home-chips" aria-label="示範詞條"></div>
   </div><figure class="emblem" id="emblem"></figure></div>
   <div class="tiles">
     <div class="tile"><b>9,623</b><span class="zh">詞</span><span class="en" lang="en">words</span></div>
-    <div class="tile"><b>29,573</b><span class="zh">義項</span><span class="en" lang="en">senses</span></div>
+    <div class="tile"><b>29,573</b><span class="zh">詞意</span><span class="en" lang="en">senses</span></div>
     <div class="tile"><b>55,773</b><span class="zh">語意關係</span><span class="en" lang="en">semantic relations</span></div>
     <div class="tile"><b>10,869</b><span class="zh">連到 Princeton WordNet 的對映</span><span class="en" lang="en">links to Princeton WordNet</span></div>
   </div>
-  <p class="zh src">由底本 v.2022.08.01 實算，只計掛在詞條下的義項；詞數指有義項的詞形。對映中 8,792 條已帶 WordNet 3.0 名稱。</p><p class="en src" lang="en">Counted from base image v.2022.08.01. Only senses attached to a lemma are counted, and a word is a written form with at least one sense. Of the WordNet links, 8,792 carry a WordNet 3.0 synset name.</p>
+  <p class="zh src">由底本 v.2022.08.01 實算，只計掛在詞條下的詞意；詞數指有詞意的詞形。對映中 8,792 條已帶 WordNet 3.0 名稱。</p><p class="en src" lang="en">Counted from base image v.2022.08.01. Only senses attached to a lemma are counted, and a word is a written form with at least one sense. Of the WordNet links, 8,792 carry a WordNet 3.0 synset name.</p>
 
   <h2 class="sec"><span class="zh">3.0 有什麼新的</span><span class="en" lang="en">What is new in 3.0</span></h2>
   <div class="layers">
-    <a class="layer" href="#lexicon"><small><span class="zh">共時核心</span><span class="en" lang="en">Synchronic core</span></small><h3><span class="zh">新的義項頁</span><span class="en" lang="en">New sense pages</span></h3><p class="zh">每個義項一個永久編號；釋義、例句、關係網路與歷時證據放在同一頁。</p><p class="en" lang="en">One permanent identifier per sense, with its definition, examples, relation network and diachronic evidence on the same page.</p></a>
+    <a class="layer" href="#lexicon"><small><span class="zh">共時核心</span><span class="en" lang="en">Synchronic core</span></small><h3><span class="zh">新的詞意頁</span><span class="en" lang="en">New sense pages</span></h3><p class="zh">每個詞意一個永久編號；釋義、例句、關係網路與歷時證據放在同一頁。</p><p class="en" lang="en">One permanent identifier per sense, with its definition, examples, relation network and diachronic evidence on the same page.</p></a>
     <a class="layer" href="#tagger"><small><span class="zh">標記工具</span><span class="en" lang="en">Tagger</span></small><h3>DottedWSD</h3><p class="zh">新一代詞義標記模型，論文刊於 <i>Natural Language Processing</i>（2026）。</p><p class="en" lang="en">A new generation of sense-tagging models, published in <i>Natural Language Processing</i> (2026).</p></a>
-    <a class="layer" href="#diachrony"><small><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></small><h3><span class="zh">Sense River 語義河</span><span class="en" lang="en">Sense River</span></h3><p class="zh">看義項在歷代佛典中的分布如何消長；粒度可調，每筆證據都標明是書證、機器提議還是模型推估。</p><p class="en" lang="en">Watch how senses rise and fall across dated Buddhist texts, at a granularity you choose. Every item says whether it is attested, proposed or inferred.</p></a>
+    <a class="layer" href="#diachrony"><small><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></small><h3><span class="zh">Sense River 語義河</span><span class="en" lang="en">Sense River</span></h3><p class="zh">看詞意在歷代佛典中的分布如何消長；粒度可調，每筆證據都標明是書證、機器提議還是模型推估。</p><p class="en" lang="en">Watch how senses rise and fall across dated Buddhist texts, at a granularity you choose. Every item says whether it is attested, proposed or inferred.</p></a>
     <a class="layer" href="#global"><small><span class="zh">全球連結</span><span class="en" lang="en">Global links</span></small><h3>WN-LMF · ILI</h3><p class="zh">以國際通用格式匯出，可與其他語言的詞網對接。</p><p class="en" lang="en">Exported in the Global WordNet Association format and linked to other wordnets through the Interlingual Index.</p></a>
     <div class="layer later"><small><span class="zh">規劃中</span><span class="en" lang="en">Planned</span></small><h3><span class="zh">認知與多模態</span><span class="en" lang="en">Cognitive grounding and multimodality</span></h3><p class="zh">本版先不放，資料規格另議。</p><p class="en" lang="en">Not part of this release.</p></div>
   </div>
@@ -578,12 +578,12 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 <section class="view" id="v-search" hidden>
   <div class="page-head">
     <div class="eyebrow">Corpus search</div>
-    <h1><span class="zh">語料查詢：義項在語料中的用例</span><span class="en" lang="en">Corpus search: senses in use</span></h1>
-    <p class="zh">查詢一個詞的各個 CWN 義項在中研院平衡語料庫（ASBC）與 CWN SemCor 中出現幾次，並閱讀用例；也可以用義項編號查詢單一義項，或用一段描述搜尋意思相近的義項。</p><p class="en" lang="en">Look up how often each CWN sense of a word occurs in the Academia Sinica Balanced Corpus (ASBC) and in CWN SemCor, and read the occurrences in context. You can also look up a single sense by its identifier, or search for senses by describing a meaning.</p>
+    <h1><span class="zh">語料查詢：詞意在語料中的用例</span><span class="en" lang="en">Corpus search: senses in use</span></h1>
+    <p class="zh">查詢一個詞的各個 CWN 詞意在中研院平衡語料庫（ASBC）與 CWN SemCor 中出現幾次，並閱讀用例；也可以用詞意編號查詢單一詞意，或用一段描述搜尋意思相近的詞意。</p><p class="en" lang="en">Look up how often each CWN sense of a word occurs in the Academia Sinica Balanced Corpus (ASBC) and in CWN SemCor, and read the occurrences in context. You can also look up a single sense by its identifier, or search for senses by describing a meaning.</p>
   </div>
-  <div class="mockbar" id="sr-mock" hidden><p class="zh"><b>示範模式。</b>以下結果取自預先寫好的示範資料：義項編號與釋義來自 CWN，用例文字與所有數字則是為示範而編寫，不是 ASBC 或 SemCor 的內容。有用例的詞為「打」與「誠品」；語意搜尋結果中的其他詞只有義項，沒有用例。語意搜尋不論輸入什麼都回傳同一組結果。</p><p class="en" lang="en"><b>Fixture mode.</b> The results below come from prepared demonstration data. Sense identifiers and definitions are from CWN; the corpus text and all numbers were written for the demonstration and are not ASBC or SemCor content. Only 打 and 誠品 have occurrences; the other words in the semantic results have senses but no occurrences. Semantic search returns the same results for any query.</p></div>
+  <div class="mockbar" id="sr-mock" hidden><p class="zh"><b>示範模式。</b>以下結果取自預先寫好的示範資料：詞意編號與釋義來自 CWN，用例文字與所有數字則是為示範而編寫，不是 ASBC 或 SemCor 的內容。有用例的詞為「打」與「誠品」；語意搜尋結果中的其他詞只有詞意，沒有用例。語意搜尋不論輸入什麼都回傳同一組結果。</p><p class="en" lang="en"><b>Fixture mode.</b> The results below come from prepared demonstration data. Sense identifiers and definitions are from CWN; the corpus text and all numbers were written for the demonstration and are not ASBC or SemCor content. Only 打 and 誠品 have occurrences; the other words in the semantic results have senses but no occurrences. Semantic search returns the same results for any query.</p></div>
   <div class="sr-bar">
-    <div class="seg" role="group" aria-label="查詢方式 Search type" id="sr-modes"><button type="button" data-mode="word" aria-pressed="true"><span class="zh">詞語</span><span class="en" lang="en">Word</span></button><button type="button" data-mode="sense" aria-pressed="false"><span class="zh">義項編號</span><span class="en" lang="en">Sense ID</span></button><button type="button" data-mode="semantic" aria-pressed="false"><span class="zh">語意搜尋</span><span class="en" lang="en">Semantic search</span></button></div>
+    <div class="seg" role="group" aria-label="查詢方式 Search type" id="sr-modes"><button type="button" data-mode="word" aria-pressed="true"><span class="zh">詞語</span><span class="en" lang="en">Word</span></button><button type="button" data-mode="sense" aria-pressed="false"><span class="zh">詞意編號</span><span class="en" lang="en">Sense ID</span></button><button type="button" data-mode="semantic" aria-pressed="false"><span class="zh">語意搜尋</span><span class="en" lang="en">Semantic search</span></button></div>
     <form class="search" id="sr-form" role="search"><label for="sr-q" class="vh" id="sr-ql"></label><input id="sr-q" type="search" maxlength="200" autocomplete="off" spellcheck="false"><button class="btn"><span class="zh">查詢</span><span class="en" lang="en">Search</span></button></form>
     <p class="note" id="sr-hint"></p>
   </div>
@@ -592,9 +592,9 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
   <div id="sr-sem" data-pane="semantic" tabindex="-1" hidden></div>
   <h2 class="sec"><span class="zh">關於資料</span><span class="en" lang="en">About the data</span></h2>
   <div class="prov">
-    <p><span class="zh">ASBC 的義項由 CwnSenseTagger 1.0 自動標記（模型 <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>，義項庫 CWN v.2022.08.01）。每筆都附模型機率，未經人工審定。</span><span class="en" lang="en">ASBC senses are assigned automatically by CwnSenseTagger 1.0 (model <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>, sense inventory CWN v.2022.08.01). Each occurrence carries the model probability and has not been reviewed by an annotator.</span></p>
-    <p><span class="zh">CWN SemCor 的義項由人工標記。</span><span class="en" lang="en">CWN SemCor senses are annotated by hand.</span></p>
-    <p class="note" style="margin:0"><span class="zh">ASBC 受授權限制，CWN SemCor 的句子也取自 ASBC，因此兩個語料都只顯示命中詞前後各 12 字以內的文字，不提供完整句子或大量下載。用例只取自每個詞、每個義項固定抽出的至多 2,000 筆公開樣本；篩選、排序與隨機抽樣都在這份樣本內進行，計數則涵蓋全部語料。</span><span class="en" lang="en">The ASBC is a licensed corpus, and the sentences in CWN SemCor are taken from it. For both corpora this page therefore shows text only in windows of at most 12 characters on each side of the word, and offers neither full sentences nor bulk export. Occurrences are drawn only from a fixed public sample of at most 2,000 per word and per sense; filters, sorting and random samples work within that sample, while the counts cover the whole corpus.</span></p>
+    <p><span class="zh">ASBC 的詞意由 CwnSenseTagger 1.0 自動標記（模型 <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>，詞意庫 CWN v.2022.08.01）。每筆都附模型機率，未經人工審定。</span><span class="en" lang="en">ASBC senses are assigned automatically by CwnSenseTagger 1.0 (model <span class="mono">lopentu/google-bert-bert-base-chinese-DottedWSD</span>, sense inventory CWN v.2022.08.01). Each occurrence carries the model probability and has not been reviewed by an annotator.</span></p>
+    <p><span class="zh">CWN SemCor 的詞意由人工標記。</span><span class="en" lang="en">CWN SemCor senses are annotated by hand.</span></p>
+    <p class="note" style="margin:0"><span class="zh">ASBC 受授權限制，CWN SemCor 的句子也取自 ASBC，因此兩個語料都只顯示命中詞前後各 12 字以內的文字，不提供完整句子或大量下載。用例只取自每個詞、每個詞意固定抽出的至多 2,000 筆公開樣本；篩選、排序與隨機抽樣都在這份樣本內進行，計數則涵蓋全部語料。</span><span class="en" lang="en">The ASBC is a licensed corpus, and the sentences in CWN SemCor are taken from it. For both corpora this page therefore shows text only in windows of at most 12 characters on each side of the word, and offers neither full sentences nor bulk export. Occurrences are drawn only from a fixed public sample of at most 2,000 per word and per sense; filters, sorting and random samples work within that sample, while the counts cover the whole corpus.</span></p>
   </div>
   <p class="sr-meta" id="sr-meta" aria-live="polite"></p>
   <p class="vh" id="sr-live" role="status"></p>
@@ -604,12 +604,12 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
   <div class="page-head">
     <div class="eyebrow">Chinese Word Sense Tagger</div>
     <h1><span class="zh">DottedWSD：中文詞義標記</span><span class="en" lang="en">DottedWSD: sense tagging for Chinese</span></h1>
-    <p class="zh">給一句話，為每個詞標上 CWN 義項。模型把「目標詞在句中的用法」與「候選義項的釋義」配成一對，判斷兩者是否相符。</p><p class="en" lang="en">Given a sentence, DottedWSD assigns a CWN sense to each word. It pairs the target word in its context with the definition of each candidate sense and judges whether they match.</p>
+    <p class="zh">給一句話，為每個詞標上 CWN 詞意。模型把「目標詞在句中的用法」與「候選詞意的釋義」配成一對，判斷兩者是否相符。</p><p class="en" lang="en">Given a sentence, DottedWSD assigns a CWN sense to each word. It pairs the target word in its context with the definition of each candidate sense and judges whether they match.</p>
   </div>
   <div class="cols">
     <div class="card" style="grid-column:1/-1">
       <h3><span class="zh">試試看</span><span class="en" lang="en">Try it</span></h3>
-      <p class="zh">點一個詞看它被標成哪個義項。</p><p class="en" lang="en">Click a word to see the sense it was given.</p>
+      <p class="zh">點一個詞看它被標成哪個詞意。</p><p class="en" lang="en">Click a word to see the sense it was given.</p>
       <div class="toks" id="toks"></div>
       <div class="tokout" id="tokout">「他回到家，一開了門，就放首歌來聽」</div>
       <p class="zh note">這是預先算好的範例，輸出取自現站的舊版標記器，不是 DottedWSD 的輸出。</p><p class="en note" lang="en">This is a precomputed example produced by the earlier tagger on the current site, not DottedWSD output.</p>
@@ -618,8 +618,8 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
       <h3><span class="zh">怎麼運作</span><span class="en" lang="en">How it works</span></h3>
       <ol class="steps zh">
         <li>把句中的目標詞標成 <span class="mono">&lt;詞&gt;</span>。</li>
-        <li>從 CWN 取出該詞所有詞類相容、且有例句的義項作為候選。</li>
-        <li>每個候選寫成「詞、義項釋義、第一個例句」，與原句配對送進模型。</li>
+        <li>從 CWN 取出該詞所有詞類相容、且有例句的詞意作為候選。</li>
+        <li>每個候選寫成「詞、詞意釋義、第一個例句」，與原句配對送進模型。</li>
         <li>對所有候選的分數做 softmax，取機率最高者。</li>
         <li>專有名詞（Nb、Nc）若沒有候選，改做規則多義偵測。</li>
       </ol>
@@ -638,7 +638,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
         <tr><td><span class="zh">詞義消歧（WSD）</span><span class="en" lang="en">Word sense disambiguation</span></td><td class="num">77.5%</td><td class="num">78.5%</td></tr>
         <tr><td><span class="zh">規則多義偵測（RPD）</span><span class="en" lang="en">Regular polysemy detection</span></td><td class="num">84.2%</td><td class="num">83.8%</td></tr>
       </table></div>
-      <p class="zh note">以 CWN 為義項庫，在 PTT 與平衡語料庫上評估十個模型。大規模全詞標記時，編碼器模型較準，碳排約為解碼器的八分之一。</p><p class="en note" lang="en">Ten models were evaluated with CWN as the sense inventory, on PTT and the Academia Sinica Balanced Corpus. On large-scale all-words tagging the encoder was more accurate and produced about one eighth of the decoder’s carbon emissions.</p>
+      <p class="zh note">以 CWN 為詞意庫，在 PTT 與平衡語料庫上評估十個模型。大規模全詞標記時，編碼器模型較準，碳排約為解碼器的八分之一。</p><p class="en note" lang="en">Ten models were evaluated with CWN as the sense inventory, on PTT and the Academia Sinica Balanced Corpus. On large-scale all-words tagging the encoder was more accurate and produced about one eighth of the decoder’s carbon emissions.</p>
     </div>
     <div class="card" style="grid-column:1/-1">
       <h3><span class="zh">模型</span><span class="en" lang="en">Models</span></h3>
@@ -654,7 +654,7 @@ cd dotted-wsd-public
 uv sync                      # Python ≥ 3.10
 bash scripts/run_eval.sh     # WSD / RPD evaluation
 bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
-      <p class="zh note">程式碼以 GPL-3.0 釋出，不附資料；訓練與測試檔需自行取得並放在 <span class="mono">data/</span>。PyTorch 預設使用 CUDA 12.1。義項庫固定為 CWN v.2022.08.01，與本站同一個底本。</p><p class="en note" lang="en">The code is released under GPL-3.0 and ships no data; training and test files must be obtained separately and placed under <span class="mono">data/</span>. PyTorch defaults to CUDA 12.1. The sense inventory is pinned to CWN v.2022.08.01, the same base image as this site.</p>
+      <p class="zh note">程式碼以 GPL-3.0 釋出，不附資料；訓練與測試檔需自行取得並放在 <span class="mono">data/</span>。PyTorch 預設使用 CUDA 12.1。詞意庫固定為 CWN v.2022.08.01，與本站同一個底本。</p><p class="en note" lang="en">The code is released under GPL-3.0 and ships no data; training and test files must be obtained separately and placed under <span class="mono">data/</span>. PyTorch defaults to CUDA 12.1. The sense inventory is pinned to CWN v.2022.08.01, the same base image as this site.</p>
       <p style="margin:8px 0 0"><a href="https://github.com/lopentu/dotted-wsd-public">github.com/lopentu/dotted-wsd-public</a></p>
     </div>
     <div class="card">
@@ -670,8 +670,8 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
       <button type="button" class="copy" id="copy-bib"><span class="zh">複製 BibTeX</span><span class="en" lang="en">Copy BibTeX</span></button>
     </div>
     <div class="card" style="grid-column:1/-1">
-      <h3><span class="zh">義項標記語料與適用範圍</span><span class="en" lang="en">Sense-tagged corpus and scope</span></h3>
-      <p class="zh">論文以各模型標記整部中研院平衡語料庫，約 3,270 萬個實例。本站以 CwnSenseTagger 1.0 重新標記 ASBC，各詞與各義項的用例數和用例可在<a href="#search">語料查詢</a>頁查看。受語料授權限制，ASBC 的文字只以命中詞前後各 12 字以內的短窗顯示。</p><p class="en" lang="en">In the paper each model tags the full Academia Sinica Balanced Corpus, about 32.7 million instances. This site re-tags the ASBC with CwnSenseTagger 1.0; counts and occurrences for each word and sense are available on the <a href="#search">Corpus search</a> page. Because of the corpus licence, ASBC text is shown only in windows of at most 12 characters on each side of the word.</p>
+      <h3><span class="zh">詞意標記語料與適用範圍</span><span class="en" lang="en">Sense-tagged corpus and scope</span></h3>
+      <p class="zh">論文以各模型標記整部中研院平衡語料庫，約 3,270 萬個實例。本站以 CwnSenseTagger 1.0 重新標記 ASBC，各詞與各詞意的用例數和用例可在<a href="#search">語料查詢</a>頁查看。受語料授權限制，ASBC 的文字只以命中詞前後各 12 字以內的短窗顯示。</p><p class="en" lang="en">In the paper each model tags the full Academia Sinica Balanced Corpus, about 32.7 million instances. This site re-tags the ASBC with CwnSenseTagger 1.0; counts and occurrences for each word and sense are available on the <a href="#search">Corpus search</a> page. Because of the corpus licence, ASBC text is shown only in windows of at most 12 characters on each side of the word.</p>
       <p class="zh">模型以當代臺灣華語訓練。用在古代文本時，輸出只能當作機器提議，見<a href="#diachrony">歷時語意</a>頁。</p><p class="en" lang="en">The models were trained on contemporary Taiwan Mandarin. On historical text their output should be read only as a machine proposal; see the <a href="#diachrony">Diachronic semantics</a> page.</p>
     </div>
   </div>
@@ -681,13 +681,13 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
   <div class="page-head">
     <div class="eyebrow">Diachronic semantics</div>
     <h1><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></h1>
-    <p class="zh">義項有自己的歷史。這一頁以語義河呈現當代義項在有年代的佛典中如何分布、如何消長，並把每一筆證據標明狀態，因為最早的書證不等於起源。</p><p class="en" lang="en">Senses have histories. This page uses Sense River to show how present-day senses are distributed across dated Buddhist texts, and labels the status of every item, because an earliest attestation is not an origin.</p>
+    <p class="zh">詞意有自己的歷史。這一頁以語義河呈現當代詞意在有年代的佛典中如何分布、如何消長，並把每一筆證據標明狀態，因為最早的書證不等於起源。</p><p class="en" lang="en">Senses have histories. This page uses Sense River to show how present-day senses are distributed across dated Buddhist texts, and labels the status of every item, because an earliest attestation is not an origin.</p>
   </div>
 
   <h2 class="sec"><span class="zh">Sense River 語義河</span><span class="en" lang="en">Sense River</span></h2>
   <div class="sr-idea">
-    <div><p class="zh">詞典給每個義項一條釋義；語義河看的是這些義項在歷史文本裡各佔多少。我們以 CWN 的當代義項為底，用 DottedWSD 為 CBETA 佛典中的每一個用例算出完整的義項機率分布，再依時代疊成一條河：一道水流是一個義項或一群義項，寬度是它在該時代的比重。</p><p class="en" lang="en">A dictionary gives each sense a definition. Sense River asks how much of the historical record each sense accounts for. Starting from CWN’s present-day senses, DottedWSD assigns every occurrence in the CBETA Buddhist canon a full probability distribution over senses, and the occurrences are stacked by period into a river: each stream is a sense or a group of senses, and its width is its share in that period.</p></div>
-    <div><p class="zh">義項該切多細，沒有唯一的答案。拖動粒度，相近的義項會沿層級合併，水流隨之變厚或消失。同一批書證，在不同粒度下會說出不同的歷史，這正是需要把粒度攤開來看的理由。</p><p class="en" lang="en">How finely to divide senses has no single answer. Move the granularity control and neighbouring senses merge along a hierarchy, so streams thicken or vanish. The same attestations tell different histories at different granularities, which is why granularity is shown rather than fixed.</p></div>
+    <div><p class="zh">詞典給每個詞意一條釋義；語義河看的是這些詞意在歷史文本裡各佔多少。我們以 CWN 的當代詞意為底，用 DottedWSD 為 CBETA 佛典中的每一個用例算出完整的詞意機率分布，再依時代疊成一條河：一道水流是一個詞意或一群詞意，寬度是它在該時代的比重。</p><p class="en" lang="en">A dictionary gives each sense a definition. Sense River asks how much of the historical record each sense accounts for. Starting from CWN’s present-day senses, DottedWSD assigns every occurrence in the CBETA Buddhist canon a full probability distribution over senses, and the occurrences are stacked by period into a river: each stream is a sense or a group of senses, and its width is its share in that period.</p></div>
+    <div><p class="zh">詞意該切多細，沒有唯一的答案。拖動粒度，相近的詞意會沿層級合併，水流隨之變厚或消失。同一批書證，在不同粒度下會說出不同的歷史，這正是需要把粒度攤開來看的理由。</p><p class="en" lang="en">How finely to divide senses has no single answer. Move the granularity control and neighbouring senses merge along a hierarchy, so streams thicken or vanish. The same attestations tell different histories at different granularities, which is why granularity is shown rather than fixed.</p></div>
   </div>
 
   <div class="card sr" id="sr">
@@ -699,7 +699,7 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
       </div>
     </div>
     <div class="sr-gran">
-      <div class="sr-k"><b id="sr-kval" class="mono">8</b><span><span class="zh">個義項群</span><span class="en" lang="en">sense groups</span></span></div>
+      <div class="sr-k"><b id="sr-kval" class="mono">8</b><span><span class="zh">個詞意群</span><span class="en" lang="en">sense groups</span></span></div>
       <div class="sr-slider"><label class="sr-lab" for="sr-k"><span class="zh">粒度：左粗右細</span><span class="en" lang="en">Granularity: coarse to fine</span></label><input type="range" id="sr-k" min="1" max="8" step="1" value="8"><div class="note" id="sr-ksub" style="margin:0"></div><div class="note" id="sr-modenote" style="margin:0;color:var(--pro)" hidden></div></div>
     </div>
     <p style="margin:10px 0 4px;font-size:13.5px;color:var(--ink2)"><span class="state pro">PROPOSED</span><span class="zh">河道是模型的提議，尚未經專家審定。點水流或圖例可篩選下方的用例。</span><span class="en" lang="en">The river is a model proposal and has not been reviewed by experts. Click a stream or a legend entry to filter the occurrences below.</span></p>
@@ -718,7 +718,7 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
   <h2 class="sec"><span class="zh">怎麼讀這些證據：三種狀態</span><span class="en" lang="en">How to read the evidence: three states</span></h2>
   <div class="states">
     <div class="card" style="--c:var(--att)"><span class="state att">ATTESTED</span><b><span class="zh">有書證</span><span class="en" lang="en">Attested</span></b><p class="zh">這個字確實出現在這部典籍的這個位置。年代是整部作品的歸屬區間，不是單字的時間。</p><p class="en" lang="en">The character occurs at this place in this work. The date is the attribution interval of the whole work, not of the single token.</p></div>
-    <div class="card" style="--c:var(--pro)"><span class="state pro">PROPOSED</span><b><span class="zh">機器提議</span><span class="en" lang="en">Proposed</span></b><p class="zh">模型認為這個用例屬於某個義項。尚未經專家審定。</p><p class="en" lang="en">A model assigns the occurrence to a sense. Not yet reviewed by an expert.</p></div>
+    <div class="card" style="--c:var(--pro)"><span class="state pro">PROPOSED</span><b><span class="zh">機器提議</span><span class="en" lang="en">Proposed</span></b><p class="zh">模型認為這個用例屬於某個詞意。尚未經專家審定。</p><p class="en" lang="en">A model assigns the occurrence to a sense. Not yet reviewed by an expert.</p></div>
     <div class="card" style="--c:var(--inf)"><span class="state inf">INFERRED</span><b><span class="zh">模型推估</span><span class="en" lang="en">Inferred</span></b><p class="zh">由提議再算出來的量，例如最早年代的分位數。只在所述假設下成立。</p><p class="en" lang="en">A quantity computed from proposals, such as a quantile of the earliest date. It holds only under the stated assumptions.</p></div>
   </div>
 
@@ -729,13 +729,13 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
       <thead><tr><th><span class="zh">典籍</span><span class="en" lang="en">Work</span></th><th><span class="zh">年代</span><span class="en" lang="en">Date</span></th><th><span class="state att">ATTESTED</span><span class="zh">語境</span><span class="en" lang="en">Context</span></th><th><span class="state pro">PROPOSED</span><span class="zh">BGE 檢索</span><span class="en" lang="en">BGE retrieval</span></th><th><span class="state pro">PROPOSED</span>DottedWSD</th></tr></thead>
       <tbody id="ledger"></tbody>
     </table>
-    <p class="zh note">● 通過候選門檻　○ 未通過（存疑）。八例取自 GWC 2027 論文表 2，義項說明為論文對 CWN 釋義的英文轉述。</p><p class="en note" lang="en">● passes the candidate threshold　○ fails it (ambiguous). The eight rows are from Table 2 of the GWC 2027 paper; sense glosses are the paper’s English paraphrases of CWN definitions.</p>
+    <p class="zh note">● 通過候選門檻　○ 未通過（存疑）。八例取自 GWC 2027 論文表 2，詞意說明為論文對 CWN 釋義的英文轉述。</p><p class="en note" lang="en">● passes the candidate threshold　○ fails it (ambiguous). The eight rows are from Table 2 of the GWC 2027 paper; sense glosses are the paper’s English paraphrases of CWN definitions.</p>
   </div>
 
   <h2 class="sec"><span class="zh">為什麼要分三種狀態</span><span class="en" lang="en">Why three states</span></h2>
   <div class="diag">
-    <div class="tile"><b>7 / 312</b><span class="zh">兩種連結法選到同一義項的用例，占 2.2%。一致不代表正確。</span><span class="en" lang="en">occurrences where the two linkers choose the same sense, 2.2%. Agreement is not correctness.</span></div>
-    <div class="tile"><b><span class="zh">247 與 420 年</span><span class="en" lang="en">247 and 420 years</span></b><span class="zh">把義項併成 8 組後，各義項的最早年代平均被提前的幅度（BGE 與 DottedWSD），沒有任何新書證。</span><span class="en" lang="en">the mean shift toward earlier dates when senses are merged into 8 groups (BGE and DottedWSD), with no new attestation.</span></div>
+    <div class="tile"><b>7 / 312</b><span class="zh">兩種連結法選到同一詞意的用例，占 2.2%。一致不代表正確。</span><span class="en" lang="en">occurrences where the two linkers choose the same sense, 2.2%. Agreement is not correctness.</span></div>
+    <div class="tile"><b><span class="zh">247 與 420 年</span><span class="en" lang="en">247 and 420 years</span></b><span class="zh">把詞意併成 8 組後，各詞意的最早年代平均被提前的幅度（BGE 與 DottedWSD），沒有任何新書證。</span><span class="en" lang="en">the mean shift toward earlier dates when senses are merged into 8 groups (BGE and DottedWSD), with no new attestation.</span></div>
     <div class="tile"><b>37.4%</b><span class="zh">有一組看似精確落在 439 年，但重抽典籍時有這麼高的比例整組消失。</span><span class="en" lang="en">of work-resampling replicates lose a group whose earliest date looks precise at 439 CE.</span></div>
   </div>
   <p class="zh src">數字出自 GWC 2027 論文（312 個語境、29 部典籍）。上方的語義河用的是另一份樣本，兩者不可直接相比。</p><p class="en src" lang="en">Figures are from the GWC 2027 paper (312 contexts, 29 works). Sense River above uses a different sample, so the two are not directly comparable.</p>
@@ -745,10 +745,10 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
   <div class="page-head">
     <div class="eyebrow">Global WordNet</div>
     <h1><span class="zh">全球連結與下載</span><span class="en" lang="en">Global links and downloads</span></h1>
-    <p class="zh">CWN 3.0 以全球詞網協會的 WN-LMF 格式匯出。義項經既有的 Princeton WordNet 對映接上跨語言索引（ILI），就能與其他語言的詞網互查。</p><p class="en" lang="en">CWN 3.0 is exported in WN-LMF, the Global WordNet Association format. Senses reach the Interlingual Index (ILI) through their existing links to Princeton WordNet, which makes CWN queryable alongside wordnets of other languages.</p>
+    <p class="zh">CWN 3.0 以全球詞網協會的 WN-LMF 格式匯出。詞意經既有的 Princeton WordNet 對映接上跨語言索引（ILI），就能與其他語言的詞網互查。</p><p class="en" lang="en">CWN 3.0 is exported in WN-LMF, the Global WordNet Association format. Senses reach the Interlingual Index (ILI) through their existing links to Princeton WordNet, which makes CWN queryable alongside wordnets of other languages.</p>
   </div>
   <div class="chain">
-    <div class="node"><b><span class="zh">CWN 義項</span><span class="en" lang="en">CWN senses</span></b><span class="zh">29,573 個義項，20,809 個同義詞集</span><span class="en" lang="en">29,573 senses in 20,809 synsets</span></div><div class="arrow">→</div>
+    <div class="node"><b><span class="zh">CWN 詞意</span><span class="en" lang="en">CWN senses</span></b><span class="zh">29,573 個詞意，20,809 個同義詞集</span><span class="en" lang="en">29,573 senses in 20,809 synsets</span></div><div class="arrow">→</div>
     <div class="node"><b>Princeton WordNet 3.0</b><span class="zh">10,877 條既有對映，8,684 條查得到 ILI</span><span class="en" lang="en">10,877 existing links, 8,684 resolve to an ILI</span></div><div class="arrow">→</div>
     <div class="node hub"><b>ILI</b><span class="zh">2,434 個同義詞集已寫入</span><span class="en" lang="en">written for 2,434 synsets</span></div><div class="arrow">→</div>
     <div class="node"><b><span class="zh">其他語言詞網</span><span class="en" lang="en">Other wordnets</span></b><span class="zh">Open Multilingual Wordnet 等</span><span class="en" lang="en">Open Multilingual Wordnet and others</span></div>
@@ -756,7 +756,7 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
   <div class="cols">
     <div class="card"><h3><span class="zh">WN-LMF 長這樣</span><span class="en" lang="en">What the WN-LMF looks like</span></h3>
       <pre id="lmf"></pre>
-      <p class="zh note">節錄自實際匯出檔。中研院詞類標記保留在 <span class="mono">dc:subject</span>；每個義項的釋義都以 <span class="mono">sourceSense</span> 標明出處。</p><p class="en note" lang="en">An excerpt from the actual export. The CKIP part-of-speech tag is kept in <span class="mono">dc:subject</span>, and each definition names its sense in <span class="mono">sourceSense</span>.</p>
+      <p class="zh note">節錄自實際匯出檔。中研院詞類標記保留在 <span class="mono">dc:subject</span>；每個詞意的釋義都以 <span class="mono">sourceSense</span> 標明出處。</p><p class="en note" lang="en">An excerpt from the actual export. The CKIP part-of-speech tag is kept in <span class="mono">dc:subject</span>, and each definition names its sense in <span class="mono">sourceSense</span>.</p>
     </div>
     <div class="card"><h3><span class="zh">用 Python 載入</span><span class="en" lang="en">Load it in Python</span></h3>
 <pre>import wn
@@ -789,9 +789,9 @@ ss.translate(lexicon="oewn")</pre>
   </div>
   <h2 class="sec"><span class="zh">下載</span><span class="en" lang="en">Downloads</span></h2>
   <div class="dl">
-    <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">beta1，4.6 MB；15,003 個詞條、29,573 個義項、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
+    <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">beta1，4.6 MB；15,003 個詞條、29,573 個詞意、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
     <div><span><b><a href="data/layers/ili.tsv"><span class="zh">PWN／ILI 對映表</span><span class="en" lang="en">PWN / ILI mapping table</span></a></b>　<small><span class="zh">10,877 列，含未寫入匯出檔的候選</span><span class="en" lang="en">10,877 rows, including candidates not written to the export</span></small></span><span class="tag">TSV</span></div>
-    <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的義項編號來源</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
+    <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的詞意編號來源</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b><a href="https://github.com/lopentu/CwnGraph">CwnGraph</a></b>　<small><span class="zh">Python 查詢介面</span><span class="en" lang="en">Python query interface</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b>CWN 1.0 SQLite</b>　<small><span class="zh">2010 年版，留作存檔</span><span class="en" lang="en">2010 release, archived</span></small></span><span class="tag"><span class="zh">存檔</span><span class="en" lang="en">Archive</span></span></div>
   </div>
@@ -894,7 +894,7 @@ function renderLex(){
   const nev=ss.filter(s=>L.ev[s.id]).length;
   body.innerHTML=`<div class="lex-head"><div class="glyph" style="${cur.length>2?'font-size:48px':''}">${esc(cur)}</div><div class="meta">
     <div><span class="mono" style="color:var(--ink2)">${zs.map(esc).join('　')}</span></div>
-    <p>${t(`<b>${ss.length}</b> 個義項`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
+    <p>${t(`<b>${ss.length}</b> 個詞意`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
@@ -904,7 +904,7 @@ function renderLex(){
   $('#lex-f').oninput=e=>{txtF=e.target.value;lexFilter()};
   renderSenses();renderNet();
 }
-// 篩選只切換既有義項的 hidden，不重建整份清單（打 有 125 個義項，重建一次在手機上要數百毫秒）
+// 篩選只切換既有詞意的 hidden，不重建整份清單（打 有 125 個詞意，重建一次在手機上要數百毫秒）
 function lexFilter(){
   const ss=CUR,el=$('#senses');if(!ss||!el)return;let n=0,last=null;
   el.querySelectorAll('.sense').forEach(a=>{const s=ss[+a.dataset.si];
@@ -916,12 +916,12 @@ function lexFilter(){
 }
 function renderSenses(){
   const ss=CUR;
-  $('#senses').innerHTML=`<p class="empty" id="lex-none" hidden>${t('沒有符合的義項。','No matching senses.')}</p>`+ss.map((s,i)=>{
+  $('#senses').innerHTML=`<p class="empty" id="lex-none" hidden>${t('沒有符合的詞意。','No matching senses.')}</p>`+ss.map((s,i)=>{
     const rel=Object.entries(s.rel).map(([k,v])=>`<span class="rl">${REL[k]||k}</span><div class="chips">`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')+'</div>').join('');
     const pwn=s.pwn.length?`<div class="rel"><span class="rl">WordNet</span><div class="chips">${ILI[s.id]?`<span class="chip static mono" title="${t('跨語言概念索引，已寫入 WN-LMF','Interlingual Index, written to the WN-LMF export')}" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="${t('只有舊版編號','legacy offset only')} ${esc(p.id)}">${esc(p.word||'?')}${t('（舊編號）',' (legacy id)')}</span>`).join('')}</div></div>`:'';
     const fac=s.facets.length?`<ul class="facets">${s.facets.map(f=>`<li><span class="pos">${esc((f.pos||[]).join(','))}</span>${t('義面','facet')} <span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${f.id}</span>${f.def&&f.def!==s.def?'　'+esc(f.def):''}</li>`).join('')}</ul>`:'';
     const e=L.ev[s.id];
-    const evi=e?`<div class="evi"><span class="state pro">PROPOSED</span>${t(`佛典樣本中 ${e.n} 個用例被標為此義項；最早一例 ${e.year} 年《${esc(e.title)}》`,`${e.n} occurrence${e.n>1?'s':''} in the Buddhist sample tagged with this sense; earliest ${e.year} CE, ${esc(e.title)} `)}<span class="mono">${e.work}</span>${t('，未校準機率 ',', uncalibrated probability ')}${e.p.toFixed(2)}
+    const evi=e?`<div class="evi"><span class="state pro">PROPOSED</span>${t(`佛典樣本中 ${e.n} 個用例被標為此詞意；最早一例 ${e.year} 年《${esc(e.title)}》`,`${e.n} occurrence${e.n>1?'s':''} in the Buddhist sample tagged with this sense; earliest ${e.year} CE, ${esc(e.title)} `)}<span class="mono">${e.work}</span>${t('，未校準機率 ',', uncalibrated probability ')}${e.p.toFixed(2)}
       <div class="kwic">${esc(e.text.slice(0,e.off))}<mark>${esc(e.text[e.off])}</mark>${esc(e.text.slice(e.off+1))}</div></div>`:'';
     const ex2=s.ex.slice(0,2), more=s.ex.slice(2);
     return `<article class="sense" id="s-${i}" data-si="${i}"><div class="n">${i+1}</div><div>
@@ -950,21 +950,21 @@ function netGeom(word,sr){
   list.forEach((x,j)=>{const [wx,wy]=P(RW,x.a),deg=x.a*180/Math.PI,right=Math.cos(x.a)>=0,ok=has(x.w);
     g+=`<g class="wn" data-wi="${j}" data-ss="|${[...new Set(x.links.map(l=>l.i))].join('|')}|" tabindex="0" role="button" aria-label="${esc(x.w)}"><circle cx="${wx.toFixed(1)}" cy="${wy.toFixed(1)}" r="4.5" fill="var(${ok?'--amber':'--surface'})" stroke="var(${ok?'--amber':'--ink3'})" stroke-width="2"/>
       <text class="wl" transform="translate(${wx.toFixed(1)},${wy.toFixed(1)}) rotate(${n>24?(right?deg:deg+180).toFixed(1):0})" x="${right?9:-9}" y="4" text-anchor="${right?'start':'end'}">${esc(x.w)}</text></g>`});
-  sr.forEach(o=>{g+=`<g class="sn" data-si="${o.i}" data-ss="|${o.i}|" tabindex="0" role="button" aria-label="${t('義項','sense')} ${o.i+1}"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="9" fill="var(--accent)"/><text x="${o.x.toFixed(1)}" y="${(o.y+3.3).toFixed(1)}" text-anchor="middle">${o.i+1}</text></g>`});
+  sr.forEach(o=>{g+=`<g class="sn" data-si="${o.i}" data-ss="|${o.i}|" tabindex="0" role="button" aria-label="${t('詞意','sense')} ${o.i+1}"><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="9" fill="var(--accent)"/><text x="${o.x.toFixed(1)}" y="${(o.y+3.3).toFixed(1)}" text-anchor="middle">${o.i+1}</text></g>`});
   const fs=word.length>3?11:word.length>2?15:word.length>1?20:26;
   g+=`<circle r="${word.length>1?30:24}" fill="var(--ink)"/><text class="ctr" style="font-size:${fs}px;fill:var(--bg)" text-anchor="middle" y="${fs*.36}">${esc(word)}</text>`;
   return {g,list,n,used};
 }
 const RC={synonym:'--s1',nearsynonym:'--s3',antonym:'--s2',hypernym:'--s6',hyponym:'--s4',holonym:'--s5',meronym:'--s5',varword:'--ink3',variant:'--ink3',paranym:'--ink3'};
-const NET_HINT=()=>t('滑過義項或圓點，看它連到哪些詞；點圓點跳到該義項，點詞看釋義。',' Hover a sense or a dot to see its links; click a dot to jump to the sense, or a word to read its definition.');
+const NET_HINT=()=>t('滑過詞意或圓點，看它連到哪些詞；點圓點跳到該詞意，點詞看釋義。',' Hover a sense or a dot to see its links; click a dot to jump to the sense, or a word to read its definition.');
 function renderNet(){
   const box=$('#net'), ss=CUR, info=$('#net-info');
   const sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
   if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞在底本中沒有語意關係。','This word has no semantic relations in the base image.');return}
   const {g,list,n,used}=netGeom(cur,sr);
-  box.innerHTML=`<svg class="net${n>40?' dense':''}" viewBox="-206 -206 412 412" role="img" aria-label="${esc(cur)} 的語意關係網路：${sr.length} 個義項連到 ${n} 個詞">${g}</svg>`;
+  box.innerHTML=`<svg class="net${n>40?' dense':''}" viewBox="-206 -206 412 412" role="img" aria-label="${esc(cur)} 的語意關係網路：${sr.length} 個詞意連到 ${n} 個詞">${g}</svg>`;
   $('#net-legend').innerHTML=Object.keys(RC).filter(k=>used.has(k)).map(k=>`<span><i class="sw" style="background:var(${RC[k]});height:3px;width:16px;border-radius:0"></i>${REL[k]}</span>`).join('')+`<span><i class="sw" style="background:var(--amber);border-radius:50%"></i>${t('可點進的詞','has an entry')}</span>`;
-  const base=t(`${sr.length} 個義項有語意關係，連到 ${n} 個詞${ss.length>sr.length?`；另 ${ss.length-sr.length} 個義項沒有關係邊`:''}。`,`${sr.length} sense${sr.length>1?'s':''} linked to ${n} word${n>1?'s':''}${ss.length>sr.length?`; ${ss.length-sr.length} without relations`:''}.`)+NET_HINT();
+  const base=t(`${sr.length} 個詞意有語意關係，連到 ${n} 個詞${ss.length>sr.length?`；另 ${ss.length-sr.length} 個詞意沒有關係邊`:''}。`,`${sr.length} sense${sr.length>1?'s':''} linked to ${n} word${n>1?'s':''}${ss.length>sr.length?`; ${ss.length-sr.length} without relations`:''}.`)+NET_HINT();
   info.dataset.base=base;info.textContent=base;
   const svg=$('svg',box);
   svg.onmouseover=e=>{const s=e.target.closest('.sn');if(s)netFocus(+s.dataset.si)};
@@ -974,7 +974,7 @@ function renderNet(){
     else if(w){const x=list[+w.dataset.wi];
       svg.__on=undefined;svg.classList.add('foc');svg.querySelectorAll('[data-ss]').forEach(el=>el.classList.toggle('on',el===w||x.links.some(l=>el.dataset.ss.includes('|'+l.i+'|')&&(el.classList.contains('sn')||el.classList.contains('spoke')))));
       const draw=defs=>{info.innerHTML=`<b style="font:700 17px var(--display);color:var(--ink)">${esc(x.w)}</b> `+(has(x.w)?`<button type="button" class="chip" data-w="${esc(x.w)}">${t('開啟詞條','Open entry')}</button>`:`<span style="color:var(--ink3)">${t('（沒有獨立詞條）','(no entry of its own)')}</span>`)+
-        x.links.map(l=>`<div>${t(`義項 ${l.i+1} 的${REL[l.k]||l.k}`,`${REL[l.k]||l.k} of sense ${l.i+1}`)}　<span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${l.id}</span>${defs[l.id]?'<br>'+esc(defs[l.id]):''}</div>`).join('')};
+        x.links.map(l=>`<div>${t(`詞意 ${l.i+1} 的${REL[l.k]||l.k}`,`${REL[l.k]||l.k} of sense ${l.i+1}`)}　<span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${l.id}</span>${defs[l.id]?'<br>'+esc(defs[l.id]):''}</div>`).join('')};
       draw({});
       try{const raw=await rawEntry(x.w);if(raw){const defs={};raw.forEach(r=>{defs[r.id]=r.def;(r.facets||[]).forEach(f=>defs[f.id]=f.def||r.def)});draw(defs)}}catch(_){}}};
   svg.onclick=act;svg.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}};
@@ -984,14 +984,14 @@ async function emblem(){
   const w='心', el=$('#emblem'); if(!el||!has(w))return;
   try{const ss=(await rawEntry(w)).map(norm), sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
     const {g,n}=netGeom(w,sr);
-    el.innerHTML=`<svg class="net" viewBox="-206 -206 412 412" role="img" aria-label="${w} 的語意關係網路">${g}</svg><figcaption><span class="zh">「${w}」：${sr.length} 個義項連到 ${n} 個詞。點圖進入詞條。</span><span class="en" lang="en">${w}: ${sr.length} senses linked to ${n} words. Click to open the entry.</span></figcaption>`;
+    el.innerHTML=`<svg class="net" viewBox="-206 -206 412 412" role="img" aria-label="${w} 的語意關係網路">${g}</svg><figcaption><span class="zh">「${w}」：${sr.length} 個詞意連到 ${n} 個詞。點圖進入詞條。</span><span class="en" lang="en">${w}: ${sr.length} senses linked to ${n} words. Click to open the entry.</span></figcaption>`;
     el.onclick=()=>go(w)}catch(_){}
 }
 function focusSense(id){
   const i=(CUR||[]).findIndex(s=>s.id===id||s.facets.some(f=>f.id===id)); if(i<0)return;
   const c=$('#s-'+i); if(c){toSense(c);c.classList.add('hit');setTimeout(()=>c.classList.remove('hit'),2400)}
 }
-// 畫面外義項的高度是估計值（content-visibility），第一次捲動的落點可能偏；附近的義項排版後再依實際位置校正
+// 畫面外詞意的高度是估計值（content-visibility），第一次捲動的落點可能偏；附近的詞意排版後再依實際位置校正
 function toSense(c,smooth){
   const go=b=>c.scrollIntoView({block:'center',behavior:b});let n=0,y=-1;
   const fix=()=>{const r=c.getBoundingClientRect();if(!c.isConnected||Math.abs(r.top+r.height/2-innerHeight/2)<24||scrollY===y||n++>5)return;y=scrollY;go('auto');requestAnimationFrame(()=>requestAnimationFrame(fix))};
@@ -1018,7 +1018,7 @@ function netFocus(i){
   const svg=$('#net svg');if(!svg||svg.__on===i)return;svg.__on=i;const info=$('#net-info');
   if(i===null||!svg.querySelector(`.sn[data-si="${i}"]`)){svg.classList.remove('foc');svg.querySelectorAll('.on').forEach(el=>el.classList.remove('on'));if(i===null)info.textContent=info.dataset.base;return}
   svg.classList.add('foc');svg.querySelectorAll('[data-ss]').forEach(el=>el.classList.toggle('on',el.dataset.ss.includes('|'+i+'|')));
-  const s=CUR[i];info.innerHTML=`<b style="color:var(--ink)">${t('義項','Sense')} ${i+1}</b>　${esc(s.def)}<br>`+Object.entries(s.rel).map(([k,v])=>`${REL[k]||k}${t('：',': ')}${v.map(x=>esc(x[0])).join('、')}`).join('　');
+  const s=CUR[i];info.innerHTML=`<b style="color:var(--ink)">${t('詞意','Sense')} ${i+1}</b>　${esc(s.def)}<br>`+Object.entries(s.rel).map(([k,v])=>`${REL[k]||k}${t('：',': ')}${v.map(x=>esc(x[0])).join('、')}`).join('　');
 }
 
 function renderTagger(){
@@ -1069,7 +1069,7 @@ function srName(P,c,short){
   if(c.named)return t(c.named.zh,c.named.en||c.named.zh);
   const base=srLab(P,c.rep);if(c.members.length===1)return base;
   const b=short?base.replace(/（.*?）|\(.*?\)/g,'').trim():base;
-  return short?`${b}+${c.members.length-1}`:t(`${b} 等 ${c.members.length} 個義項`,`${b} and ${c.members.length-1} more`);
+  return short?`${b}+${c.members.length-1}`:t(`${b} 等 ${c.members.length} 個詞意`,`${b} and ${c.members.length-1} more`);
 }
 function srDerive(P){
   const {clusters:nodes,cutHeight}=srCut(P.W.hierarchy[SR.mode],SR.k);
@@ -1103,7 +1103,7 @@ function srRiver(D){
 }
 function srLegend(D){
   const tot=D.assign.length, sh=c=>SR.measure==='mass'?c.mass:c.n, cs=[...D.clusters].sort((a,b)=>sh(b)-sh(a)), show=cs.slice(0,14), rest=cs.length-show.length;
-  $('#sr-legend').innerHTML=show.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${SR.sel===c.id}"><i style="background:${c.color}"></i><span>${esc(srName(D.P,c))}<small>${c.members.length>1?t(c.members.length+' 個義項',c.members.length+' senses'):'cwn:'+c.rep}</small></span><span class="n">${(sh(c)/tot*100).toFixed(1)}%</span></button>`).join('')+(rest>0?`<div class="note" style="padding:4px 6px">${t(`另有 ${rest} 群，比重更小`,`${rest} smaller groups not listed`)}</div>`:'');
+  $('#sr-legend').innerHTML=show.map(c=>`<button type="button" data-c="${c.id}" aria-pressed="${SR.sel===c.id}"><i style="background:${c.color}"></i><span>${esc(srName(D.P,c))}<small>${c.members.length>1?t(c.members.length+' 個詞意',c.members.length+' senses'):'cwn:'+c.rep}</small></span><span class="n">${(sh(c)/tot*100).toFixed(1)}%</span></button>`).join('')+(rest>0?`<div class="note" style="padding:4px 6px">${t(`另有 ${rest} 群，比重更小`,`${rest} smaller groups not listed`)}</div>`:'');
 }
 function srTokens(D){
   const P=D.P;let A=D.assign.filter(a=>(!SR.sel||D.clusters[a.ci].id===SR.sel)&&(SR.era===null||a.t.era===SR.era));
@@ -1111,7 +1111,7 @@ function srTokens(D){
   const selC=D.clusters.find(c=>c.id===SR.sel);
   $('#sr-tok-h').innerHTML=t('用例','Occurrences')+` <span style="font:400 13px var(--body);color:var(--ink3)">${A.length}${selC?' · '+esc(srName(P,selC)):''}${SR.era!==null?' · '+esc(P.W.eras[SR.era]):''}${SR.sel||SR.era!==null?` · <button type="button" class="chip" id="sr-clear">${t('清除篩選','clear filter')}</button>`:''}</span>`;
   $('#sr-tokens').innerHTML=A.slice(0,SR.shown).map(a=>{const tk=a.t,c=D.clusters[a.ci];
-    const rf=a.ref?(a.ref==='GAP'?`<div class="fine" style="color:var(--gold)">◌ ${t('人工參考：沒有合適的當代 CWN 義項','reference: no CWN sense fits')}</div>`:`<div class="fine" style="color:var(${a.ok?'--att':'--inf'})">${a.ok?'✓':'✗'} ${t('人工參考：','reference: ')}${esc(srLab(P,a.ref))}</div>`):'';
+    const rf=a.ref?(a.ref==='GAP'?`<div class="fine" style="color:var(--gold)">◌ ${t('人工參考：沒有合適的當代 CWN 詞意','reference: no CWN sense fits')}</div>`:`<div class="fine" style="color:var(${a.ok?'--att':'--inf'})">${a.ok?'✓':'✗'} ${t('人工參考：','reference: ')}${esc(srLab(P,a.ref))}</div>`):'';
     return `<div class="srt"><div><div class="meta"><span class="state att">ATTESTED</span>${esc(P.W.eras[tk.era])} · ${tk.year} · ${esc(tk.title)} <span class="mono">${tk.work} ${tk.lb}</span></div><div class="kwic">${esc(tk.text.slice(0,tk.offset))}<mark>${esc(tk.text[tk.offset])}</mark>${esc(tk.text.slice(tk.offset+1))}</div></div>
       <div class="tag"><div><span class="state pro">PROPOSED</span></div><div class="cl"><i style="background:${c.color}"></i>${esc(srName(P,c))}</div><div class="bar"><i style="width:${(a.conf*100).toFixed(0)}%"></i></div><div class="fine">${t('未校準機率','uncalibrated probability')} ${a.conf.toFixed(2)}${a.flip?' · '+t('此粒度下改判','re-assigned at this granularity'):''}</div>${rf}</div></div>`}).join('')||`<p class="empty">${t('沒有符合的用例。','No occurrences match.')}</p>`;
   const more=$('#sr-more');more.hidden=A.length<=SR.shown;more.textContent=t(`再顯示 12 例（還有 ${A.length-SR.shown} 例）`,`Show 12 more (${A.length-SR.shown} left)`);
@@ -1127,12 +1127,12 @@ async function srUpdate(){
   if(SR.k==null||SR.k>P.N)SR.k=Math.min(P.N,8);
   const D=SR.D=srDerive(P);if(SR.sel&&!D.clusters.some(c=>c.id===SR.sel))SR.sel=null;
   const r=$('#sr-k');r.max=P.N;r.value=SR.k;$('#sr-kval').textContent=SR.k;
-  $('#sr-ksub').textContent=SR.k===P.N?t(`CWN 最細粒度：${P.N} 個義項各自一道水流`,`Finest CWN grain: each of the ${P.N} senses is its own stream`):SR.k===1?t('所有義項合為一','All senses merged into one'):t(`由 ${P.N} 個 CWN 義項合併而成，切分高度 ${D.cutHeight.toFixed(2)}`,`Merged from ${P.N} CWN senses, cut height ${D.cutHeight.toFixed(2)}`);
-  const mn=$('#sr-modenote');mn.hidden=SR.mode!=='corpus';mn.textContent=t('探索用：這個層級由模型自己的混淆推得，不是獨立定義的層級。用它合併義項所得到的一致率，不能當作標記變準的證據。','Exploratory: this hierarchy is derived from the model’s own confusions, not defined independently. Agreement obtained by merging senses along it is not evidence that tagging improved.');
+  $('#sr-ksub').textContent=SR.k===P.N?t(`CWN 最細粒度：${P.N} 個詞意各自一道水流`,`Finest CWN grain: each of the ${P.N} senses is its own stream`):SR.k===1?t('所有詞意合為一','All senses merged into one'):t(`由 ${P.N} 個 CWN 詞意合併而成，切分高度 ${D.cutHeight.toFixed(2)}`,`Merged from ${P.N} CWN senses, cut height ${D.cutHeight.toFixed(2)}`);
+  const mn=$('#sr-modenote');mn.hidden=SR.mode!=='corpus';mn.textContent=t('探索用：這個層級由模型自己的混淆推得，不是獨立定義的層級。用它合併詞意所得到的一致率，不能當作標記變準的證據。','Exploratory: this hierarchy is derived from the model’s own confusions, not defined independently. Agreement obtained by merging senses along it is not evidence that tagging improved.');
   srRiver(D);srLegend(D);srTokens(D);
   const n=D.assign.length;
-  $('#sr-stats').innerHTML=`<span><b>${n}</b> ${t('個用例','occurrences')}</span><span><b>${P.works}</b> ${t('部典籍','works')}</span><span>${t('平均機率（未校準）','mean probability (uncalibrated)')} <b>${D.conf.toFixed(2)}</b></span><span>${t('機率過半','probability ≥ 0.5')} <b>${(D.sure/n*100).toFixed(0)}%</b></span><span>${t('與最細粒度首選不同','differ from finest top choice')} <b>${D.flips}</b></span>`+(D.refN?`<span>${t('與人工參考一致','agree with reference')} <b>${D.refOk}/${D.refN}</b>${D.gap?t(`，另 ${D.gap} 例無合適義項`,`; ${D.gap} with no fitting sense`):''}</span>`:'');
-  $('#sr-note').textContent=t(`樣本：CBETA 佛典中「${w}」的 ${n} 個用例，每個時代抽樣。模型：${P.W.model.split('/').pop()}。群的名稱與少量人工參考標記出自 Sense River。機率是模型的 softmax 輸出，只反映候選義項之間的相對排序，尚未校準，不能讀成正確率。粒度一變，一致率也跟著變，但那不是新證據。`,`Sample: ${n} occurrences of ${w} in the CBETA canon, sampled per period. Model: ${P.W.model.split('/').pop()}. Group names and the small set of hand-annotated references come from Sense River. Probabilities are the model’s softmax outputs: they rank the candidate senses but are not calibrated and should not be read as accuracy. Agreement changes with granularity, but that is not new evidence.`);
+  $('#sr-stats').innerHTML=`<span><b>${n}</b> ${t('個用例','occurrences')}</span><span><b>${P.works}</b> ${t('部典籍','works')}</span><span>${t('平均機率（未校準）','mean probability (uncalibrated)')} <b>${D.conf.toFixed(2)}</b></span><span>${t('機率過半','probability ≥ 0.5')} <b>${(D.sure/n*100).toFixed(0)}%</b></span><span>${t('與最細粒度首選不同','differ from finest top choice')} <b>${D.flips}</b></span>`+(D.refN?`<span>${t('與人工參考一致','agree with reference')} <b>${D.refOk}/${D.refN}</b>${D.gap?t(`，另 ${D.gap} 例無合適詞意`,`; ${D.gap} with no fitting sense`):''}</span>`:'');
+  $('#sr-note').textContent=t(`樣本：CBETA 佛典中「${w}」的 ${n} 個用例，每個時代抽樣。模型：${P.W.model.split('/').pop()}。群的名稱與少量人工參考標記出自 Sense River。機率是模型的 softmax 輸出，只反映候選詞意之間的相對排序，尚未校準，不能讀成正確率。粒度一變，一致率也跟著變，但那不是新證據。`,`Sample: ${n} occurrences of ${w} in the CBETA canon, sampled per period. Model: ${P.W.model.split('/').pop()}. Group names and the small set of hand-annotated references come from Sense River. Probabilities are the model’s softmax outputs: they rank the candidate senses but are not calibrated and should not be read as accuracy. Agreement changes with granularity, but that is not new evidence.`);
 }
 function srInit(){
   if(SR.ready){srUpdate();return}SR.ready=true;const box=$('#sr');
@@ -1188,7 +1188,7 @@ async function api(path,p={}){
   return j;
 }
 // 示範模式：依規格回應，資料來自 data/mock/search.json。?mock=error 模擬服務中斷，?mock=empty 模擬查無資料。
-// 形狀依規格 v0.3 的 Response details：用例只取自每個詞、義項及詞—義項組合固定抽出的至多 2,000 筆樣本（available）。
+// 形狀依規格 v0.3 的 Response details：用例只取自每個詞、詞意及詞—詞意組合固定抽出的至多 2,000 筆樣本（available）。
 let FX=null;
 function shuffle(a,seed){let s=seed>>>0||1;const r=()=>{s=s+0x6D2B79F5>>>0;let x=Math.imul(s^s>>>15,1|s);x=x+Math.imul(x^x>>>7,61|x)^x;return((x^x>>>14)>>>0)/4294967296};
   a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -1251,11 +1251,11 @@ function srModeUI(){
   document.querySelectorAll('#v-search [data-pane]').forEach(p=>p.hidden=p.dataset.pane!==CS.mode);
   const i=$('#sr-q'),M=CS.mode;
   i.value=CS.q[M];
-  i.placeholder=M==='word'?t('輸入一個詞，例如：打','Enter a word, e.g. 打'):M==='sense'?t('輸入義項編號，例如：05229131','Enter a sense ID, e.g. 05229131'):t('描述一個意思，例如：用手撞擊物體','Describe a meaning, e.g. 用手撞擊物體');
-  $('#sr-ql').textContent=M==='word'?t('詞語','Word'):M==='sense'?t('義項編號','Sense ID'):t('語意描述','Meaning');
-  $('#sr-hint').textContent=M==='word'?t('列出這個詞的 CWN 義項、各義項在兩個語料中的用例數，以及用例。','Lists the CWN senses of the word, the number of occurrences of each sense in the two corpora, and the occurrences.')
-    :M==='sense'?t('CWN 義項編號為 8 碼（義面為 10 碼），詞彙查詢頁的每個義項旁都有標示。','CWN sense IDs have 8 characters (10 for facets) and are shown next to each sense on the Lexicon page.')
-    :t('以向量相似度比對你的描述與 CWN 的釋義及例句，列出最接近的義項。分數只表示排序，不代表義項判定。','Your description is compared with CWN definitions and examples by vector similarity, and the closest senses are listed. The score is for ranking only and is not a sense judgement.');
+  i.placeholder=M==='word'?t('輸入一個詞，例如：打','Enter a word, e.g. 打'):M==='sense'?t('輸入詞意編號，例如：05229131','Enter a sense ID, e.g. 05229131'):t('描述一個意思，例如：用手撞擊物體','Describe a meaning, e.g. 用手撞擊物體');
+  $('#sr-ql').textContent=M==='word'?t('詞語','Word'):M==='sense'?t('詞意編號','Sense ID'):t('語意描述','Meaning');
+  $('#sr-hint').textContent=M==='word'?t('列出這個詞的 CWN 詞意、各詞意在兩個語料中的用例數，以及用例。','Lists the CWN senses of the word, the number of occurrences of each sense in the two corpora, and the occurrences.')
+    :M==='sense'?t('CWN 詞意編號為 8 碼（義面為 10 碼），詞彙查詢頁的每個詞意旁都有標示。','CWN sense IDs have 8 characters (10 for facets) and are shown next to each sense on the Lexicon page.')
+    :t('以向量相似度比對你的描述與 CWN 的釋義及例句，列出最接近的詞意。分數只表示排序，不代表詞意判定。','Your description is compared with CWN definitions and examples by vector similarity, and the closest senses are listed. The score is for ranking only and is not a sense judgement.');
 }
 function srSubmit(v){v=v.trim();if(!v){$('#sr-q').focus();return}
   if(CS.mode==='word')srWord(v);else if(CS.mode==='sense')srSense(v);else srSem(v);
@@ -1274,7 +1274,7 @@ async function srWord(form,opt={}){
   try{const [d,sd]=await Promise.all([api('/word/'+encodeURIComponent(form)),opt.sense&&!isRP(opt.sense)?api('/sense/'+encodeURIComponent(opt.sense)).catch(()=>null):null,srFacets()]);if(my!==wSeq)return;
     CS.w={st:'ok',form,data:d,sd};
     const tot=c=>occ(d,c);
-    // 所有詞形的義項查詢以 /sense 的計數（涵蓋所有詞形）決定語料
+    // 所有詞形的詞意查詢以 /sense 的計數（涵蓋所有詞形）決定語料
     const sc=c=>{const s=CS.f.sense;if(!s)return tot(c);if(CS.f.any&&sd&&sd.counts)return +sd.counts[c]||0;if(isRP(s))return c==='asbc'?1:0;const x=d.senses.find(y=>y.sense_id===s);return x?((x.counts||{})[c]||0):0};
     if(!sc(CS.f.corpus)&&sc(CS.f.corpus==='asbc'?'semcor':'asbc'))CS.f.corpus=CS.f.corpus==='asbc'?'semcor':'asbc';
   }catch(e){if(my!==wSeq)return;CS.w={st:'err',form,err:e}}
@@ -1283,8 +1283,8 @@ async function srWord(form,opt={}){
   if(opt.focus)focusConc();
 }
 async function srFacets(){if(CS.facets)return;try{CS.facets=await api('/facets')}catch(_){CS.facets=null}}
-// 一個詞在某語料的全部用例數（含未標記）：v0.3 的 pos_counts；缺少時以義項、點類型與未標記數相加
-// 語料按鈕上的數字：從義項查詢或語意搜尋進來（所有詞形）時用 /sense 的計數（取不到時為 null），否則是這個詞的用例數
+// 一個詞在某語料的全部用例數（含未標記）：v0.3 的 pos_counts；缺少時以詞意、點類型與未標記數相加
+// 語料按鈕上的數字：從詞意查詢或語意搜尋進來（所有詞形）時用 /sense 的計數（取不到時為 null），否則是這個詞的用例數
 function corpusCount(c){const w=CS.w,f=CS.f;if(!w||!w.data)return 0;if(f.any&&f.sense&&!isRP(f.sense))return w.sd&&w.sd.counts?+w.sd.counts[c]||0:null;return occ(w.data,c)}
 // 計數取不到（/sense 失敗）時顯示「–」，不當作 0
 const ccText=c=>{const n=corpusCount(c);return n==null?'–':nf0(n)};
@@ -1301,9 +1301,9 @@ function wordStats(d){
   return {ss,rp,ta,th};
 }
 function senseLabel(id){const w=CS.w&&CS.w.data;if(!id)return'';if(isRP(id))return t('點類型：','Dot type: ')+rpName(id.slice(3));
-  const i=w?w.senses.findIndex(s=>s.sense_id===id):-1;return i<0?'cwn:'+id:t(`義項 ${i+1}`,`Sense ${i+1}`)}
+  const i=w?w.senses.findIndex(s=>s.sense_id===id):-1;return i<0?'cwn:'+id:t(`詞意 ${i+1}`,`Sense ${i+1}`)}
 // 長表格分批插入：第一批與表頭一起放，其餘每一幀放一批，讓單一工作不超過約 50 ms
-// （手機上 打 的 103 列義項表一次排版約 250 ms）。live() 為假時停下：新的查詢或重繪開始後，舊的批次不再插入。
+// （手機上 打 的 103 列詞意表一次排版約 250 ms）。live() 為假時停下：新的查詢或重繪開始後，舊的批次不再插入。
 const nextFrame=()=>new Promise(r=>{let d=0;const go=()=>{if(!d){d=1;setTimeout(r,0)}};requestAnimationFrame(go);setTimeout(go,100)});
 async function fillRows(tb,rows,step,live,after){
   for(let i=0;i<rows.length;i+=step){
@@ -1321,29 +1321,29 @@ function renderWord(){
     if(w.err.code==='not_found'){const m=IX?near(w.form,10):[];el.innerHTML=`<p class="empty">${t(`語料中查無「${esc(w.form)}」的資料。`,`No corpus data for “${esc(w.form)}”.`)}${IX&&has(w.form)?' '+lexLink(w.form,null,t('在詞彙查詢中查看這個詞','See this word in the Lexicon')):''}${m.length?'<br>'+t('含有這個字串的 CWN 詞：','CWN words containing this string:'):''}</p>${m.length?`<div class="chips">${m.map(x=>`<button type="button" class="chip" data-w="${esc(x)}">${esc(x)}</button>`).join('')}</div>`:''}`;return}
     el.innerHTML=errHTML(w.err,'word');return}
   const d=w.data,{ss,rp,ta,th}=wordStats(d),un=(d.untagged||{}).asbc||0;
-  if(!ss.length&&!rp.length&&!occ(d,'asbc')&&!occ(d,'semcor')){el.innerHTML=`<p class="empty">${t(`「${esc(d.form)}」在兩個語料中都沒有標記到義項的用例。`,`“${esc(d.form)}” has no sense-tagged occurrences in either corpus.`)}</p>`;return}
+  if(!ss.length&&!rp.length&&!occ(d,'asbc')&&!occ(d,'semcor')){el.innerHTML=`<p class="empty">${t(`「${esc(d.form)}」在兩個語料中都沒有標記到詞意的用例。`,`“${esc(d.form)}” has no sense-tagged occurrences in either corpus.`)}</p>`;return}
   const used=ss.filter(s=>s.a||s.h).sort((x,y)=>(y.a+y.h)-(x.a+x.h)||x.n-y.n),zero=ss.filter(s=>!s.a&&!s.h);
   const pct=(n,T)=>T?n/T*100:0,fmt=v=>v<0.05&&v>0?'<0.1%':v.toFixed(1)+'%';
   const bars=(a,h)=>`<div class="bars"><span><i class="bar"><i style="width:${pct(a,ta).toFixed(2)}%;background:var(--pro)"></i></i><b>${a?fmt(pct(a,ta)):'—'}</b></span>${h==null?'':`<span><i class="bar"><i style="width:${pct(h,th).toFixed(2)}%;background:var(--att)"></i></i><b>${h?fmt(pct(h,th)):'—'}</b></span>`}</div>`;
   const row=s=>`<tr data-row="${esc(s.sense_id)}"><td class="num sid">${s.n}</td><td><button type="button" class="slink" data-sense="${esc(s.sense_id)}" aria-pressed="false">${posHTML(s.pos)}${esc(s.definition)}</button> <span class="sid">cwn:${esc(s.sense_id)}</span></td><td class="num">${nf0(s.a)}</td><td class="num">${nf0(s.h)}</td><td>${bars(s.a,s.h)}</td><td class="num mono">${s.mean_prob&&s.mean_prob.asbc!=null?(+s.mean_prob.asbc).toFixed(2):'—'}</td></tr>`;
   const zrow=s=>`<tr><td class="num sid">${s.n}</td><td>${posHTML(s.pos)}${esc(s.definition)} <span class="sid">cwn:${esc(s.sense_id)}</span></td><td class="num">0</td><td class="num">0</td><td></td><td class="num">—</td></tr>`;
   const rprow=r=>`<tr data-row="RP:${esc(r.type)}"><td class="num sid">RP</td><td><button type="button" class="slink" data-sense="RP:${esc(r.type)}" aria-pressed="false">${esc(rpName(r.type))}</button>${LANG==='en'?'':` <span class="sid">${esc(r.type)}</span>`}</td><td class="num">${nf0(r.count)}</td><td class="num">—</td><td>${bars(r.count,null)}</td><td class="num">—</td></tr>`;
-  const head=!ss.length&&!rp.length?t('CWN 沒有收錄這個詞的義項，語料中的用例也都沒有義項或點類型標記。','CWN has no senses for this word, and none of its corpus occurrences carries a sense or dot type.'):ss.length?t(`CWN 收錄 <b>${ss.length}</b> 個義項，其中 <b>${used.length}</b> 個在語料中有用例。`,`<b>${ss.length}</b> CWN sense${ss.length>1?'s':''}, <b>${used.length}</b> with occurrences in the corpora.`):t('CWN 沒有收錄這個詞的義項；ASBC 中的用例由專有名詞的規則多義偵測標上點類型。','CWN has no senses for this word. Its ASBC occurrences were labelled with a dot type by regular polysemy detection for proper nouns.');
+  const head=!ss.length&&!rp.length?t('CWN 沒有收錄這個詞的詞意，語料中的用例也都沒有詞意或點類型標記。','CWN has no senses for this word, and none of its corpus occurrences carries a sense or dot type.'):ss.length?t(`CWN 收錄 <b>${ss.length}</b> 個詞意，其中 <b>${used.length}</b> 個在語料中有用例。`,`<b>${ss.length}</b> CWN sense${ss.length>1?'s':''}, <b>${used.length}</b> with occurrences in the corpora.`):t('CWN 沒有收錄這個詞的詞意；ASBC 中的用例由專有名詞的規則多義偵測標上點類型。','CWN has no senses for this word. Its ASBC occurrences were labelled with a dot type by regular polysemy detection for proper nouns.');
   const hu=Math.max(0,occ(d,'semcor')-th);
-  const totals=t(`已標記的用例：ASBC ${nf0(ta)} 個、SemCor ${nf0(th)} 個${un?`；另有 ASBC ${nf0(un)} 個用例沒有候選義項，未標記`:''}${hu?`；SemCor 另有 ${nf0(hu)} 個用例不在人工標註範圍內`:''}。`,`Tagged occurrences: ${nf0(ta)} in ASBC and ${nf0(th)} in SemCor${un?`; another ${nf0(un)} ASBC occurrence${un>1?'s have':' has'} no candidate sense and ${un>1?'are':'is'} not tagged`:''}${hu?`; another ${nf0(hu)} SemCor occurrence${hu>1?'s fall':' falls'} outside the hand-annotated target words`:''}.`);
+  const totals=t(`已標記的用例：ASBC ${nf0(ta)} 個、SemCor ${nf0(th)} 個${un?`；另有 ASBC ${nf0(un)} 個用例沒有候選詞意，未標記`:''}${hu?`；SemCor 另有 ${nf0(hu)} 個用例不在人工標註範圍內`:''}。`,`Tagged occurrences: ${nf0(ta)} in ASBC and ${nf0(th)} in SemCor${un?`; another ${nf0(un)} ASBC occurrence${un>1?'s have':' has'} no candidate sense and ${un>1?'are':'is'} not tagged`:''}${hu?`; another ${nf0(hu)} SemCor occurrence${hu>1?'s fall':' falls'} outside the hand-annotated target words`:''}.`);
   const fac=CS.facets||{},opts=(arr,v)=>(arr||[]).map(x=>`<option value="${esc(x.value)}"${x.value===v?' selected':''}>${esc(x.value)}</option>`).join('');
   const f=CS.f;
   el.innerHTML=`<div class="sr-head"><div class="glyph">${esc(d.form)}</div><div class="meta"><p>${head}</p><p style="font-size:14px">${totals}</p>${IX&&has(d.form)?`<p style="font-size:14px">${lexLink(d.form,null,t(`在詞彙查詢中開啟「${esc(d.form)}」`,`Open ${esc(d.form)} in the Lexicon`))}</p>`:''}</div></div>
-  <h2 class="sec" id="sr-sh" tabindex="-1">${t('義項分布','Sense distribution')}</h2>
-  <div class="legend"><span><i class="sw" style="background:var(--pro)"></i>ASBC</span><span><i class="sw" style="background:var(--att)"></i>SemCor</span><span>${t('占比的分母是該語料中這個詞已標記的用例數。點義項可篩選下方的用例。','Share is out of the tagged occurrences of this word in each corpus. Select a sense to filter the occurrences below.')}</span></div>
-  <div class="tw"><table class="sd"><caption class="vh">${t('各義項的用例數','Occurrences per sense')}</caption><thead><tr><th class="num">#</th><th>${t('義項','Sense')}</th><th style="text-align:right">ASBC</th><th style="text-align:right">SemCor</th><th style="min-width:150px">${t('占比','Share')}</th><th style="text-align:right">${t('ASBC 平均機率','ASBC mean prob.')}</th></tr></thead>
+  <h2 class="sec" id="sr-sh" tabindex="-1">${t('詞意分布','Sense distribution')}</h2>
+  <div class="legend"><span><i class="sw" style="background:var(--pro)"></i>ASBC</span><span><i class="sw" style="background:var(--att)"></i>SemCor</span><span>${t('占比的分母是該語料中這個詞已標記的用例數。點詞意可篩選下方的用例。','Share is out of the tagged occurrences of this word in each corpus. Select a sense to filter the occurrences below.')}</span></div>
+  <div class="tw"><table class="sd"><caption class="vh">${t('各詞意的用例數','Occurrences per sense')}</caption><thead><tr><th class="num">#</th><th>${t('詞意','Sense')}</th><th style="text-align:right">ASBC</th><th style="text-align:right">SemCor</th><th style="min-width:150px">${t('占比','Share')}</th><th style="text-align:right">${t('ASBC 平均機率','ASBC mean prob.')}</th></tr></thead>
   <tbody id="sr-sdb"></tbody>
   ${rp.length?`<tbody><tr class="grp"><th colspan="6">${t('專有名詞的點類型（規則多義偵測，僅 ASBC）','Dot types of proper nouns (regular polysemy detection, ASBC only)')}</th></tr>${rp.map(rprow).join('')}</tbody>`:''}</table></div>
-  ${zero.length&&!CS.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
+  ${zero.length&&!CS.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的詞意`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
   <h2 class="sec" id="sr-ch" tabindex="-1">${t('用例','Occurrences')}</h2>
   <div class="kf" id="sr-kf">
     <div class="fl"><span id="sr-cl">${t('語料','Corpus')}</span><div class="seg" role="group" aria-labelledby="sr-cl"><button type="button" data-corpus="asbc" aria-pressed="false">ASBC <span class="mono" data-cc style="font-size:12px">${ccText('asbc')}</span></button><button type="button" data-corpus="semcor" aria-pressed="false">SemCor <span class="mono" data-cc style="font-size:12px">${ccText('semcor')}</span></button></div></div>
-    <label>${t('義項','Sense')}<select name="sense"><option value="">${t('全部義項','All senses')}</option>${[...used,...ss.filter(s=>s.sense_id===f.sense&&!used.includes(s))].map(s=>`<option value="${esc(s.sense_id)}">${s.n}. ${esc(s.definition.length>22?s.definition.slice(0,22)+'…':s.definition)}</option>`).join('')}${rp.map(r=>`<option value="RP:${esc(r.type)}">RP · ${esc(rpName(r.type))}</option>`).join('')}</select></label>
+    <label>${t('詞意','Sense')}<select name="sense"><option value="">${t('全部詞意','All senses')}</option>${[...used,...ss.filter(s=>s.sense_id===f.sense&&!used.includes(s))].map(s=>`<option value="${esc(s.sense_id)}">${s.n}. ${esc(s.definition.length>22?s.definition.slice(0,22)+'…':s.definition)}</option>`).join('')}${rp.map(r=>`<option value="RP:${esc(r.type)}">RP · ${esc(rpName(r.type))}</option>`).join('')}</select></label>
     <label>${t('詞類','POS')}<select name="pos" data-c="${f.corpus}${f.any?'*':''}">${posOptions(f.corpus)}</select></label>
     <label>${t('文類','Genre')}<select name="genre"><option value="">${t('全部','All')}</option>${opts(fac.genre,f.genre)}</select></label>
     <label>${t('媒體','Medium')}<select name="medium"><option value="">${t('全部','All')}</option>${opts(fac.medium,f.medium)}</select></label>
@@ -1387,7 +1387,7 @@ function pickSense(id){
 }
 function concParams(form){
   const f=CS.f,p={corpus:f.corpus};
-  // v0.3：word 與 sense 可一起給（這個詞的該義項）；從義項查詢或語意搜尋進來時只給 sense，列出所有詞形的用例
+  // v0.3：word 與 sense 可一起給（這個詞的該詞意）；從詞意查詢或語意搜尋進來時只給 sense，列出所有詞形的用例
   if(f.sense){p.sense=f.sense;if(!f.any||isRP(f.sense))p.word=form}else p.word=form;
   if(f.pos)p.pos=f.pos;
   if(f.corpus==='asbc'){if(f.genre)p.genre=f.genre;if(f.medium)p.medium=f.medium;if(f.min)p.min_prob=f.min}
@@ -1440,15 +1440,15 @@ function renderConc0(){
     return`<button type="button" class="slink" data-sense="${esc(r.sense_id)}" title="${esc(def)}"><b style="font-weight:600">${esc(senseLabel(r.sense_id))}</b> <span style="color:var(--ink2);font-size:13px">${esc(cut(def,14))}</span></button>`};
   const pc=r=>r.corpus==='semcor'?(r.sense_id?`<span class="state hum">${t('人工標記','Human')}</span>`:`<span class="tg" title="${t('SemCor 只人工標註部分目標詞','SemCor annotates only its target words')}">${t('不在人工標註範圍內','outside the annotated words')}</span>`)
     :r.sense_id?`<span class="p">p ${r.prob!=null?(+r.prob).toFixed(2):'—'}</span>`
-    :`<span class="tg" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出義項','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('沒有候選義項','no candidate sense')}</span>`;
+    :`<span class="tg" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出詞意','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('沒有候選詞意','no candidate sense')}</span>`;
   const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
   kt.style.containIntrinsicSize=`auto ${items.length*44+48}px`;
-  kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('義項','Sense')}</th><th>${sem?t('標記','Annotation'):`<span title="${t('ASBC 的義項由 CwnSenseTagger 1.0 自動標記，未經人工審定','ASBC senses are assigned automatically by CwnSenseTagger 1.0 and are not reviewed')}">CwnSenseTagger 1.0</span>`}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody></tbody></table></div>`;
+  kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('詞意','Sense')}</th><th>${sem?t('標記','Annotation'):`<span title="${t('ASBC 的詞意由 CwnSenseTagger 1.0 自動標記，未經人工審定','ASBC senses are assigned automatically by CwnSenseTagger 1.0 and are not reviewed')}">CwnSenseTagger 1.0</span>`}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody></tbody></table></div>`;
   fillRows($('tbody',kt),items.map(r=>`<tr><td class="l ctxt">${esc(win(r.left,true))}</td><td class="h ctxt"><mark>${esc(r.hit)}</mark></td><td class="r ctxt">${esc(win(r.right))}</td><td>${sc(r)}</td><td>${pc(r)}</td><td class="mt">${mt(r)}</td></tr>`),25,()=>gen===rcGen);
   pg.innerHTML=P>1?`<button type="button" class="pbtn" data-page="${d.page-1}"${d.page<=1?' disabled':''}>${t('上一頁','Previous')}</button><span>${t(`第 ${d.page} 頁，共 ${P} 頁`,`Page ${d.page} of ${P}`)}</span><button type="button" class="pbtn" data-page="${d.page+1}"${d.page>=P?' disabled':''}>${t('下一頁','Next')}</button>`:'';
 }
 
-/* 義項編號 */
+/* 詞意編號 */
 async function srSense(id){
   id=id.trim().replace(/^cwn:/i,'');CS.mode='sense';CS.q.sense=id;srModeUI();srURL();
   const my=++sSeq;
@@ -1462,14 +1462,14 @@ function renderSense(){
   const el=$('#sr-sense'),s=CS.s;
   if(!s){el.innerHTML=startHTML('sense');return}
   if(s.st==='loading'){el.innerHTML=loadingHTML();return}
-  if(s.st==='bad'){el.innerHTML=`<p class="empty">${t(`「${esc(s.id)}」不是 CWN 義項編號的格式。義項編號為 8 碼（義面為 10 碼）的數字或小寫英文字母，例如 05229131。`,`“${esc(s.id)}” is not a CWN sense ID. Sense IDs have 8 characters (10 for facets), digits or lowercase letters, e.g. 05229131.`)}</p>`;return}
-  if(s.st==='err'){el.innerHTML=s.err.code==='not_found'?`<p class="empty">${t(`找不到義項 ${esc(s.id)}。請確認編號，義項編號依 CWN v.2022.08.01。`,`Sense ${esc(s.id)} was not found. Please check the ID; IDs follow CWN v.2022.08.01.`)}</p>`:errHTML(s.err,'sense');return}
+  if(s.st==='bad'){el.innerHTML=`<p class="empty">${t(`「${esc(s.id)}」不是 CWN 詞意編號的格式。詞意編號為 8 碼（義面為 10 碼）的數字或小寫英文字母，例如 05229131。`,`“${esc(s.id)}” is not a CWN sense ID. Sense IDs have 8 characters (10 for facets), digits or lowercase letters, e.g. 05229131.`)}</p>`;return}
+  if(s.st==='err'){el.innerHTML=s.err.code==='not_found'?`<p class="empty">${t(`找不到詞意 ${esc(s.id)}。請確認編號，詞意編號依 CWN v.2022.08.01。`,`Sense ${esc(s.id)} was not found. Please check the ID; IDs follow CWN v.2022.08.01.`)}</p>`:errHTML(s.err,'sense');return}
   const d=s.data,c=d.counts||{},mp=d.mean_prob&&d.mean_prob.asbc,co=d.collocates||[],mx=Math.max(1,...co.map(x=>x.count));
   el.innerHTML=`<div class="sr-head"><div class="glyph">${esc(d.form||'')}</div><div class="meta"><div class="id">${posHTML(d.pos)}${lexLink(d.form,d.sense_id,'cwn:'+esc(d.sense_id))}</div><p class="def">${esc(d.definition||'')}</p></div></div>
   <div class="sr-tiles"><div class="tile"><b>${nf0(c.asbc)}</b><span>${t('ASBC 用例','ASBC occurrences')}</span></div><div class="tile"><b>${nf0(c.semcor)}</b><span>${t('SemCor 用例','SemCor occurrences')}</span></div><div class="tile"><b>${mp!=null?(+mp).toFixed(2):'—'}</b><span>${t('ASBC 平均模型機率','ASBC mean model probability')}</span></div></div>
-  <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="pbtn" data-occ="${esc(d.sense_id)}" data-form="${esc(d.form)}"${(c.asbc||0)+(c.semcor||0)?'':' disabled'}>${t('查看這個義項的用例','Show the occurrences of this sense')}</button><button type="button" class="pbtn" data-w="${esc(d.form)}">${t(`查看「${esc(d.form)}」所有義項的分布`,`Show all senses of ${esc(d.form)}`)}</button></p>
+  <p style="margin:14px 0 0;display:flex;gap:10px;flex-wrap:wrap"><button type="button" class="pbtn" data-occ="${esc(d.sense_id)}" data-form="${esc(d.form)}"${(c.asbc||0)+(c.semcor||0)?'':' disabled'}>${t('查看這個詞意的用例','Show the occurrences of this sense')}</button><button type="button" class="pbtn" data-w="${esc(d.form)}">${t(`查看「${esc(d.form)}」所有詞意的分布`,`Show all senses of ${esc(d.form)}`)}</button></p>
   <h2 class="sec">${t('ASBC 中的常見搭配詞','Frequent collocates in ASBC')}</h2>
-  <p class="note" style="margin:0 0 8px">${t('在 ASBC 中，前後三個詞以內最常與這個義項同現的詞（依 CwnSenseTagger 1.0 的標記計算）。點一個詞查詢它的義項分布。','Words that occur most often within three words of this sense in the ASBC, counted from CwnSenseTagger 1.0 tags. Select a word to look up its senses.')}</p>
+  <p class="note" style="margin:0 0 8px">${t('在 ASBC 中，前後三個詞以內最常與這個詞意同現的詞（依 CwnSenseTagger 1.0 的標記計算）。點一個詞查詢它的詞意分布。','Words that occur most often within three words of this sense in the ASBC, counted from CwnSenseTagger 1.0 tags. Select a word to look up its senses.')}</p>
   ${co.length?`<div class="tw"><table class="co"><thead><tr><th class="num">#</th><th>${t('詞','Word')}</th><th style="text-align:right">${t('次數','Count')}</th><th style="width:40%"><span class="vh">${t('相對次數','Relative count')}</span></th></tr></thead><tbody>${co.map((x,i)=>`<tr><td class="num sid">${i+1}</td><td><button type="button" class="slink ctxt" data-w="${esc(x.word)}">${esc(x.word)}</button></td><td class="num">${nf0(x.count)}</td><td><i class="bar"><i style="width:${(x.count/mx*100).toFixed(1)}%;background:var(--pro)"></i></i></td></tr>`).join('')}</tbody></table></div>`:`<p class="empty" style="padding:8px 0">${t('沒有搭配詞資料。','No collocate data.')}</p>`}`;
 }
 
@@ -1487,11 +1487,11 @@ function renderSem(){
   if(m.st==='loading'){el.innerHTML=loadingHTML();return}
   if(m.st==='err'){el.innerHTML=errHTML(m.err,'semantic');return}
   const it=m.data.items||[];
-  if(!it.length){el.innerHTML=`<p class="empty">${t(`沒有找到與「${esc(m.q)}」相近的義項。可以換個說法，或改用較完整的句子描述。`,`No senses were found close to “${esc(m.q)}”. Try different wording or a fuller description.`)}</p>`;return}
-  el.innerHTML=`<p class="kcount" role="status" style="margin-top:18px">${t(`與「${esc(m.q)}」最接近的 ${it.length} 個義項，依相似度排序。`,`The ${it.length} senses closest to “${esc(m.q)}”, ordered by similarity.`)}</p>
-  <div class="tw"><table class="sm"><thead><tr><th class="num">#</th><th>${t('詞','Word')}</th><th>${t('義項','Sense')}</th><th>${t('比對到的文字','Matched text')}</th><th style="text-align:right">${t('分數','Score')}</th><th><span class="vh">${t('用例','Occurrences')}</span></th></tr></thead><tbody>${it.map((x,i)=>{const mt=x.matched||{};
+  if(!it.length){el.innerHTML=`<p class="empty">${t(`沒有找到與「${esc(m.q)}」相近的詞意。可以換個說法，或改用較完整的句子描述。`,`No senses were found close to “${esc(m.q)}”. Try different wording or a fuller description.`)}</p>`;return}
+  el.innerHTML=`<p class="kcount" role="status" style="margin-top:18px">${t(`與「${esc(m.q)}」最接近的 ${it.length} 個詞意，依相似度排序。`,`The ${it.length} senses closest to “${esc(m.q)}”, ordered by similarity.`)}</p>
+  <div class="tw"><table class="sm"><thead><tr><th class="num">#</th><th>${t('詞','Word')}</th><th>${t('詞意','Sense')}</th><th>${t('比對到的文字','Matched text')}</th><th style="text-align:right">${t('分數','Score')}</th><th><span class="vh">${t('用例','Occurrences')}</span></th></tr></thead><tbody>${it.map((x,i)=>{const mt=x.matched||{};
     return`<tr><td class="num sid">${i+1}</td><td class="ctxt">${lexLink(x.form,null,esc(x.form))}</td><td>${posHTML(x.pos)}${esc(x.definition)}<div>${lexLink(x.form,x.sense_id,'<span class="sid">cwn:'+esc(x.sense_id)+'</span>')}</div></td><td><span class="kind">${mt.kind==='example'?t('例句','example'):t('釋義','definition')}</span>${mt.kind==='example'?hl(mt.text||''):esc(mt.text||'')}</td><td class="num mono">${(+x.score).toFixed(3)}<i class="bar" style="margin-top:4px"><i style="width:${Math.max(0,Math.min(1,+x.score))*100}%;background:var(--accent)"></i></i></td><td><button type="button" class="pbtn" data-occ="${esc(x.sense_id)}" data-form="${esc(x.form)}">${t('用例','Occurrences')}</button></td></tr>`}).join('')}</tbody></table></div>
-  <p class="note">${t('點詞或義項編號在詞彙查詢中開啟；點「用例」查看這個義項在語料中的用例。','Select a word or sense ID to open it in the Lexicon, or “Occurrences” to read the occurrences of that sense in the corpora.')}</p>`;
+  <p class="note">${t('點詞或詞意編號在詞彙查詢中開啟；點「用例」查看這個詞意在語料中的用例。','Select a word or sense ID to open it in the Lexicon, or “Occurrences” to read the occurrences of that sense in the corpora.')}</p>`;
 }
 
 function startHTML(mode){
@@ -1504,7 +1504,7 @@ function renderMeta(){
   if(m.st==='err'){el.textContent=m.err.code==='network'?t('查詢服務目前無法連線，查詢可能不會有結果。','The search service cannot be reached at the moment, so searches may fail.'):'';return}
   const s=m.stats||{},a=s.asbc||{},h=s.semcor||{},v=s.data_version||(m.health||{}).data_version||'';
   if(!m.stats){el.textContent=t(`資料版本 ${v}。語料統計暫時無法取得。`,`Data version ${v}. Corpus statistics are not available at the moment.`);return}
-  el.textContent=t(`資料版本 ${v}。ASBC ${nf0(a.sentences)} 句、${nf0(a.tokens)} 詞，其中 ${nf0(a.tagged_tokens)} 詞有義項標記、${nf0(a.rp_tokens)} 詞標上點類型；SemCor ${nf0(h.sentences)} 句、${nf0(h.tokens)} 詞，其中 ${nf0(h.tagged_tokens)} 詞有人工義項標註。`,`Data version ${v}. ASBC: ${nf0(a.sentences)} sentences, ${nf0(a.tokens)} tokens, ${nf0(a.tagged_tokens)} with a sense tag and ${nf0(a.rp_tokens)} with a dot type. SemCor: ${nf0(h.sentences)} sentences, ${nf0(h.tokens)} tokens, ${nf0(h.tagged_tokens)} with a hand-annotated sense.`)+(MOCK?t('（示範數字）',' (fixture figures)'):'');
+  el.textContent=t(`資料版本 ${v}。ASBC ${nf0(a.sentences)} 句、${nf0(a.tokens)} 詞，其中 ${nf0(a.tagged_tokens)} 詞有詞意標記、${nf0(a.rp_tokens)} 詞標上點類型；SemCor ${nf0(h.sentences)} 句、${nf0(h.tokens)} 詞，其中 ${nf0(h.tagged_tokens)} 詞有人工詞意標註。`,`Data version ${v}. ASBC: ${nf0(a.sentences)} sentences, ${nf0(a.tokens)} tokens, ${nf0(a.tagged_tokens)} with a sense tag and ${nf0(a.rp_tokens)} with a dot type. SemCor: ${nf0(h.sentences)} sentences, ${nf0(h.tokens)} tokens, ${nf0(h.tagged_tokens)} with a hand-annotated sense.`)+(MOCK?t('（示範數字）',' (fixture figures)'):'');
 }
 async function srEnter(){
   if(srStarted)return;srStarted=true;
