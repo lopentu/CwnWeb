@@ -206,7 +206,7 @@ html[data-lang="en"] .hero h1{font-size:36px}
 .srt .cl{display:flex;gap:6px;align-items:center;font-weight:500}.srt .cl i{width:10px;height:10px;border-radius:2px;flex:none}
 .srt .bar{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden}.srt .bar i{display:block;height:100%;background:var(--accent)}
 .srt .fine{font-size:11.5px;color:var(--ink3)}
-/* 用例與證據帳本的佛典引文各要十幾個襯線字型檔；在畫面外時先不排版，字型檔也就等捲到時才下載 */
+/* 用例與證據帳本在畫面外時先不排版 */
 .srt{content-visibility:auto;contain-intrinsic-size:auto 96px}
 #ledger-card{content-visibility:auto;contain-intrinsic-size:auto 640px}
 @media(max-width:860px){.sr-main{grid-template-columns:1fr}.sr-legend{max-height:200px}.sr-ctl{justify-items:start}.sr-gran{grid-template-columns:1fr}.srt{grid-template-columns:1fr}}
@@ -417,9 +417,8 @@ pre{background:var(--surface);border:1.5px solid var(--line);border-radius:14px}
 .sense::before{content:"";position:absolute;left:16.5px;top:54px;bottom:-18px;width:3px;border-radius:2px;background:var(--line)}
 .sense:last-child::before,.sense.end::before{display:none}
 .sense[hidden]{display:none}
-/* 畫面外的義項不排版也不繪製：打 有 125 個義項、六千多個版面物件。佛典例句用 Noto Serif TC，
-   Google Fonts 把它切成上百個小檔，只有排版到的字才會下載；每下載一個檔，Chrome 就重排整頁。
-   延後畫面外的義項，字型檔隨捲動才載入，每次重排也只涉及畫面上的義項。
+/* 畫面外的義項不排版也不繪製：打 有 125 個義項、六千多個版面物件；網路字型每載入一個檔，Chrome 就重排整頁，
+   延後畫面外的義項，每次重排只涉及畫面上的義項。
    padding 與負 margin 抵銷，讓按鈕的焦點框不被裁切；min-width:0 讓視窗變窄時欄寬能跟著縮。 */
 .sense>.n+div{content-visibility:auto;contain-intrinsic-size:auto 240px;padding:4px;margin:-4px;min-width:0}
 .sense:hover .n,.sense.hit .n{background:var(--tomato)}
@@ -483,6 +482,12 @@ h1,h2,h3{font-family:var(--display);font-weight:700}
 .tok b{font-weight:500}.sr-words button{font:700 24px/1 var(--display)}
 .net .ctr{font-weight:700}.net text{font-weight:400}
 .evi .kwic,.srt .kwic,.ctx{font-family:var(--display);font-weight:400}
+/* 引文與語料上下文改用系統內建的明體／宋體。Noto Serif TC 由 Google Fonts 切成上百個小檔，
+   大量、不重複的漢字（佛典引文、ASBC 上下文）每頁要下載 0.7–2.3 MB，而且每到一個檔就重排整頁；
+   標題、詞目、首頁圖等短字串仍用 Noto Serif TC。不可把 "Noto Serif TC" 放進這一串，否則又會載入網路字型。
+   Linux／Android 用 Noto Serif CJK（與 Noto Serif TC 同一設計），macOS 用宋體-繁，Windows 用新細明體。 */
+:root{--text-serif:"Noto Serif CJK TC","Source Han Serif TC","Songti TC","PMingLiU","MingLiU",serif}
+.evi .kwic,.srt .kwic,.ctx,table.kw .ctxt{font-family:var(--text-serif)}
 .sr-k b{font-family:var(--body);font-weight:500;color:var(--ink)}
 .sr-slider input{accent-color:var(--accent)}
 .diag .tile b{font-family:var(--body);font-weight:600;color:var(--ink)}
@@ -1276,7 +1281,18 @@ function wordStats(d){
 }
 function senseLabel(id){const w=CS.w&&CS.w.data;if(!id)return'';if(isRP(id))return t('點類型：','Dot type: ')+rpName(id.slice(3));
   const i=w?w.senses.findIndex(s=>s.sense_id===id):-1;return i<0?'cwn:'+id:t(`義項 ${i+1}`,`Sense ${i+1}`)}
+// 長表格分批插入：第一批與表頭一起放，其餘每一幀放一批，讓單一工作不超過約 50 ms
+// （手機上 打 的 103 列義項表一次排版約 250 ms）。live() 為假時停下：新的查詢或重繪開始後，舊的批次不再插入。
+const nextFrame=()=>new Promise(r=>{let d=0;const go=()=>{if(!d){d=1;setTimeout(r,0)}};requestAnimationFrame(go);setTimeout(go,100)});
+async function fillRows(tb,rows,step,live,after){
+  for(let i=0;i<rows.length;i+=step){
+    if(i){await nextFrame();if(!live()||!tb.isConnected)return}
+    tb.insertAdjacentHTML('beforeend',rows.slice(i,i+step).join(''));if(after)after();
+  }
+}
+let rwGen=0,rcGen=0;
 function renderWord(){
+  const gen=++rwGen;
   const el=$('#sr-word'),w=CS.w;
   if(!w){el.innerHTML=startHTML('word');return}
   if(w.st==='loading'){el.innerHTML=loadingHTML();return}
@@ -1300,7 +1316,7 @@ function renderWord(){
   <h2 class="sec" id="sr-sh" tabindex="-1">${t('義項分布','Sense distribution')}</h2>
   <div class="legend"><span><i class="sw" style="background:var(--pro)"></i>ASBC · ${t('機器提議','proposed')}</span><span><i class="sw" style="background:var(--att)"></i>SemCor · ${t('人工標記','human')}</span><span>${t('占比的分母是該語料中這個詞已標記的用例數。點義項可篩選下方的用例。','Share is out of the tagged occurrences of this word in each corpus. Select a sense to filter the occurrences below.')}</span></div>
   <div class="tw"><table class="sd"><caption class="vh">${t('各義項的用例數','Occurrences per sense')}</caption><thead><tr><th class="num">#</th><th>${t('義項','Sense')}</th><th style="text-align:right">ASBC</th><th style="text-align:right">SemCor</th><th style="min-width:150px">${t('占比','Share')}</th><th style="text-align:right">${t('ASBC 平均機率','ASBC mean prob.')}</th></tr></thead>
-  <tbody>${used.map(row).join('')}${CS.zero?zero.map(zrow).join(''):''}</tbody>
+  <tbody id="sr-sdb"></tbody>
   ${rp.length?`<tbody><tr class="grp"><th colspan="6">${t('專有名詞的點類型（規則多義偵測，僅 ASBC）','Dot types of proper nouns (regular polysemy detection, ASBC only)')}</th></tr>${rp.map(rprow).join('')}</tbody>`:''}</table></div>
   ${zero.length&&!CS.zero?`<p style="margin:8px 0 0"><button type="button" class="linkbtn" data-zero>${t(`顯示其餘 ${zero.length} 個在兩個語料中都沒有用例的義項`,`Show the other ${zero.length} sense${zero.length>1?'s':''} with no occurrences in either corpus`)}</button></p>`:''}
   <h2 class="sec" id="sr-ch" tabindex="-1">${t('用例','Occurrences')}</h2>
@@ -1319,6 +1335,7 @@ function renderWord(){
   <p class="kcount" id="sr-kc" role="status"></p>
   <div id="sr-kt"></div>
   <div class="pager" id="sr-pg"></div>`;
+  fillRows($('#sr-sdb'),[...used.map(row),...(CS.zero?zero.map(zrow):[])],12,()=>gen===rwGen,syncSenseRows);
   syncFilters();renderConc();
 }
 function syncFilters(){
@@ -1330,8 +1347,9 @@ function syncFilters(){
   kf.querySelectorAll('[name=sort] option[value*=prob]').forEach(o=>o.disabled=sem);
   kf.querySelector('[name=sense]').querySelectorAll('option[value^="RP:"]').forEach(o=>o.disabled=sem);
   kf.querySelector('[data-reseed]').hidden=f.sort!=='random';
-  document.querySelectorAll('#sr-word .sd [data-sense]').forEach(b=>{const on=b.dataset.sense===f.sense;b.setAttribute('aria-pressed',on);b.closest('tr').toggleAttribute('data-on',on)});
+  syncSenseRows();
 }
+function syncSenseRows(){const v=CS.f.sense;document.querySelectorAll('#sr-word .sd [data-sense]').forEach(b=>{const on=b.dataset.sense===v;if(b.getAttribute('aria-pressed')!==String(on))b.setAttribute('aria-pressed',on);b.closest('tr').toggleAttribute('data-on',on)})}
 function setF(ch,{scroll=false}={}){
   if('sense' in ch&&!('any' in ch))ch={...ch,any:false};
   Object.assign(CS.f,ch);const f=CS.f;
@@ -1374,6 +1392,7 @@ function renderConc(){
   if(had&&h&&(!a||a===document.body||!a.isConnected))h.focus({preventScroll:true});
 }
 function renderConc0(){
+  const gen=++rcGen;
   const kt=$('#sr-kt'),kc=$('#sr-kc'),pg=$('#sr-pg');if(!kt)return;const c=CS.c,f=CS.f;
   if(!c){kt.innerHTML='';kc.textContent='';pg.innerHTML='';return}
   if(c.st==='loading'){kc.textContent=t('載入中。','Loading.');kt.classList.add('busy');kt.setAttribute('aria-busy','true');pg.querySelectorAll('button').forEach(b=>b.disabled=true);return}
@@ -1403,7 +1422,8 @@ function renderConc0(){
     :`<span class="state non" title="${t('CwnSenseTagger 1.0 沒有為這個用例提出義項','CwnSenseTagger 1.0 proposed no sense for this occurrence')}">${t('未標記','Not tagged')}</span><span class="p">p —</span><div class="tg">CwnSenseTagger 1.0 · ${t('沒有候選義項','no candidate sense')}</div>`;
   const mt=r=>{const m=r.meta||{};return[m.genre,m.medium,m.year].filter(x=>x!=null&&x!=='').map(esc).join(' · ')||'—'};
   kt.style.containIntrinsicSize=`auto ${items.length*44+48}px`;
-  kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('義項','Sense')}</th><th>${t('標記','Annotation')}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody>${items.map(r=>`<tr><td class="l ctxt">${esc(win(r.left,true))}</td><td class="h ctxt"><mark>${esc(r.hit)}</mark></td><td class="r ctxt">${esc(win(r.right))}</td><td>${sc(r)}</td><td>${pc(r)}</td><td class="mt">${mt(r)}</td></tr>`).join('')}</tbody></table></div>`;
+  kt.innerHTML=`<div class="tw"><table class="kw"><caption class="vh">${t('用例，左文、詞、右文','Occurrences: left context, word, right context')}</caption><thead><tr><th style="text-align:right">${t('左文','Left')}</th><th style="text-align:center">${t('詞','Word')}</th><th>${t('右文','Right')}</th><th>${t('義項','Sense')}</th><th>${t('標記','Annotation')}</th><th>${t('文類 · 媒體 · 年','Genre · medium · year')}</th></tr></thead><tbody></tbody></table></div>`;
+  fillRows($('tbody',kt),items.map(r=>`<tr><td class="l ctxt">${esc(win(r.left,true))}</td><td class="h ctxt"><mark>${esc(r.hit)}</mark></td><td class="r ctxt">${esc(win(r.right))}</td><td>${sc(r)}</td><td>${pc(r)}</td><td class="mt">${mt(r)}</td></tr>`),25,()=>gen===rcGen);
   pg.innerHTML=P>1?`<button type="button" class="pbtn" data-page="${d.page-1}"${d.page<=1?' disabled':''}>${t('上一頁','Previous')}</button><span>${t(`第 ${d.page} 頁，共 ${P} 頁`,`Page ${d.page} of ${P}`)}</span><button type="button" class="pbtn" data-page="${d.page+1}"${d.page>=P?' disabled':''}>${t('下一頁','Next')}</button>`:'';
 }
 
