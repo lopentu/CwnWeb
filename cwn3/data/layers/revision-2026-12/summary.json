@@ -1,6 +1,6 @@
 {
- "status": "proposed",
- "note": "Model-proposed revision, not reviewed by experts. Not merged into the lexicon data served on this site, which is still built from base v.2022.08.01.",
+ "status": "merged into the lexicon data; not reviewed by experts",
+ "note": "The lexicon pages of this site are built from the main copy of this revision (data/REVISION-2026-12.json). The revision has not been reviewed by experts. The WN-LMF export (export/) and the ILI mapping (data/layers/ili.*) are still built from base image v.2022.08.01. Changed senses are marked on the sense pages; see senses.json.",
  "date": "2026-12-11",
  "base_image": {
   "tag": "v.2022.08.01",
@@ -125,6 +125,8 @@
  },
  "files": {
   "changes.tsv": "every change in the main copy (one row per edge or field), with the word forms; columns: item id, operation, node or source, word, field or target, target word, old value, new value, note",
-  "id_old_to_new.json": "121 sense ids renumbered in stage 1"
- }
+  "id_old_to_new.json": "121 sense ids renumbered in stage 1",
+  "senses.json": "every sense whose definition or part of speech was changed, or that was added or attached: kind of change, previous definition, model confidence, candidate flag with reason (by rule), and reviewer notes (kept separate)"
+ },
+ "candidate_rule": "a changed sense is a candidate if it is a pending template sense whose candidate definition was adopted, if the model rated its confidence below high, or if any of its examples were flagged"
 }

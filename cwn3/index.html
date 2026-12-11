@@ -82,6 +82,7 @@ details.more{margin:4px 0}details.more summary{cursor:pointer;font-size:13px;col
 .evi .kwic{font-family:var(--display);font-size:15px;color:var(--ink);margin-top:3px}
 .state{display:inline-block;font:500 11px var(--mono);letter-spacing:.04em;border-radius:4px;padding:1px 7px;border:1px solid currentColor;margin-right:6px;white-space:nowrap}
 .state.att{color:var(--att)}.state.pro{color:var(--pro)}.state.inf{color:var(--inf)}
+.revn{margin:6px 0 4px;font-size:13px;color:var(--ink2);line-height:1.6}.revn .revo{display:block;color:var(--ink3);margin-top:2px}
 .empty{padding:28px 0;color:var(--ink2)}
 
 .lex-grid{display:grid;grid-template-columns:minmax(0,1fr) 400px;gap:28px;align-items:start}
@@ -542,7 +543,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
     <button type="button" class="themesw" id="themesw" aria-pressed="false"><span class="zh">深色</span><span class="en" lang="en">Dark</span></button>
   </nav>
 </div></header>
-<div class="proto"><span class="zh">預覽版：全部詞條由底本 v.2022.08.01 建出；文案與版面待定稿。</span><span class="en" lang="en">Preview: all entries are built from base image v.2022.08.01. Copy and layout are not final.</span></div>
+<div class="proto"><span class="zh">預覽版：全部詞條由底本 v.2022.08.01 加上 2026-12 修訂建出；修訂未經專家審定，文案與版面待定稿。</span><span class="en" lang="en">Preview: all entries are built from base image v.2022.08.01 with the December 2026 revision, which has not been reviewed by experts. Copy and layout are not final.</span></div>
 
 <div class="wrap">
 
@@ -555,12 +556,12 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
     <div class="chips" id="home-chips" aria-label="示範詞條"></div>
   </div><figure class="emblem" id="emblem"></figure></div>
   <div class="tiles">
-    <div class="tile"><b>9,623</b><span class="zh">詞</span><span class="en" lang="en">words</span></div>
-    <div class="tile"><b>29,573</b><span class="zh">詞意</span><span class="en" lang="en">senses</span></div>
-    <div class="tile"><b>55,773</b><span class="zh">語意關係</span><span class="en" lang="en">semantic relations</span></div>
-    <div class="tile"><b>10,869</b><span class="zh">連到 Princeton WordNet 的對映</span><span class="en" lang="en">links to Princeton WordNet</span></div>
+    <div class="tile"><b data-stat="forms">9,640</b><span class="zh">詞</span><span class="en" lang="en">words</span></div>
+    <div class="tile"><b data-stat="senses">29,598</b><span class="zh">詞意</span><span class="en" lang="en">senses</span></div>
+    <div class="tile"><b data-stat="relations">62,566</b><span class="zh">語意關係</span><span class="en" lang="en">semantic relations</span></div>
+    <div class="tile"><b data-stat="pwn_links">10,869</b><span class="zh">連到 Princeton WordNet 的對映</span><span class="en" lang="en">links to Princeton WordNet</span></div>
   </div>
-  <p class="zh src">由底本 v.2022.08.01 實算，只計掛在詞條下的詞意；詞數指有詞意的詞形。對映中 8,792 條已帶 WordNet 3.0 名稱。</p><p class="en src" lang="en">Counted from base image v.2022.08.01. Only senses attached to a lemma are counted, and a word is a written form with at least one sense. Of the WordNet links, 8,792 carry a WordNet 3.0 synset name.</p>
+  <p class="zh src">由底本 v.2022.08.01 加上 2026-12 修訂實算，只計掛在詞條下的詞意；詞數指有詞意的詞形。底本為 9,623 詞、29,573 個詞意、55,773 條語意關係。對映中 8,792 條已帶 WordNet 3.0 名稱。</p><p class="en src" lang="en">Counted from base image v.2022.08.01 with the December 2026 revision. Only senses attached to a lemma are counted, and a word is a written form with at least one sense. The base image alone has 9,623 words, 29,573 senses and 55,773 semantic relations. Of the WordNet links, 8,792 carry a WordNet 3.0 synset name.</p>
 
   <h2 class="sec"><span class="zh">3.0 有什麼新的</span><span class="en" lang="en">What is new in 3.0</span></h2>
   <div class="layers">
@@ -573,7 +574,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 
   <h2 class="sec"><span class="zh">最新消息</span><span class="en" lang="en">News</span></h2>
   <div class="news">
-    <div><time>2026-12</time><span class="zh">發布 2026-12 修訂提案：針對底本中明確有錯或有警訊的詞意與關係，由程式與模型提出修訂，未經專家審定，查詢資料仍用底本。見「全球連結與下載」。</span><span class="en" lang="en">Proposed revision, December 2026: program and model fixes for senses and relations in the base image that show a clear error or warning sign. Not reviewed by experts; the lexicon pages still use the base image. See Global links and downloads.</span></div>
+    <div><time>2026-12</time><span class="zh">併入 2026-12 修訂：針對底本中明確有錯或有警訊的詞意與關係，由程式與模型修正，詞彙查詢已改用修訂後的資料。修訂未經專家審定，每一筆變動都可下載檢查。見「全球連結與下載」。</span><span class="en" lang="en">December 2026 revision merged: program and model fixes for senses and relations in the base image that show a clear error or warning sign. The lexicon now uses the revised data. The revision has not been reviewed by experts, and every change can be downloaded and checked. See Global links and downloads.</span></div>
     <div><time>2026-12</time><span class="zh">CWN 3.0 入口上線（預覽版）。</span><span class="en" lang="en">CWN 3.0 portal goes online (preview).</span></div>
     <div><time>2026</time><span class="zh">GWC 2027 錄取兩篇論文：Shu-Kai Hsieh，<i>Earliest Attestation Is Not Origin: Evidence Dating and Sense Granularity</i>；Po-Ya Angela Wang、Chungche Huang、Shu-Kai Hsieh，<i>From Contemporary Senses to Historical Evidence: A Traceable Pipeline for Chinese Wordnet Temporal Enrichment</i>。</span><span class="en" lang="en">Two papers accepted at GWC 2027: Shu-Kai Hsieh, <i>Earliest Attestation Is Not Origin: Evidence Dating and Sense Granularity</i>; and Po-Ya Angela Wang, Chungche Huang and Shu-Kai Hsieh, <i>From Contemporary Senses to Historical Evidence: A Traceable Pipeline for Chinese Wordnet Temporal Enrichment</i>.</span></div>
     <div><time>2026</time><span class="zh">DottedWSD 論文刊出：Chen, Lian &amp; Hsieh, <i>Natural Language Processing</i> 32(4), 451–469。</span><span class="en" lang="en">DottedWSD paper published: Chen, Lian &amp; Hsieh, <i>Natural Language Processing</i> 32(4), 451–469.</span></div>
@@ -834,10 +835,10 @@ ss.translate(lexicon="oewn")</pre>
       <li>The validator reports no errors. Its warnings mostly concern missing reverse relations, which are kept as they are in the base image.</li>
     </ul>
   </div>
-  <h2 class="sec"><span class="zh">2026-12 修訂提案</span><span class="en" lang="en">Proposed revision, December 2026</span></h2>
+  <h2 class="sec"><span class="zh">2026-12 修訂</span><span class="en" lang="en">December 2026 revision</span></h2>
   <div class="card">
-    <p class="zh">針對底本 v.2022.08.01 中明確有錯或有警訊的地方，分兩步提出修訂。這是<b>提案</b>：未經專家審定，也還沒有併入本站的查詢資料，詞意頁看到的仍是底本。每一筆變動都附上舊值、新值與依據，可以逐筆檢查。</p>
-    <p class="en" lang="en">Fixes for places in base image v.2022.08.01 that show a clear error or a warning sign, made in two steps. This is a <b>proposal</b>: it has not been reviewed by experts and is not yet merged into the lexicon data on this site, so the sense pages still show the base image. Every change lists its old value, new value and basis, so each can be checked.</p>
+    <p class="zh">針對底本 v.2022.08.01 中明確有錯或有警訊的地方，分兩步修正，已併入本站的詞彙查詢，詞意頁看到的是修訂後的資料。修訂<b>未經專家審定</b>；每一筆變動都附上舊值、新值與依據，可以逐筆檢查。詞意頁上，被改到的詞意會標出改動種類與原本的釋義；證據不足的標為「候選釋義」，並寫出理由。WN-LMF 下載檔與 ILI 對映仍由底本匯出，尚未更新。</p>
+    <p class="en" lang="en">Fixes for places in base image v.2022.08.01 that show a clear error or a warning sign, made in two steps and merged into the lexicon on this site, so the sense pages show the revised data. The revision has <b>not been reviewed by experts</b>. Every change lists its old value, new value and basis, so each can be checked. On the sense pages, every changed sense shows what changed and its previous definition; those with weak evidence are marked “Candidate” with the reason. The WN-LMF download and the ILI mapping are still exported from the base image and have not been updated.</p>
     <ul class="zh">
       <li><b>程式修正</b>，規則明確的錯誤：由萌典補上 12,387 個詞條的注音（只取萌典只有一個讀音的詞）；統一 3,558 個例句欄的格式；移除 998 條多餘的同義詞集連線與 542 條自己連自己的關係；去掉 629 個義面釋義開頭重複的詞類；121 個壞掉的義項編號改號，新舊對照另附。</li>
       <li><b>模型修正</b>，以 Qwen3.8-27B-FP8 逐題判斷，每題只答一次，通過程式檢查才採用，共 4,081 題：補上缺少的另一個方向 5,503 條；改關係名稱 1,989 條；改連到同詞的另一個詞意 368 條；對調方向 43 條；改寫釋義 353 個，其中 57 個只是加上詞類開頭；模板釋義（如「點物件。人類。人的總稱。」）改寫為具體釋義 184 個；為沒有詞意的詞條補上關係所指的詞意 23 個。另有 2,002 處檢查後保留原狀。</li>
@@ -855,10 +856,11 @@ ss.translate(lexicon="oewn")</pre>
   </div>
   <h2 class="sec"><span class="zh">下載</span><span class="en" lang="en">Downloads</span></h2>
   <div class="dl">
-    <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">beta1，4.6 MB；15,003 個詞條、29,573 個詞意、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
-    <div><span><b><a href="data/layers/revision-2026-12/changes.tsv"><span class="zh">2026-12 修訂提案：變動表</span><span class="en" lang="en">Proposed revision, Dec 2026: change table</span></a></b>　<small><span class="zh">10,888 列，每列一筆變動，附舊值、新值、詞形與依據 · <a href="data/layers/revision-2026-12/summary.json">摘要</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">編號對照</a></span><span class="en" lang="en">10,888 rows, one per change, with old and new values, word forms and basis · <a href="data/layers/revision-2026-12/summary.json">Summary</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">ID mapping</a></span></small></span><span class="tag"><span class="zh">提案</span><span class="en" lang="en">Proposed</span></span></div>
+    <div><span><b><a href="export/cwn-3.0.xml.xz">CWN 3.0 WN-LMF</a></b>　<small><span class="zh">2022-08 底本版，尚未納入 2026-12 修訂；beta1，4.6 MB；15,003 個詞條、29,573 個詞意、20,809 個同義詞集、93,351 個例句</span><span class="en" lang="en">built from the 2022-08 base image, without the December 2026 revision; beta1, 4.6 MB; 15,003 entries, 29,573 senses, 20,809 synsets, 93,351 examples</span></small></span><span class="tag"><span class="zh">測試版</span><span class="en" lang="en">Beta</span></span></div>
+    <div><span><b><a href="https://github.com/lopentu/CwnWeb/tree/master/cwn3/data"><span class="zh">2026-12 修訂版查詢資料</span><span class="en" lang="en">Lexicon data with the December 2026 revision</span></a></b>　<small><span class="zh">本站詞彙查詢用的 JSON，256 片；版本與雜湊見 <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span><span class="en" lang="en">the JSON behind the lexicon pages, in 256 shards; version and hash in <a href="data/REVISION-2026-12.json">REVISION-2026-12.json</a></span></small></span><span class="tag">JSON</span></div>
+    <div><span><b><a href="data/layers/revision-2026-12/changes.tsv"><span class="zh">2026-12 修訂：變動表</span><span class="en" lang="en">December 2026 revision: change table</span></a></b>　<small><span class="zh">10,888 列，每列一筆變動，附舊值、新值、詞形與依據 · <a href="data/layers/revision-2026-12/summary.json">摘要</a> · <a href="data/layers/revision-2026-12/senses.json">逐詞意標記</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">編號對照</a></span><span class="en" lang="en">10,888 rows, one per change, with old and new values, word forms and basis · <a href="data/layers/revision-2026-12/summary.json">Summary</a> · <a href="data/layers/revision-2026-12/senses.json">Per-sense marks</a> · <a href="data/layers/revision-2026-12/id_old_to_new.json">ID mapping</a></span></small></span><span class="tag"><span class="zh">未審定</span><span class="en" lang="en">Unreviewed</span></span></div>
     <div><span><b><a href="data/layers/ili.tsv"><span class="zh">PWN／ILI 對映表</span><span class="en" lang="en">PWN / ILI mapping table</span></a></b>　<small><span class="zh">10,877 列，含未寫入匯出檔的候選</span><span class="en" lang="en">10,877 rows, including candidates not written to the export</span></small></span><span class="tag">TSV</span></div>
-    <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的詞意編號來源</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
+    <div><span><b><span class="zh">CWN 底本 v.2022.08.01</span><span class="en" lang="en">CWN base image v.2022.08.01</span></b>　<small><span class="zh">3.0 各層共用的詞意編號來源；詞彙查詢另加 2026-12 修訂</span><span class="en" lang="en">source of the sense identifiers shared by all layers</span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b><a href="https://github.com/lopentu/CwnGraph">CwnGraph</a></b>　<small><span class="zh">讀取 CWN 的 Python 套件 · <a href="https://pypi.org/project/CwnGraph/">PyPI</a></span><span class="en" lang="en">Python package for reading CWN · <a href="https://pypi.org/project/CwnGraph/">PyPI</a></span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b><a href="https://github.com/lopentu/CwnSenseTagger">CwnSenseTagger</a></b>　<small><span class="zh">為文本標記 CWN 詞意的 Python 套件 · <a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a> · <a href="https://lopentu.github.io/CwnSenseTagger/">說明文件</a></span><span class="en" lang="en">Python package that tags text with CWN senses · <a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a> · <a href="https://lopentu.github.io/CwnSenseTagger/">Documentation</a></span></small></span><span class="tag"><span class="zh">現行</span><span class="en" lang="en">Current</span></span></div>
     <div><span><b>CWN 1.0 SQLite</b>　<small><span class="zh">2010 年版，留作存檔</span><span class="en" lang="en">2010 release, archived</span></small></span><span class="tag"><span class="zh">存檔</span><span class="en" lang="en">Archive</span></span></div>
@@ -871,7 +873,7 @@ ss.translate(lexicon="oewn")</pre>
 <footer class="foot"><div class="in">
   <div><b><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></b><p class="zh">國立臺灣大學語言學研究所 LOPE 實驗室</p><p class="en" lang="en">LOPE Lab, Graduate Institute of Linguistics, National Taiwan University</p><p class="zh">資料供學術研究使用。</p><p class="en" lang="en">Data are for academic research.</p></div>
   <div><b><span class="zh">引用</span><span class="en" lang="en">Cite</span></b><p>黃居仁、謝舒凱、洪嘉馡、陳韻竹、蘇依莉、陳永祥、黃勝偉。中文詞彙網路：跨語言知識處理基礎架構的設計理念與實踐。《中國語文》24 卷第 2 期。</p></div>
-  <div><b><span class="zh">版本</span><span class="en" lang="en">Version</span></b><p class="mono" style="font-size:12.5px">base v.2022.08.01<br>sha256 d3d8b7000041…</p><p><a href="../"><span class="zh">CWN 2.0 現站</span><span class="en" lang="en">CWN 2.0 site</span></a> · <a href="https://github.com/lopentu/CwnWeb">GitHub</a> · <a href="docs/data-spec.md"><span class="zh">資料規格</span><span class="en" lang="en">Data spec</span></a></p></div>
+  <div><b><span class="zh">版本</span><span class="en" lang="en">Version</span></b><p class="mono" style="font-size:12.5px">base v.2022.08.01<br>sha256 d3d8b7000041…<br>+ rev. 2026-12<br>sha256 81f4dfdb5a7f…</p><p><a href="../"><span class="zh">CWN 2.0 現站</span><span class="en" lang="en">CWN 2.0 site</span></a> · <a href="https://github.com/lopentu/CwnWeb">GitHub</a> · <a href="docs/data-spec.md"><span class="zh">資料規格</span><span class="en" lang="en">Data spec</span></a></p></div>
 </div></footer>
 
 <script>
@@ -910,8 +912,8 @@ const idle=f=>'requestIdleCallback' in window?requestIdleCallback(()=>f(),{timeo
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const qstr=p=>{const u=new URLSearchParams();Object.entries(p).forEach(([k,v])=>{if(v!==''&&v!=null&&v!==false)u.set(k,v)});return u.toString()};
 let MOCK='';try{MOCK=new URLSearchParams(location.search).get('mock')||'';if(MOCK==='0')MOCK=''}catch(_){}
-const REL_ZH={synonym:'同義',nearsynonym:'近義',antonym:'反義',hypernym:'上位',hyponym:'下位',holonym:'整體',meronym:'部分',varword:'異體詞',variant:'變體',paranym:'類義'};
-const REL_EN={synonym:'synonym',nearsynonym:'near-synonym',antonym:'antonym',hypernym:'hypernym',hyponym:'hyponym',holonym:'holonym',meronym:'meronym',varword:'variant word',variant:'variant',paranym:'paranym'};
+const REL_ZH={synonym:'同義',nearsynonym:'近義',antonym:'反義',hypernym:'上位',hyponym:'下位',holonym:'整體',meronym:'部分',varword:'異體詞',variant:'變體',paranym:'類義',instance_of:'實例',has_instance:'所屬類別'};
+const REL_EN={synonym:'synonym',nearsynonym:'near-synonym',antonym:'antonym',hypernym:'hypernym',hyponym:'hyponym',holonym:'holonym',meronym:'meronym',varword:'variant word',variant:'variant',paranym:'paranym',instance_of:'has instance',has_instance:'instance of'};
 let LANG='zh';try{LANG=localStorage.getItem('cwn-lang')||'zh'}catch(_){}
 const t=(zh,en)=>LANG==='en'?en:zh;
 const REL=new Proxy({}, {get:(_,k)=>(LANG==='en'?REL_EN:REL_ZH)[k]});
@@ -922,7 +924,7 @@ function setLang(l){LANG=l==='en'?'en':'zh';document.documentElement.dataset.lan
   if(shown('search'))srRender();else srDirty=true}
 const VIEWS=['home','lexicon','search','tagger','diachrony','teaching','global'];
 const DEMO=['打','心','空','法','意','性','識','情','水','走','吃','書','語言','快樂','電腦','打坐'];
-let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0, lexInit=false, LEXD=false, srDirty=false;
+let IX=null, L=null, ILI={}, REV={}, CUR=null, cur='打', posF='', txtF='', seq=0, lexInit=false, LEXD=false, srDirty=false;
 const shown=v=>!$('#v-'+v).hidden;
 const cache={};
 
@@ -956,7 +958,7 @@ function norm(r){
   const pos=[...new Set(all.flatMap(x=>x.pos||[]))];
   const ex=(r.examples&&r.examples.length)?r.examples:fs.flatMap(f=>f.examples||[]);
   const rel={}, seen=new Set(), pwn=[], ps=new Set();
-  all.forEach(x=>{(x.relations||[]).forEach(e=>{if(!e.form)return;const k=e.type+'|'+e.form;if(seen.has(k))return;seen.add(k);(rel[e.type]=rel[e.type]||[]).push([e.form,e.target])});
+  all.forEach(x=>{(x.relations||[]).forEach(e=>{if(!e.form)return;const k=e.type+'|'+e.target;if(seen.has(k))return;seen.add(k);(rel[e.type]=rel[e.type]||[]).push([e.form,e.target])});
     (x.pwn||[]).forEach(p=>{if(!ps.has(p.id)){ps.add(p.id);pwn.push(p)}})});
   return {id:r.id,z:r.zhuyin,pos:pos.join(','),def:r.def,ex,rel,pwn,facets:fs};
 }
@@ -1011,10 +1013,19 @@ function lexFilter(){
   $('#lex-none').hidden=n>0;
   $('#lex-count').textContent=n===ss.length?'':t(`顯示 ${n} / ${ss.length}`,`showing ${n} of ${ss.length}`);
 }
+// 2026-12 修訂：被改到的義項標出改動種類、原釋義與證據狀態（data/layers/revision-2026-12/senses.json）
+const REVK={def:['釋義改寫','definition rewritten'],tpl:['模板釋義改寫','template definition replaced'],cand:['採用候選釋義','candidate definition adopted'],new:['新增的詞意','new sense'],pos:['補上詞類','part of speech added'],attach:['掛回詞條','attached to its lemma']};
+function revNote(s){const R=REV.senses||{},ids=[s.id,...s.facets.map(f=>f.id)].filter(i=>R[i]);if(!ids.length)return'';
+  return ids.map(i=>{const v=R[i],k=REVK[v.k]||[v.k,v.k],fac=i!==s.id?t(`義面 cwn:${i}：`,`Facet cwn:${i}: `):'';
+    return `<div class="revn"><span class="state ${v.cand?'inf':'pro'}">${v.cand?t('候選釋義','Candidate'):t('2026-12 修訂','Rev. 2026-12')}</span>${fac}${t(k[0],k[1])}${t('，由模型提出，未經專家審定。','; proposed by a model, not reviewed by experts.')}`+
+      (v.old?`<span class="revo">${t('原本：','Before: ')}${esc(v.old)}</span>`:'')+
+      (v.why?`<span class="revo">${t('列為候選：','Why candidate: ')}${esc(v.why)}</span>`:'')+
+      (v.rn?`<span class="revo">${t('審閱意見：','Reviewer note: ')}${esc(v.rn)}</span>`:'')+`</div>`}).join('')}
+function statTiles(){const st=IX&&IX.stats;if(!st)return;document.querySelectorAll('[data-stat]').forEach(b=>{const v=st[b.dataset.stat];if(typeof v==='number')b.textContent=v.toLocaleString('en-US')})}
 function renderSenses(){
   const ss=CUR;
   $('#senses').innerHTML=`<p class="empty" id="lex-none" hidden>${t('沒有符合的詞意。','No matching senses.')}</p>`+ss.map((s,i)=>{
-    const rel=Object.entries(s.rel).map(([k,v])=>`<span class="rl">${REL[k]||k}</span><div class="chips">`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')+'</div>').join('');
+    const rel=Object.entries(s.rel).map(([k,v])=>`<span class="rl">${REL[k]||k}</span><div class="chips">`+v.map(([w,id])=>has(w)?`<button type="button" class="chip" data-w="${esc(w)}" data-sid="${esc(id)}" title="cwn:${id}">${esc(w)}</button>`:`<span class="chip static" title="cwn:${id}">${esc(w)}</span>`).join('')+'</div>').join('');
     const pwn=s.pwn.length?`<div class="rel"><span class="rl">WordNet</span><div class="chips">${ILI[s.id]?`<span class="chip static mono" title="${t('跨語言概念索引，已寫入 WN-LMF','Interlingual Index, written to the WN-LMF export')}" style="border-color:var(--gold)">ILI ${ILI[s.id]}</span>`:''}${s.pwn.map(p=>p.wn30?`<span class="chip static mono" title="WordNet 3.0">${esc(p.wn30)}</span>`:`<span class="chip static" title="${t('只有舊版編號','legacy offset only')} ${esc(p.id)}">${esc(p.word||'?')}${t('（舊編號）',' (legacy id)')}</span>`).join('')}</div></div>`:'';
     const fac=s.facets.length?`<ul class="facets">${s.facets.map(f=>`<li><span class="pos">${esc((f.pos||[]).join(','))}</span>${t('義面','facet')} <span class="mono" style="font-size:11.5px;color:var(--ink3)">cwn:${f.id}</span>${f.def&&f.def!==s.def?'　'+esc(f.def):''}</li>`).join('')}</ul>`:'';
     const e=L.ev[s.id];
@@ -1023,12 +1034,12 @@ function renderSenses(){
     const ex2=s.ex.slice(0,2), more=s.ex.slice(2);
     return `<article class="sense" id="s-${i}" data-si="${i}"><div class="n">${i+1}</div><div>
       <div class="id">${s.pos.split(',').filter(Boolean).map(p=>`<span class="pos" title="${esc(L.pos[p]||'')}">${esc(p)}</span>`).join('')}<span>cwn:${s.id}</span><button type="button" class="plink" data-pl="${s.id}">${t('複製連結','copy link')}</button></div>
-      ${illu(s.id)}<p class="def">${esc(s.def)}</p>
+      ${illu(s.id)}<p class="def">${esc(s.def)}</p>${revNote(s)}
       <ul class="ex">${ex2.map(x=>`<li>${hl(x)}</li>`).join('')}</ul>
       ${more.length?`<details class="more"><summary>${t(`其餘 ${more.length} 個例句`,`${more.length} more example${more.length>1?'s':''}`)}</summary><ul class="ex">${more.map(x=>`<li>${hl(x)}</li>`).join('')}</ul></details>`:''}
       ${fac}${rel?`<div class="rel">${rel}</div>`:''}${pwn}${evi}</div></article>`}).join('');
   lexFilter();
-  $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b)return go(b.dataset.w);const p=e.target.closest('[data-pl]');if(p){const u=location.origin+location.pathname+'?cwnid='+p.dataset.pl;const o=p.textContent;navigator.clipboard.writeText(u).then(()=>{p.textContent=t('已複製','copied');setTimeout(()=>p.textContent=o,1400)}).catch(()=>{p.textContent=u})}};
+  $('#senses').onclick=e=>{const b=e.target.closest('[data-w]');if(b){const sid=b.dataset.sid;return go(b.dataset.w).then(()=>{if(sid)focusSense(sid)})}const p=e.target.closest('[data-pl]');if(p){const u=location.origin+location.pathname+'?cwnid='+p.dataset.pl;const o=p.textContent;navigator.clipboard.writeText(u).then(()=>{p.textContent=t('已複製','copied');setTimeout(()=>p.textContent=o,1400)}).catch(()=>{p.textContent=u})}};
   $('#senses').onmouseover=e=>{const a=e.target.closest('[data-si]');if(a)netFocus(+a.dataset.si)};
   $('#senses').onmouseleave=()=>netFocus(null);
 }
@@ -1052,12 +1063,12 @@ function netGeom(word,sr){
   g+=`<circle r="${word.length>1?30:24}" fill="var(--ink)"/><text class="ctr" style="font-size:${fs}px;fill:var(--bg)" text-anchor="middle" y="${fs*.36}">${esc(word)}</text>`;
   return {g,list,n,used};
 }
-const RC={synonym:'--s1',nearsynonym:'--s3',antonym:'--s2',hypernym:'--s6',hyponym:'--s4',holonym:'--s5',meronym:'--s5',varword:'--ink3',variant:'--ink3',paranym:'--ink3'};
+const RC={synonym:'--s1',nearsynonym:'--s3',antonym:'--s2',hypernym:'--s6',hyponym:'--s4',holonym:'--s5',meronym:'--s5',varword:'--ink3',variant:'--ink3',paranym:'--ink3',instance_of:'--s6',has_instance:'--s4'};
 const NET_HINT=()=>t('滑過詞意或圓點，看它連到哪些詞；點圓點跳到該詞意，點詞看釋義。',' Hover a sense or a dot to see its links; click a dot to jump to the sense, or a word to read its definition.');
 function renderNet(){
   const box=$('#net'), ss=CUR, info=$('#net-info');
   const sr=ss.map((s,i)=>({s,i})).filter(o=>Object.keys(o.s.rel).length);
-  if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞在底本中沒有語意關係。','This word has no semantic relations in the base image.');return}
+  if(!sr.length){box.innerHTML='';$('#net-legend').innerHTML='';info.dataset.base=info.textContent=t('這個詞目前沒有語意關係。','This word has no semantic relations in the current data.');return}
   const {g,list,n,used}=netGeom(cur,sr);
   box.innerHTML=`<svg class="net${n>40?' dense':''}" viewBox="-206 -206 412 412" role="img" aria-label="${esc(cur)} 的語意關係網路：${sr.length} 個詞意連到 ${n} 個詞">${g}</svg>`;
   $('#net-legend').innerHTML=Object.keys(RC).filter(k=>used.has(k)).map(k=>`<span><i class="sw" style="background:var(${RC[k]});height:3px;width:16px;border-radius:0"></i>${REL[k]}</span>`).join('')+`<span><i class="sw" style="background:var(--amber);border-radius:50%"></i>${t('可點進的詞','has an entry')}</span>`;
@@ -1648,13 +1659,14 @@ function srRender(){if(!$('#sr-q'))return;srModeUI();renderWord();renderSense();
   setTimeout(()=>{if(sw)srWord(sw);else if(sid)srSense(sid);else if(sq)srSem(sq)});
 })();
 
-Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({}))]).then(([ix,l,ili])=>{IX=ix;L=l;ILI=ili;
+Promise.all([J('data/index/forms.json'),J('data/layers/demo.json'),J('data/layers/ili.json').catch(()=>({})),J('data/layers/revision-2026-12/senses.json').catch(()=>({}))]).then(([ix,l,ili,rev])=>{IX=ix;L=l;ILI=ili;REV=rev||{};statTiles();
   chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();renderLmf();
   // 首頁圖先載入；預設詞條（打）與語義河資料等瀏覽器空閒再預取，進入那兩頁時就不必等
   const deep=/[?&](query|cwnid)=/.test(location.search);
   const pre=()=>{if(!deep)idle(()=>{if(!lexInit)shard(cur).catch(()=>{});srLoad(SR.word).catch(()=>{})})};
   emblem().then(pre,pre);
   let q=null,id=null;try{const sp=new URLSearchParams(location.search);q=sp.get('query');id=sp.get('cwnid')}catch(_){}
+  if(id&&!/^[0-9a-z]{8,10}$/.test(id))return J('data/layers/revision-2026-12/id_old_to_new.json').then(m=>{const n=m[id];if(!n)return q?go(q):lexDefault();try{history.replaceState(null,'','?'+qstr({mock:MOCK,cwnid:n})+'#lexicon')}catch(_){}return J('data/index/lemmas.json').then(mm=>{const w=mm[n.slice(0,6)];return w?go(w).then(()=>focusSense(n)):go(n)})}).catch(()=>q?go(q):undefined);
   if(id&&/^[0-9a-z]{8,10}$/.test(id))return J('data/index/lemmas.json').then(m=>{const w=m[id.slice(0,6)];return w?go(w).then(()=>focusSense(id)):go(id)});
   if(q)return go(q);
   if(shown('lexicon'))lexDefault()})

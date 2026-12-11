@@ -20,7 +20,8 @@ from pathlib import Path
 N_SHARDS = 256  # 每片約 25 KB（gzip 後）；查一個詞只下載一片，片越小越快
 WIDTH = len(str(N_SHARDS - 1))
 SEM = {"synonym", "nearsynonym", "antonym", "hypernym", "hyponym",
-       "holonym", "meronym", "varword", "variant", "paranym", "generic"}
+       "holonym", "meronym", "varword", "variant", "paranym", "generic",
+       "instance_of", "has_instance"}  # 2026-12 修訂加入的實例關係
 
 
 def shard_of(form: str) -> int:

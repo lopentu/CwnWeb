@@ -10,11 +10,20 @@
 - `data/mock/search.json`：語料查詢的示範資料（`?mock=1`），由 `tools/build_search_fixture.py` 產生
 - `tools/`：凍結與建置腳本，只用 Python 標準函式庫
 
-重建資料：
+重建資料：目前的查詢資料由「底本加上 2026-12 修訂」的主副本建出，版本記在 `data/REVISION-2026-12.json`；
+逐筆變動、摘要與編號對照在 `data/layers/revision-2026-12/`。修訂未經專家審定。
+
+```
+python tools/build_site_data.py cwn-graph-revised-main.pyobj --base data/REVISION-2026-12.json --out data
+```
+
+要回到只用底本的資料，改用底本檔與 `data/BASE.json` 重建即可（輸出與 2026-12 之前完全相同）：
 
 ```
 python tools/build_site_data.py cwn-graph-v.2022.08.01.pyobj --base data/BASE.json --out data
 ```
+
+WN-LMF 匯出檔（`export/`）與 ILI 對映（`data/layers/ili.*`）仍由底本產生，尚未依修訂更新。
 
 ## 語料查詢（`#search`）
 

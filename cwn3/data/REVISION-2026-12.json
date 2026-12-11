@@ -1,0 +1,15 @@
+{
+  "tag": "v.2022.08.01+rev.2026-12",
+  "files": [
+    {
+      "name": "cwn-graph-revised-main.pyobj",
+      "bytes": 25325208,
+      "sha256": "81f4dfdb5a7f832c88d1054e25c76834d3edcccb04f11380795c8da76a47645c"
+    }
+  ],
+  "base": {
+    "tag": "v.2022.08.01",
+    "sha256": "d3d8b7000041fdf28b4b7fb6a15f3a1dfed8e6f0f0e15e96f87ec137e6079029"
+  },
+  "note": "底本 v.2022.08.01 加上 2026-12 修訂（程式修正與模型修正的主副本：模型提議刪除的關係保留原值）。未經專家審定。逐筆變動見 data/layers/revision-2026-12/。"
+}
