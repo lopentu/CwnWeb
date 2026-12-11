@@ -520,12 +520,23 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 .sense>div:last-child::after{content:"";display:block;clear:both}
 .sense .evi{clear:both}
 @media(max-width:520px){.illu{float:none;width:100%;max-width:240px;margin:0 0 10px}}
+/* 華語教學（TBCL） */
+.tbadge{display:inline-block;font:500 12px var(--mono);border-radius:999px;padding:2px 10px;background:var(--navy,#1f3a68);color:var(--navy-ink,#fff);text-decoration:none}
+.tb-chart{display:grid;gap:6px;margin:10px 0}
+.tb-row{display:grid;grid-template-columns:7.5em 1fr 9em;gap:10px;align-items:center;font-size:13.5px}
+.tb-row .bar{height:18px;background:var(--surface);border-radius:4px;overflow:hidden}.tb-row .bar i{display:block;height:100%;background:var(--teal,#54afbc)}
+.tb-row .v{font-family:var(--mono);font-size:12.5px;color:var(--ink2)}
+.tb-ctl{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center}
+.tb-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.tb-w{display:grid;gap:2px;text-align:left;border:1.5px solid var(--line);background:var(--surface);border-radius:14px;padding:9px 12px;cursor:pointer}
+.tb-w:hover{border-color:var(--accent)}
+.tb-w b{font:700 20px var(--display)}.tb-w span{font-size:12px;color:var(--ink2)}.tb-w em{font-style:normal;color:var(--pro)}
 </style>
 
 <header class="top"><div class="in">
   <a class="brand" href="#home" aria-label="中文詞彙網路 Chinese Wordnet 3.0"><img class="l" src="assets/cwn-logo.svg" alt="" onerror="this.parentNode.classList.add('noimg');this.remove()"><b><span class="zh">中文詞彙網路</span><span class="en" lang="en">Chinese Wordnet</span></b><span class="v">3.0</span></a>
   <nav aria-label="主選單">
-    <a href="#home"><span class="zh">首頁</span><span class="en" lang="en">Home</span></a><a href="#lexicon"><span class="zh">詞彙查詢</span><span class="en" lang="en">Lexicon</span></a><a href="#search"><span class="zh">語料查詢</span><span class="en" lang="en">Corpus search</span></a><a href="#tagger"><span class="zh">詞義標記</span><span class="en" lang="en">Sense tagger</span></a><a href="#diachrony"><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></a><a href="#global"><span class="zh">全球連結與下載</span><span class="en" lang="en">Global links &amp; downloads</span></a>
+    <a href="#home"><span class="zh">首頁</span><span class="en" lang="en">Home</span></a><a href="#lexicon"><span class="zh">詞彙查詢</span><span class="en" lang="en">Lexicon</span></a><a href="#search"><span class="zh">語料查詢</span><span class="en" lang="en">Corpus search</span></a><a href="#tagger"><span class="zh">詞義標記</span><span class="en" lang="en">Sense tagger</span></a><a href="#diachrony"><span class="zh">歷時語意</span><span class="en" lang="en">Diachronic semantics</span></a><a href="#teaching"><span class="zh">華語教學</span><span class="en" lang="en">Teaching</span></a><a href="#global"><span class="zh">全球連結與下載</span><span class="en" lang="en">Global links &amp; downloads</span></a>
     <span class="langsw" role="group" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中文</button><button type="button" data-lang="en" aria-pressed="false">EN</button></span>
     <button type="button" class="themesw" id="themesw" aria-pressed="false"><span class="zh">深色</span><span class="en" lang="en">Dark</span></button>
   </nav>
@@ -741,6 +752,25 @@ bash scripts/run_asbc_eval.sh  # large-scale tagging</pre>
   <p class="zh src">數字出自 GWC 2027 論文（312 個語境、29 部典籍）。上方的語義河用的是另一份樣本，兩者不可直接相比。</p><p class="en src" lang="en">Figures are from the GWC 2027 paper (312 contexts, 29 works). Sense River above uses a different sample, so the two are not directly comparable.</p>
 </section>
 
+<section class="view" id="v-teaching" hidden>
+  <div class="page-head">
+    <h1><span class="zh">華語教學：詞表等級與多義詞</span><span class="en" lang="en">Teaching Chinese: word levels and polysemy</span></h1>
+    <p class="zh">把國家教育研究院的 TBCL 華語文詞表 2026 修訂版對上詞網，就能看到每一級的詞有多少個詞意。越基礎的詞越多義：學習者最早學的詞，正是詞意最多的詞。</p><p class="en" lang="en">Linking the 2026 revision of the TBCL word list (National Academy for Educational Research) to CWN shows how many senses the words at each level have. The more basic the word, the more senses it has: the words learners meet first are the most polysemous.</p>
+  </div>
+  <div class="card">
+    <h3><span class="zh">各級的詞平均有幾個詞意</span><span class="en" lang="en">Mean number of senses per word, by level</span></h3>
+    <div id="tb-chart" class="tb-chart"></div>
+    <p class="note zh">只計詞網收錄的詞。等級屬於「詞」，不是個別詞意：「打」是第 1 級，不代表「打坐」的詞意也是第 1 級。</p><p class="note en" lang="en">Only words found in CWN are counted. A level belongs to the word, not to each sense: 打 is level 1, which does not make its sense in 打坐 (to meditate) level 1.</p>
+  </div>
+  <h2 class="sec"><span class="zh">依等級瀏覽</span><span class="en" lang="en">Browse by level</span></h2>
+  <div class="tb-ctl"><span class="seg" id="tb-levels" role="group"></span>
+    <label class="note" style="margin:0"><input type="checkbox" id="tb-poly" checked> <span class="zh">只看多義詞（5 個詞意以上）</span><span class="en" lang="en">Polysemous only (5 or more senses)</span></label></div>
+  <p class="note" id="tb-sum"></p>
+  <div id="tb-list" class="tb-list"></div>
+  <button type="button" class="copy" id="tb-more" hidden></button>
+  <p class="src" style="margin-top:14px"><span class="zh">資料來源：<a href="https://coct.naer.edu.tw/page.jsp?ID=41">TBCL 華語文詞表 2026 修訂版</a>，國家教育研究院，CC BY 4.0。以詞形對應；並列詞形（如「爸爸／爸」）與異形詞都算，同一詞形對到多筆時取最低等級。</span><span class="en" lang="en">Source: <a href="https://coct.naer.edu.tw/page.jsp?ID=41">TBCL word list, 2026 revision</a>, National Academy for Educational Research, CC BY 4.0. Matched by written form; paired forms (such as 爸爸／爸) and variant forms count, and the lowest level is used when a form matches several rows.</span></p>
+</section>
+
 <section class="view" id="v-global" hidden>
   <div class="page-head">
     <div class="eyebrow">Global WordNet</div>
@@ -813,6 +843,25 @@ window.CWN_SEARCH_API = window.CWN_SEARCH_API || "https://lopen.linguistics.ntu.
 <script>
 const $=(s,r=document)=>r.querySelector(s);
 const J=u=>fetch(u).then(r=>{if(!r.ok)throw new Error(u);return r.json()});
+/* ---- 華語教學：TBCL 等級 ---- */
+let TB=null, tbLevel=1, tbShown=60;
+J('data/layers/tbcl.json').then(d=>{TB=d;if(shown('teaching'))tbRender();if(CUR&&shown('lexicon'))renderLex()}).catch(()=>{});
+function tbBadge(w){const x=TB&&TB.forms[w];return x?`<a class="tbadge" href="#teaching" title="${t('TBCL 華語文詞表 2026 修訂版；等級屬於詞，不是個別詞意','TBCL word list, 2026 revision; the level belongs to the word, not to each sense')}">TBCL ${t('第 '+x[0]+' 級','level '+x[0])}</a>`:''}
+function tbRender(){
+  if(!TB)return;const Ls=Object.keys(TB.levels), mx=Math.max(...Ls.map(k=>TB.levels[k].mean_senses));
+  const BAND={'基礎':'Basic','進階':'Intermediate','精熟':'Advanced'};
+  $('#tb-chart').innerHTML=Ls.map(k=>{const v=TB.levels[k];return `<div class="tb-row"><span>${t('第 '+k+' 級 '+v.band,'Level '+k+' '+BAND[v.band])}</span><div class="bar"><i style="width:${(v.mean_senses/mx*100).toFixed(1)}%"></i></div><span class="v">${v.mean_senses.toFixed(2)} · ${v.in_cwn}/${v.total}</span></div>`}).join('')+`<div class="note">${t('右欄：平均詞意數 · 詞網收錄數／該級詞數','Right column: mean senses · words in CWN / words at that level')}</div>`;
+  $('#tb-levels').innerHTML=Ls.map(k=>`<button type="button" data-l="${k}" aria-pressed="${+k===tbLevel}">${k}</button>`).join('');
+  const poly=$('#tb-poly').checked, v=TB.levels[tbLevel];
+  const ws=Object.entries(TB.forms).filter(([w,x])=>x[0]===tbLevel&&(!poly||x[1]>=5)).sort((a,b)=>b[1][1]-a[1][1]||a[0].localeCompare(b[0],'zh-Hant'));
+  $('#tb-sum').textContent=t(`第 ${tbLevel} 級共 ${v.total} 詞，詞網收錄 ${v.in_cwn} 詞，其中 ${v.polysemous5} 詞有 5 個以上的詞意。依詞意數由多到少排列。`,`Level ${tbLevel} has ${v.total} words; ${v.in_cwn} are in CWN and ${v.polysemous5} of those have 5 or more senses. Sorted by number of senses.`);
+  $('#tb-list').innerHTML=ws.slice(0,tbShown).map(([w,x])=>`<button type="button" class="tb-w" data-w="${esc(w)}"><b>${esc(w)}</b><span>${t(x[1]+' 個詞意',x[1]+' sense'+(x[1]>1?'s':''))}${x[2]?` · <em>${t('已配圖 '+x[2],x[2]+' illustrated')}</em>`:''}</span></button>`).join('')||`<p class="empty">${t('沒有符合的詞。','No words match.')}</p>`;
+  const m=$('#tb-more');m.hidden=ws.length<=tbShown;m.textContent=t(`再顯示 60 詞（還有 ${ws.length-tbShown} 詞）`,`Show 60 more (${ws.length-tbShown} left)`);
+}
+$('#tb-levels').onclick=e=>{const b=e.target.closest('[data-l]');if(b){tbLevel=+b.dataset.l;tbShown=60;tbRender()}};
+$('#tb-poly').onchange=()=>{tbShown=60;tbRender()};
+$('#tb-more').onclick=()=>{tbShown+=60;tbRender()};
+$('#tb-list').onclick=e=>{const b=e.target.closest('[data-w]');if(b)go(b.dataset.w)};
 /* 多模態語意：詞意旁的示意圖（示範） */
 let ILLU={};
 function illu(id){const x=ILLU[id];if(!x)return'';const k=x.kind==='scene'?t('例句場景','Scene from the example'):t('典型圖例','Typical image');
@@ -830,10 +879,10 @@ const t=(zh,en)=>LANG==='en'?en:zh;
 const REL=new Proxy({}, {get:(_,k)=>(LANG==='en'?REL_EN:REL_ZH)[k]});
 function setLang(l){LANG=l==='en'?'en':'zh';document.documentElement.dataset.lang=LANG;document.documentElement.lang=LANG==='en'?'en':'zh-Hant';try{localStorage.setItem('cwn-lang',LANG)}catch(_){}
   document.querySelectorAll('.langsw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  if(IX&&L){emblem();chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(lexInit&&(CUR||!has(cur))){if(shown('lexicon'))renderLex();else LEXD=true}}
+  if(IX&&L){emblem();chips($('#home-chips'));chips($('#lex-chips'));renderTagger();renderDia();if(TB&&shown('teaching'))tbRender();if(lexInit&&(CUR||!has(cur))){if(shown('lexicon'))renderLex();else LEXD=true}}
   if(SR.ready){if(shown('diachrony'))srUpdate();else SR.dirty=true}
   if(shown('search'))srRender();else srDirty=true}
-const VIEWS=['home','lexicon','search','tagger','diachrony','global'];
+const VIEWS=['home','lexicon','search','tagger','diachrony','teaching','global'];
 const DEMO=['打','心','空','法','意','性','識','情','水','走','吃','書','語言','快樂','電腦','打坐'];
 let IX=null, L=null, ILI={}, CUR=null, cur='打', posF='', txtF='', seq=0, lexInit=false, LEXD=false, srDirty=false;
 const shown=v=>!$('#v-'+v).hidden;
@@ -848,6 +897,7 @@ function route(){
   // 詞彙頁與語義河只在第一次顯示時才建；隱藏時改了語言，顯示時再重繪
   if(v==='lexicon'){lexDefault();if(LEXD){LEXD=false;renderLex()}}
   if(v==='diachrony')srShow();
+  if(v==='teaching')tbRender();
 }
 addEventListener('hashchange',route);
 
@@ -894,7 +944,7 @@ function renderLex(){
   const nev=ss.filter(s=>L.ev[s.id]).length;
   body.innerHTML=`<div class="lex-head"><div class="glyph" style="${cur.length>2?'font-size:48px':''}">${esc(cur)}</div><div class="meta">
     <div><span class="mono" style="color:var(--ink2)">${zs.map(esc).join('　')}</span></div>
-    <p>${t(`<b>${ss.length}</b> 個詞意`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
+    <p>${tbBadge(cur)} ${t(`<b>${ss.length}</b> 個詞意`,`<b>${ss.length}</b> sense${ss.length>1?'s':''}`)}${nev?t(`，其中 <b>${nev}</b> 個在佛典樣本中有機器提議的用例`,`, <b>${nev}</b> with machine-proposed occurrences in the Buddhist sample`):''}</p>${SR.words.includes(cur)?`<p><button type="button" class="chip" id="to-sr">${t(`在語義河看「${esc(cur)}」的歷時分布`,`See ${esc(cur)} in Sense River`)}</button></p>`:''}
     <div class="chips"><button type="button" class="chip" data-pos="" aria-pressed="${posF===''}">${t('全部詞類','All POS')}</button>${ps.map(p=>`<button type="button" class="chip" data-pos="${esc(p)}" aria-pressed="${posF===p}">${esc(p)}${LANG==='zh'&&L.pos[p]?' '+esc(L.pos[p]):''}</button>`).join('')}</div>
   </div></div>
   <div class="tools"><label for="lex-f" style="font-size:13.5px;color:var(--ink2)">${t('篩選釋義','Filter definitions')}</label><input id="lex-f" type="search" value="${esc(txtF)}" placeholder="${t('輸入關鍵字','keyword')}"><span id="lex-count" style="font-size:13px;color:var(--ink3)"></span></div>
