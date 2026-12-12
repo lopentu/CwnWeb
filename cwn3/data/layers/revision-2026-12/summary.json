@@ -1,6 +1,6 @@
 {
- "status": "merged into the lexicon data; not reviewed by experts",
- "note": "The lexicon pages of this site are built from the main copy of this revision (data/REVISION-2026-12.json). The revision has not been reviewed by experts. The WN-LMF export (export/) and the ILI mapping (data/layers/ili.*) are still built from base image v.2022.08.01. Changed senses are marked on the sense pages; see senses.json.",
+ "status": "program fixes merged into the lexicon data; model changes are proposals, not merged and not reviewed by experts",
+ "note": "The lexicon pages are built from base image v.2022.08.01 plus the stage-1 program fixes (data/REVISION-2026-12.json). Stage-2 model changes are proposals: the sense pages show the original definitions and relations, with proposed definitions (senses.json) and proposed relation changes (relations.json) listed next to the sense. The counts under stage2_model describe the model run and its main copy, not the data on the site. The WN-LMF export and the ILI mapping are still built from the base image.",
  "date": "2026-12-11",
  "base_image": {
   "tag": "v.2022.08.01",
@@ -124,10 +124,19 @@
   }
  },
  "files": {
-  "changes.tsv": "every change in the main copy (one row per edge or field), with the word forms; columns: item id, operation, node or source, word, field or target, target word, old value, new value, note",
+  "changes.tsv": "every change in the model run’s main copy (one row per edge or field), with the word forms; on the site these are proposals. Columns: item id, operation, node or source, word, field or target, target word, old value, new value, note",
   "id_old_to_new.json": "121 sense ids renumbered in stage 1",
-  "senses.json": "every changed sense and every sense with a flagged example; built by tools/build_revision_layer.py from changes.tsv and sources/",
-  "sources/": "inputs for tools/build_revision_layer.py: senses_in.tsv, example_flags.tsv, reviewer_notes.tsv"
+  "senses.json": "proposed definitions and flagged examples per sense; built by tools/build_revision_layer.py from changes.tsv and sources/",
+  "sources/": "inputs for tools/build_revision_layer.py: senses_in.tsv, example_flags.tsv, reviewer_notes.tsv, withheld.tsv (proposals not shown, with the reason)",
+  "relations.json": "proposed relation changes grouped by source sense; built by tools/split_revision.py"
  },
- "candidate_rule": "A sense is marked “Candidate” only when the model left it as a pending candidate definition (15) or a reviewer note gives a specific reason (2). Doubts about single examples are marked on the example (“Example flagged”). The model’s own medium or low confidence is shown as information, not as a candidate mark."
+ "candidate_rule": "A proposal is marked “Candidate” only when the model left it as a pending candidate definition (15) or a reviewer note gives a specific reason (2). Doubts about single examples are marked on the example (“Example flagged”). The model’s own medium or low confidence is shown as information.",
+ "site": {
+  "lexicon_data": "base + stage 1",
+  "definition_proposals_shown": 498,
+  "definition_proposals_withheld": 41,
+  "new_senses_not_in_lexicon": 23,
+  "orphan_attachments_not_applied": 2,
+  "relation_proposals_listed": 10294
+ }
 }

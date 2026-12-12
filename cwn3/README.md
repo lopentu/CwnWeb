@@ -10,20 +10,32 @@
 - `data/mock/search.json`：語料查詢的示範資料（`?mock=1`），由 `tools/build_search_fixture.py` 產生
 - `tools/`：凍結與建置腳本，只用 Python 標準函式庫
 
-重建資料：目前的查詢資料由「底本加上 2026-12 修訂」的主副本建出，版本記在 `data/REVISION-2026-12.json`；
-逐筆變動、摘要與編號對照在 `data/layers/revision-2026-12/`。修訂未經專家審定。
+重建資料：目前的查詢資料是「底本加上 2026-12 修訂的程式修正」，版本記在 `data/REVISION-2026-12.json`。
+模型的釋義改寫、新增詞意與關係變動是提議，未經專家審定，不併入查詢資料，放在 `data/layers/revision-2026-12/`，
+詞意頁把它們列在原本的釋義與關係旁邊。
+
+查詢資料應與「只套用程式修正的圖」直接建出的結果相同：
 
 ```
-python tools/build_site_data.py cwn-graph-revised-main.pyobj --base data/REVISION-2026-12.json --out data
+python tools/build_site_data.py cwn-graph-stage1.pyobj --base data/REVISION-2026-12.json --out data
 ```
 
-要回到只用底本的資料，改用底本檔與 `data/BASE.json` 重建即可（輸出與 2026-12 之前完全相同）：
+手邊沒有那個圖檔時，可以從兩份已建好的資料拆出來（這次就是這樣做的）：
+
+```
+python tools/split_revision.py <只由底本建出的 data> <由修訂主副本建出的 data> --rev data/layers/revision-2026-12 --out data
+python tools/build_revision_layer.py data/layers/revision-2026-12
+```
+
+`sources/withheld.tsv` 列出不顯示的提議與原因；審定後要採用某個提議，請改查詢資料的來源圖檔，不要只改這一層。
+
+要回到只用底本的資料，改用底本檔與 `data/BASE.json` 重建即可：
 
 ```
 python tools/build_site_data.py cwn-graph-v.2022.08.01.pyobj --base data/BASE.json --out data
 ```
 
-WN-LMF 匯出檔（`export/`）與 ILI 對映（`data/layers/ili.*`）仍由底本產生，尚未依修訂更新。
+WN-LMF 匯出檔（`export/`）與 ILI 對映（`data/layers/ili.*`）仍由底本產生，尚未依程式修正更新。
 
 ## 語料查詢（`#search`）
 
