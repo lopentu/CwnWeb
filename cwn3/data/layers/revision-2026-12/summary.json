@@ -133,8 +133,8 @@
  "candidate_rule": "A proposal is marked “Candidate” only when the model left it as a pending candidate definition (15) or a reviewer note gives a specific reason (2). Doubts about single examples are marked on the example (“Example flagged”). The model’s own medium or low confidence is shown as information.",
  "site": {
   "lexicon_data": "base + stage 1",
-  "definition_proposals_shown": 498,
-  "definition_proposals_withheld": 41,
+  "definition_proposals_shown": 492,
+  "definition_proposals_withheld": 47,
   "new_senses_not_in_lexicon": 23,
   "orphan_attachments_not_applied": 2,
   "relation_proposals_listed": 10294
