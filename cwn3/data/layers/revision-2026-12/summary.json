@@ -1,0 +1,142 @@
+{
+ "status": "program fixes merged into the lexicon data; model changes are proposals, not merged and not reviewed by experts",
+ "note": "The lexicon pages are built from base image v.2022.08.01 plus the stage-1 program fixes (data/REVISION-2026-12.json). Stage-2 model changes are proposals: the sense pages show the original definitions and relations, with proposed definitions (senses.json) and proposed relation changes (relations.json) listed next to the sense. The counts under stage2_model describe the model run and its main copy, not the data on the site. The WN-LMF export and the ILI mapping are still built from the base image.",
+ "date": "2026-12-11",
+ "base_image": {
+  "tag": "v.2022.08.01",
+  "sha256": "d3d8b7000041fdf28b4b7fb6a15f3a1dfed8e6f0f0e15e96f87ec137e6079029"
+ },
+ "stage1_program_fixes": {
+  "graph_sha256": "59224fcf180ac08cb15c2004baecda60ce41e450fb934cc071bfa7eb56737675",
+  "counts": {
+   "zhuyin_from_moedict_single_reading": 12387,
+   "examples_field_normalised": 3558,
+   "synset_has_sense_edges_removed": 998,
+   "redundant_pos_prefix_removed_from_facet_definitions": 629,
+   "self_loop_relations_removed": 542,
+   "broken_sense_ids_renumbered": 121,
+   "node_type_corrected_sense_to_facet": 15,
+   "edge_to_missing_lemma_removed": 1
+  },
+  "id_map": "id_old_to_new.json"
+ },
+ "stage2_model": {
+  "model": "Qwen3.8-27B-FP8",
+  "items": 4081,
+  "one_answer_per_item": true,
+  "scope": "only entries with an explicit error or warning signal; mutually consistent synonym, near-synonym, antonym and variant pairs were not reviewed",
+  "tasks": {
+   "template_definitions": {
+    "items": 65,
+    "senses": 186
+   },
+   "definition_errors": {
+    "items": 802
+   },
+   "relations": {
+    "items": 3160,
+    "pairs": 13729
+   },
+   "orphan_senses": 31,
+   "missing_pos": 2,
+   "lemma_without_senses_new_sense": {
+    "items": 21,
+    "relations": 27
+   }
+  },
+  "applied_in_main_copy": {
+   "模板釋義改寫": 169,
+   "模板釋義：採用候選": 15,
+   "新增義項": 23,
+   "改連到新義項": 23,
+   "補詞類": 2,
+   "孤兒義項掛回": 2,
+   "釋義改寫": 353,
+   "已檢查，保留": 2002,
+   "補回程": 5503,
+   "改連義項": 368,
+   "改關係名稱": 1989,
+   "對調方向": 43
+  },
+  "unresolved": {
+   "沒過程式檢查": 643,
+   "模型暫緩": 101,
+   "刪除提案，未套用": 2944,
+   "答案無法解析": 15,
+   "寫滿上限，不採用": 35,
+   "和既有關係衝突": 16,
+   "和別的提案衝突，整筆保留原值": 1
+  },
+  "relation_removals_applied_only_in_comparison_copy": 2920,
+  "definition_rewrites_that_only_add_a_pos_prefix": 57,
+  "chinese_relation_edges": {
+   "stage1": {
+    "synonym": 35132,
+    "nearsynonym": 4475,
+    "antonym": 5804,
+    "hypernym": 3551,
+    "hyponym": 2881,
+    "holonym": 281,
+    "meronym": 259,
+    "varword": 3270,
+    "variant": 104,
+    "paranym": 0,
+    "instance_of": 0,
+    "has_instance": 0
+   },
+   "main_copy": {
+    "synonym": 38826,
+    "nearsynonym": 5874,
+    "antonym": 6741,
+    "hypernym": 3129,
+    "hyponym": 3022,
+    "holonym": 297,
+    "meronym": 283,
+    "varword": 2969,
+    "variant": 85,
+    "paranym": 790,
+    "instance_of": 282,
+    "has_instance": 282
+   },
+   "comparison_copy": {
+    "synonym": 38153,
+    "nearsynonym": 4746,
+    "antonym": 6622,
+    "hypernym": 2688,
+    "hyponym": 2627,
+    "holonym": 243,
+    "meronym": 239,
+    "varword": 2490,
+    "variant": 85,
+    "paranym": 790,
+    "instance_of": 282,
+    "has_instance": 282
+   }
+  },
+  "new_relation_types": [
+   "paranym",
+   "instance_of",
+   "has_instance"
+  ],
+  "graphs": {
+   "main_copy_sha256": "81f4dfdb5a7f832c88d1054e25c76834d3edcccb04f11380795c8da76a47645c",
+   "comparison_copy_sha256": "d8ec9f66f041a2f0c734116e0510b68805b6742a9d4b16207259f58171a582da"
+  }
+ },
+ "files": {
+  "changes.tsv": "every change in the model run’s main copy (one row per edge or field), with the word forms; on the site these are proposals. Columns: item id, operation, node or source, word, field or target, target word, old value, new value, note",
+  "id_old_to_new.json": "121 sense ids renumbered in stage 1",
+  "senses.json": "proposed definitions and flagged examples per sense; built by tools/build_revision_layer.py from changes.tsv and sources/",
+  "sources/": "inputs for tools/build_revision_layer.py: senses_in.tsv, example_flags.tsv, reviewer_notes.tsv, withheld.tsv (proposals not shown, with the reason)",
+  "relations.json": "proposed relation changes grouped by source sense; built by tools/split_revision.py"
+ },
+ "candidate_rule": "A proposal is marked “Candidate” only when the model left it as a pending candidate definition (15) or a reviewer note gives a specific reason (2). Doubts about single examples are marked on the example (“Example flagged”). The model’s own medium or low confidence is shown as information.",
+ "site": {
+  "lexicon_data": "base + stage 1",
+  "definition_proposals_shown": 492,
+  "definition_proposals_withheld": 47,
+  "new_senses_not_in_lexicon": 23,
+  "orphan_attachments_not_applied": 2,
+  "relation_proposals_listed": 10294
+ }
+}

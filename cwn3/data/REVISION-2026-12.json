@@ -1,0 +1,18 @@
+{
+  "tag": "v.2022.08.01+fix.2026-12",
+  "base": {
+    "tag": "v.2022.08.01",
+    "sha256": "d3d8b7000041fdf28b4b7fb6a15f3a1dfed8e6f0f0e15e96f87ec137e6079029"
+  },
+  "built_by": "tools/split_revision.py（底本資料 + 2026-12 修訂的程式修正；模型的變動不併入）",
+  "expected_equal_to": {
+    "name": "只套用程式修正的圖（stage 1）",
+    "sha256": "59224fcf180ac08cb15c2004baecda60ce41e450fb934cc071bfa7eb56737675"
+  },
+  "proposal_source": {
+    "name": "cwn-graph-revised-main.pyobj",
+    "bytes": 25325208,
+    "sha256": "81f4dfdb5a7f832c88d1054e25c76834d3edcccb04f11380795c8da76a47645c"
+  },
+  "note": "查詢資料＝底本 v.2022.08.01 加上 2026-12 的程式修正（注音、例句欄格式、義面釋義開頭重複的詞類、121 個壞編號改號）。模型的釋義改寫、新增詞意與關係變動是提議，未經專家審定，不在查詢資料裡；見 data/layers/revision-2026-12/。"
+}
