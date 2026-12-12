@@ -60,6 +60,8 @@ h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
 .news{display:grid;gap:0;border-top:1px solid var(--line)}
 .news div{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
 .news time{font-family:var(--mono);color:var(--ink3);font-size:13px}
+.newsvid{display:block;width:100%;max-width:560px;height:auto;margin-top:8px;border-radius:10px;background:#12201f}
+@media(max-width:560px){.newsvid{margin-left:-108px;width:calc(100% + 108px);max-width:none}}
 
 
 .lex-head{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:28px 0 16px;border-bottom:1px solid var(--line)}
@@ -572,6 +574,7 @@ mark{color:var(--accent);font-weight:700;border-bottom:2px solid var(--amber)}
 
   <h2 class="sec"><span class="zh">最新消息</span><span class="en" lang="en">News</span></h2>
   <div class="news">
+    <div><time>2026-12-12</time><span><span class="zh">形象短片「詞有千面，義有來路」：48 秒看中文詞彙網路 3.0。</span><span class="en" lang="en">Short film “Every word has many faces; every sense has a history”: Chinese Wordnet 3.0 in 48 seconds.</span><video class="newsvid" controls preload="none" playsinline poster="assets/video/cwn3-intro.jpg" width="1280" height="720" aria-label="中文詞彙網路 3.0 形象短片 Chinese Wordnet 3.0 short film"><source src="assets/video/cwn3-intro.mp4" type="video/mp4"></video></span></div>
     <div><time>2026-12-12</time><span class="zh"><a href="https://lopen.linguistics.ntu.edu.tw/crhuang2026/">從詞彙到世界｜黃居仁教授榮退工作坊</a>，於臺大人文大樓國際會議廳舉行（PACLIC 40 期間）。黃居仁教授是中文詞彙網路的創建者。</span><span class="en" lang="en"><a href="https://lopen.linguistics.ntu.edu.tw/crhuang2026/">From Words to Worlds: a workshop in honour of Professor Chu-Ren Huang’s retirement</a>, held in the International Conference Hall, Humanities Building, National Taiwan University, during PACLIC 40. Professor Huang is the founder of Chinese Wordnet.</span></div>
     <div><time>2026-12</time><span class="zh">2026-12 修訂：程式修正已併入詞彙查詢（補注音、統一例句格式、修正 121 個壞掉的詞意編號）。模型對釋義與語意關係的提議列在各詞意旁，未經專家審定，不取代原本的內容。見「全球連結與下載」。</span><span class="en" lang="en">December 2026 revision: the program fixes are merged into the lexicon (zhuyin added, example fields normalised, 121 broken sense identifiers renumbered). Model proposals for definitions and relations are listed next to each sense. They have not been reviewed by experts and do not replace the original content. See Global links and downloads.</span></div>
     <div><time>2026-12</time><span class="zh">CWN 3.0 入口上線（預覽版）。</span><span class="en" lang="en">CWN 3.0 portal goes online (preview).</span></div>
