@@ -126,6 +126,15 @@
   "06612705":{"src":"assets/illus/06721504.svg","kind":"scene","zh":"書：用文字寫作、記事。","en":"To write: to compose or record in words."},
   "07028203":{"src":"assets/illus/07028204.svg","kind":"scene","zh":"桌：一桌酒席。","en":"A table: one table’s worth of a banquet."},
   "07028206":{"src":"assets/illus/07028205.svg","kind":"scene","zh":"桌：計算一桌一桌的人。","en":"Counting people by the tableful."},
-  "07028208":{"src":"assets/illus/07028207.svg","kind":"scene","zh":"桌：計算幾桌牌局、棋局。","en":"Counting games by the table."}
+  "07028208":{"src":"assets/illus/07028207.svg","kind":"scene","zh":"桌：計算幾桌牌局、棋局。","en":"Counting games by the table."},
+  "05096901":{"src":"assets/illus/05096901.svg","kind":"scene","zh":"依例句：把電影故事大綱交給對方。","en":"From the example: handing the story outline over to someone."},
+  "05096902":{"src":"assets/illus/05096902.svg","kind":"scene","zh":"依例句：把這件大案交給他辦理。","en":"From the example: entrusting someone with an important case."},
+  "05096903":{"src":"assets/illus/05096903.svg","kind":"scene","zh":"交：彼此用同樣的行為對待對方。","en":"Mutually: each doing the same to the other."},
+  "05096904":{"src":"assets/illus/05096904.svg","kind":"scene","zh":"依例句：交朋友，和人建立友好的關係。","en":"From the example: making friends."},
+  "05096905":{"src":"assets/illus/05096905.svg","kind":"prototype","zh":"交：幾條線在一個點上重疊。","en":"To intersect: several lines meeting at one point."},
+  "05096906":{"src":"assets/illus/05096906.svg","kind":"scene","zh":"依例句：交冬至，兩個時段在這個時間點交接。","en":"From the example: the turn into the winter solstice, where two periods meet."},
+  "05096907":{"src":"assets/illus/05096907.svg","kind":"scene","zh":"依例句：交手，和對手較量。","en":"From the example: crossing hands with an opponent in a match."},
+  "09258501":{"src":"assets/illus/09258501.svg","kind":"scene","zh":"依例句：交安宣導，「交」指和交通有關的。","en":"From the example: road-safety education; 交 here means to do with traffic."},
+  "09258701":{"src":"assets/illus/09258701.svg","kind":"scene","zh":"依例句：市交，「交」是交響樂團的簡稱。","en":"From the example: 交 as short for a symphony orchestra."}
  }
 }
