@@ -34,7 +34,7 @@
           <a href="#about" class="w3-bar-item w3-button"><i class="fa fa-user"></i> 關於（About）</a>
           <a href="#cwn-query" class="w3-bar-item w3-button"><i class="fas fa-search"></i> 查詢（Query）</a>
           <a href="#download" class="w3-bar-item w3-button"><i class="fas fa-download"></i> 下載（Download）</a>
-          <a href="cwn3/" class="w3-bar-item w3-button" style="font-weight:bold"><i class="fas fa-star"></i> 3.0 預覽（Preview）</a>
+          <a href="cwn3/" class="w3-bar-item w3-button" style="font-weight:bold"><i class="fas fa-star"></i> CWN 3.0</a>
         </div>
         <!-- Hide right-floated links on small screens and replace them with a menu icon -->
 
@@ -52,11 +52,15 @@
       <a href="#about" onclick="w3_close()" class="w3-bar-item w3-button">關於（About）</a>
       <a href="#query" onclick="w3_close()" class="w3-bar-item w3-button">查詢（Query）</a>
       <a href="#download" onclick="w3_close()" class="w3-bar-item w3-button">下載（Download）</a>
-      <a href="cwn3/" class="w3-bar-item w3-button">3.0 預覽（Preview）</a>
+      <a href="cwn3/" class="w3-bar-item w3-button">CWN 3.0</a>
     </nav>
 
     <!-- Header with full-height image -->
     <header class="w3-display-container bg-grey" style="padding:128px 16px 64px 16px" id="home">
+      <div class="w3-panel w3-indigo w3-round-large w3-center" style="margin:0 8px 24px;padding:10px 16px">
+        <i class="fas fa-star"></i> CWN 3.0 已上線（CWN 3.0 is now online）。
+        <a href="cwn3/" style="font-weight:bold;text-decoration:underline">前往 CWN 3.0 →</a>
+      </div>
       <div class="w3-row-padding">
         <div class="w3-col m6">
           <img class="w3-image w3-round-large" src="assets/img/cwn-logo-main.svg" alt="CWN Logo" width="560"
@@ -72,7 +76,7 @@
             </tr>
             <tr>
               <td><i class="fa fa-bullhorn"></i></td>
-              <td><a href="cwn3/"><b>CWN 3.0 預覽版上線</b></a>：新查詢介面、語意關係網路、DottedWSD、歷時證據、WN-LMF 匯出</td>
+              <td><a href="cwn3/"><b>CWN 3.0 上線</b></a>：新查詢介面、語意關係網路、DottedWSD、歷時證據、WN-LMF 匯出</td>
               <td><i>2026/12/07</i></td>
             </tr>
             <tr>
@@ -102,7 +106,7 @@
             <a href="#download" class="w3-button w3-black w3-right" href="https://lopentu.github.com/CwnGraph">
               <i class="fa fa-download"></i> 直接下載 CWN 資料</a>
             <a class="w3-button w3-indigo w3-right" style="margin-right: 24px;" href="cwn3/">
-              <i class="fas fa-star"></i> 試用 CWN 3.0 預覽版</a>
+              <i class="fas fa-star"></i> 前往 CWN 3.0</a>
             <a class="w3-button w3-black w3-right" style="margin-right: 24px;"
               href="https://github.com/lopentu/CwnGraph" target="_blank">
               <i class="fab fa-github"></i> CwnGraph Github</a>
@@ -511,12 +515,25 @@
             <img src="assets/img/cwn-logo-256.png" width="100px">
           </div>
           <div class="w3-col m10 w3-container">
-            <h4>CWNGraph 0.3.0 <span class="w3-opacity w3-medium">Apr, 2022</span>
+            <h4>CwnGraph 0.6.0 <span class="w3-opacity w3-medium">Dec, 2026</span>
               <a href="https://github.com/lopentu/CwnGraph">
                 <i class="fab fa-github w3-text-red"></i>
               </a>
             </h4>
-            <p>CWN Python API</p>
+            <p>CWN Python API：<code>pip install CwnGraph</code>（<a href="https://pypi.org/project/CwnGraph/">PyPI</a>）</p>
+          </div>
+        </div>
+        <div class="w3-row">
+          <div class="w3-col m2 text-center">
+            <img src="assets/img/cwn-logo-256.png" width="100px">
+          </div>
+          <div class="w3-col m10 w3-container">
+            <h4>CwnSenseTagger 1.0.1 <span class="w3-opacity w3-medium">Dec, 2026</span>
+              <a href="https://github.com/lopentu/CwnSenseTagger">
+                <i class="fab fa-github w3-text-red"></i>
+              </a>
+            </h4>
+            <p>為文本標記 CWN 詞意（DottedWSD 模型）：<code>pip install CwnSenseTagger</code>（<a href="https://pypi.org/project/CwnSenseTagger/">PyPI</a>，<a href="https://lopentu.github.io/CwnSenseTagger/">說明文件</a>）</p>
           </div>
         </div>
 
